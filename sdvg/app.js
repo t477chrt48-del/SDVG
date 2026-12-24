@@ -1843,7 +1843,7 @@ function initMobileTopbar() {
       return;
     }
     var dy = y - lastY;
-    if (Math.abs(dy) < 12) return; // порог, чтобы шапка не дёргалась на мелких движениях
+    if (Math.abs(dy) < 16) return; // порог, чтобы шапка не дёргалась на мелких движениях
     if (dy > 0) header.classList.add('is-hidden');
     else header.classList.remove('is-hidden');
     lastY = y;
