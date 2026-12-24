@@ -1,0 +1,2600 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>СДВГ — игровое комьюнити</title>
+<meta name="description" content="СДВГ — игровое комьюнити: состав сервера, библиотека игр и скриншотов.">
+<meta name="theme-color" content="#0f0d1a">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjU2IiByb2xlPSJpbWciIGFyaWEtbGFiZWw9ItCh0JTQktCTIj4KICA8ZGVmcz4KICAgIDxwYXR0ZXJuIGlkPSJzdHJpcGVzIiB3aWR0aD0iNDQiIGhlaWdodD0iNDQiIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiIHBhdHRlcm5UcmFuc2Zvcm09InJvdGF0ZSg0NSkiPgogICAgICA8cmVjdCB3aWR0aD0iNDQiIGhlaWdodD0iNDQiIGZpbGw9IiMyYTJmMzciLz4KICAgICAgPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjE1IiBoZWlnaHQ9IjQ0IiBmaWxsPSIjMzgzZTQ4Ii8+CiAgICAgIDxyZWN0IHg9IjE1IiB5PSIwIiB3aWR0aD0iOSIgaGVpZ2h0PSI0NCIgZmlsbD0iIzFiMWUyNCIvPgogICAgICA8cmVjdCB4PSIzMCIgeT0iMCIgd2lkdGg9IjYiIGhlaWdodD0iNDQiIGZpbGw9IiM0MzRhNTUiLz4KICAgICAgPHJlY3QgeD0iMzYiIHk9IjAiIHdpZHRoPSI4IiBoZWlnaHQ9IjQ0IiBmaWxsPSIjMWQyMTI5Ii8+CiAgICA8L3BhdHRlcm4+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9InJlZGdsb3ciIGN4PSIwLjA4IiBjeT0iMC45NiIgcj0iMC45NSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2Q4MzMyZSIgc3RvcC1vcGFjaXR5PSIwLjkyIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMC40MiIgc3RvcC1jb2xvcj0iI2EzMjcyYiIgc3RvcC1vcGFjaXR5PSIwLjQ1Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMC44IiBzdG9wLWNvbG9yPSIjNWExYTIwIiBzdG9wLW9wYWNpdHk9IjAuMDgiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMDAwMDAwIiBzdG9wLW9wYWNpdHk9IjAiLz4KICAgIDwvcmFkaWFsR3JhZGllbnQ+CiAgICA8cGF0dGVybiBpZD0iZG90cyIgd2lkdGg9IjciIGhlaWdodD0iNyIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxjaXJjbGUgY3g9IjIiIGN5PSIyIiByPSIxLjA1IiBmaWxsPSIjZmZmZmZmIiBmaWxsLW9wYWNpdHk9IjAuMjIiLz4KICAgIDwvcGF0dGVybj4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZG90ZmFkZSIgeDE9IjAiIHkxPSIxIiB4Mj0iMC43NSIgeTI9IjAuMjUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZmZmZmYiIHN0b3Atb3BhY2l0eT0iMC45Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMC41NSIgc3RvcC1jb2xvcj0iI2ZmZmZmZiIgc3RvcC1vcGFjaXR5PSIwLjI1Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmZmZmZiIgc3RvcC1vcGFjaXR5PSIwIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPG1hc2sgaWQ9ImRvdG1hc2siPgogICAgICA8cmVjdCB3aWR0aD0iMjU2IiBoZWlnaHQ9IjI1NiIgZmlsbD0idXJsKCNkb3RmYWRlKSIvPgogICAgPC9tYXNrPgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iMjU2IiBoZWlnaHQ9IjI1NiIgZmlsbD0idXJsKCNzdHJpcGVzKSIvPgogIDxyZWN0IHdpZHRoPSIyNTYiIGhlaWdodD0iMjU2IiBmaWxsPSJ1cmwoI3JlZGdsb3cpIi8+CiAgPHJlY3Qgd2lkdGg9IjI1NiIgaGVpZ2h0PSIyNTYiIGZpbGw9InVybCgjZG90cykiIG1hc2s9InVybCgjZG90bWFzaykiLz4KICA8ZyBmaWxsPSJub25lIiBzdHJva2U9IiNmZjNiMzAiIHN0cm9rZS13aWR0aD0iMTEiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiIHN0cm9rZS1saW5lY2FwPSJidXR0Ij4KICAgIDxwb2x5bGluZSBwb2ludHM9Ijg4LDg0IDEyOCw2MCAxNjgsODQiLz4KICAgIDxwb2x5bGluZSBwb2ludHM9Ijg4LDEwNCAxMjgsODAgMTY4LDEwNCIvPgogIDwvZz4KICA8dGV4dCB4PSIxMzMiIHk9IjE3MSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IidBcmlhbCBCbGFjaycsJ1NlZ29lIFVJIEJsYWNrJyxJbXBhY3QsQXJpYWwsc2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjkwMCIgZm9udC1zaXplPSI4NiIgdGV4dExlbmd0aD0iMjA0IiBsZW5ndGhBZGp1c3Q9InNwYWNpbmdBbmRHbHlwaHMiIGZpbGw9IiNmZjNiMzAiPtCh0JTQktCTPC90ZXh0PgogIDx0ZXh0IHg9IjEyOCIgeT0iMTY2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iJ0FyaWFsIEJsYWNrJywnU2Vnb2UgVUkgQmxhY2snLEltcGFjdCxBcmlhbCxzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iOTAwIiBmb250LXNpemU9Ijg2IiB0ZXh0TGVuZ3RoPSIyMDQiIGxlbmd0aEFkanVzdD0ic3BhY2luZ0FuZEdseXBocyIgZmlsbD0iI2YzZWVlNCI+0KHQlNCS0JM8L3RleHQ+CiAgPGcgc3Ryb2tlPSIjZjNlZWU0IiBzdHJva2Utd2lkdGg9IjMuNiI+CiAgICA8bGluZSB4MT0iODYiIHkxPSIxOTIiIHgyPSIxMTYiIHkyPSIxOTIiLz4KICAgIDxsaW5lIHgxPSIxNDAiIHkxPSIxOTIiIHgyPSIxNzAiIHkyPSIxOTIiLz4KICA8L2c+CiAgPHJlY3QgeD0iMTIxIiB5PSIxODUiIHdpZHRoPSIxNCIgaGVpZ2h0PSIxNCIgZmlsbD0iI2ZmM2IzMCIgdHJhbnNmb3JtPSJyb3RhdGUoNDUgMTI4IDE5MikiLz4KPC9zdmc+Cg==">
+<link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjU2IiByb2xlPSJpbWciIGFyaWEtbGFiZWw9ItCh0JTQktCTIj4KICA8ZGVmcz4KICAgIDxwYXR0ZXJuIGlkPSJzdHJpcGVzIiB3aWR0aD0iNDQiIGhlaWdodD0iNDQiIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiIHBhdHRlcm5UcmFuc2Zvcm09InJvdGF0ZSg0NSkiPgogICAgICA8cmVjdCB3aWR0aD0iNDQiIGhlaWdodD0iNDQiIGZpbGw9IiMyYTJmMzciLz4KICAgICAgPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjE1IiBoZWlnaHQ9IjQ0IiBmaWxsPSIjMzgzZTQ4Ii8+CiAgICAgIDxyZWN0IHg9IjE1IiB5PSIwIiB3aWR0aD0iOSIgaGVpZ2h0PSI0NCIgZmlsbD0iIzFiMWUyNCIvPgogICAgICA8cmVjdCB4PSIzMCIgeT0iMCIgd2lkdGg9IjYiIGhlaWdodD0iNDQiIGZpbGw9IiM0MzRhNTUiLz4KICAgICAgPHJlY3QgeD0iMzYiIHk9IjAiIHdpZHRoPSI4IiBoZWlnaHQ9IjQ0IiBmaWxsPSIjMWQyMTI5Ii8+CiAgICA8L3BhdHRlcm4+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9InJlZGdsb3ciIGN4PSIwLjA4IiBjeT0iMC45NiIgcj0iMC45NSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2Q4MzMyZSIgc3RvcC1vcGFjaXR5PSIwLjkyIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMC40MiIgc3RvcC1jb2xvcj0iI2EzMjcyYiIgc3RvcC1vcGFjaXR5PSIwLjQ1Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMC44IiBzdG9wLWNvbG9yPSIjNWExYTIwIiBzdG9wLW9wYWNpdHk9IjAuMDgiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMDAwMDAwIiBzdG9wLW9wYWNpdHk9IjAiLz4KICAgIDwvcmFkaWFsR3JhZGllbnQ+CiAgICA8cGF0dGVybiBpZD0iZG90cyIgd2lkdGg9IjciIGhlaWdodD0iNyIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxjaXJjbGUgY3g9IjIiIGN5PSIyIiByPSIxLjA1IiBmaWxsPSIjZmZmZmZmIiBmaWxsLW9wYWNpdHk9IjAuMjIiLz4KICAgIDwvcGF0dGVybj4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZG90ZmFkZSIgeDE9IjAiIHkxPSIxIiB4Mj0iMC43NSIgeTI9IjAuMjUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZmZmZmYiIHN0b3Atb3BhY2l0eT0iMC45Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMC41NSIgc3RvcC1jb2xvcj0iI2ZmZmZmZiIgc3RvcC1vcGFjaXR5PSIwLjI1Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmZmZmZiIgc3RvcC1vcGFjaXR5PSIwIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPG1hc2sgaWQ9ImRvdG1hc2siPgogICAgICA8cmVjdCB3aWR0aD0iMjU2IiBoZWlnaHQ9IjI1NiIgZmlsbD0idXJsKCNkb3RmYWRlKSIvPgogICAgPC9tYXNrPgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iMjU2IiBoZWlnaHQ9IjI1NiIgZmlsbD0idXJsKCNzdHJpcGVzKSIvPgogIDxyZWN0IHdpZHRoPSIyNTYiIGhlaWdodD0iMjU2IiBmaWxsPSJ1cmwoI3JlZGdsb3cpIi8+CiAgPHJlY3Qgd2lkdGg9IjI1NiIgaGVpZ2h0PSIyNTYiIGZpbGw9InVybCgjZG90cykiIG1hc2s9InVybCgjZG90bWFzaykiLz4KICA8ZyBmaWxsPSJub25lIiBzdHJva2U9IiNmZjNiMzAiIHN0cm9rZS13aWR0aD0iMTEiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiIHN0cm9rZS1saW5lY2FwPSJidXR0Ij4KICAgIDxwb2x5bGluZSBwb2ludHM9Ijg4LDg0IDEyOCw2MCAxNjgsODQiLz4KICAgIDxwb2x5bGluZSBwb2ludHM9Ijg4LDEwNCAxMjgsODAgMTY4LDEwNCIvPgogIDwvZz4KICA8dGV4dCB4PSIxMzMiIHk9IjE3MSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IidBcmlhbCBCbGFjaycsJ1NlZ29lIFVJIEJsYWNrJyxJbXBhY3QsQXJpYWwsc2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjkwMCIgZm9udC1zaXplPSI4NiIgdGV4dExlbmd0aD0iMjA0IiBsZW5ndGhBZGp1c3Q9InNwYWNpbmdBbmRHbHlwaHMiIGZpbGw9IiNmZjNiMzAiPtCh0JTQktCTPC90ZXh0PgogIDx0ZXh0IHg9IjEyOCIgeT0iMTY2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iJ0FyaWFsIEJsYWNrJywnU2Vnb2UgVUkgQmxhY2snLEltcGFjdCxBcmlhbCxzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iOTAwIiBmb250LXNpemU9Ijg2IiB0ZXh0TGVuZ3RoPSIyMDQiIGxlbmd0aEFkanVzdD0ic3BhY2luZ0FuZEdseXBocyIgZmlsbD0iI2YzZWVlNCI+0KHQlNCS0JM8L3RleHQ+CiAgPGcgc3Ryb2tlPSIjZjNlZWU0IiBzdHJva2Utd2lkdGg9IjMuNiI+CiAgICA8bGluZSB4MT0iODYiIHkxPSIxOTIiIHgyPSIxMTYiIHkyPSIxOTIiLz4KICAgIDxsaW5lIHgxPSIxNDAiIHkxPSIxOTIiIHgyPSIxNzAiIHkyPSIxOTIiLz4KICA8L2c+CiAgPHJlY3QgeD0iMTIxIiB5PSIxODUiIHdpZHRoPSIxNCIgaGVpZ2h0PSIxNCIgZmlsbD0iI2ZmM2IzMCIgdHJhbnNmb3JtPSJyb3RhdGUoNDUgMTI4IDE5MikiLz4KPC9zdmc+Cg==">
+<style>:root{
+  --bg:#0f0d1a;
+  --bg-2:#15122a;
+  --surface:#1a1630;
+  --surface-2:#241f44;
+  --line:rgba(255,255,255,.09);
+  --line-strong:rgba(255,255,255,.17);
+  --ink:#f5f2ff;
+  --muted:#a9a1c9;
+  --accent:#ff6b3d;
+  --accent-hover:#ff8259;
+  --accent-2:#8f7bff;
+  --ok:#3ddc97;
+  --danger:#ff5c7a;
+  --radius:22px;
+  --font:"Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --mono:"Cascadia Mono", Consolas, "Lucida Console", monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;min-height:100vh;display:flex;flex-direction:column;
+  font-family:var(--font);color:var(--ink);line-height:1.45;
+  background:var(--bg);-webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(900px 620px at 8% -8%, rgba(143,123,255,.22), transparent 62%),
+    radial-gradient(820px 620px at 100% 105%, rgba(255,107,61,.15), transparent 60%),
+    radial-gradient(rgba(255,255,255,.05) 1px, transparent 1.3px);
+  background-size:auto, auto, 26px 26px;
+}
+body.modal-open{overflow:hidden}
+::selection{background:var(--accent);color:#1a0c06}
+h1,h2,h3,p{margin:0}
+a{color:inherit}
+button{font-family:inherit}
+:focus-visible{outline:2px solid var(--accent-2);outline-offset:2px}
+[hidden]{display:none !important}
+[aria-invalid="true"]{border-color:rgba(255,92,122,.75) !important}
+.ic{flex:none;vertical-align:middle}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-thumb{background:#332c5c;border-radius:8px;border:2px solid var(--bg)}
+::-webkit-scrollbar-track{background:transparent}
+
+/* ---------- Header ---------- */
+.topbar{position:sticky;top:0;z-index:40;background:rgba(15,13,26,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topbar-inner{max-width:1180px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;flex:none}
+.brand-logo{width:40px;height:40px;border-radius:11px;display:block;flex:none;object-fit:cover;background:#20242a;border:1px solid rgba(255,255,255,.1);box-shadow:0 10px 22px -12px rgba(255,61,48,.8)}
+.brand-name{font-weight:900;font-size:1.22rem;letter-spacing:.08em}
+.nav{display:flex;gap:6px}
+.nav a{padding:8px 14px;border-radius:999px;text-decoration:none;color:var(--muted);font-weight:600;font-size:.95rem;border:1px solid transparent;white-space:nowrap;transition:color .15s, background .15s, border-color .15s}
+.nav a:hover{color:var(--ink);background:rgba(255,255,255,.05)}
+.nav a.is-active{color:var(--ink);background:var(--surface-2);border-color:var(--line-strong)}
+.admin-slot{margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.admin-chip{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;background:rgba(61,220,151,.12);border:1px solid rgba(61,220,151,.35);color:#7ff0c1;font-size:.8rem;font-weight:700}
+
+/* ---------- Buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid transparent;border-radius:12px;padding:11px 18px;font:inherit;font-weight:700;font-size:.95rem;line-height:1.2;cursor:pointer;text-decoration:none;background:none;color:var(--ink);transition:background .15s, border-color .15s, transform .12s, color .15s, box-shadow .15s;text-align:center}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--accent);color:#1c0c05;box-shadow:0 10px 26px -12px rgba(255,107,61,.85)}
+.btn-primary:hover{background:var(--accent-hover)}
+.btn-ghost{border-color:var(--line-strong);color:var(--ink)}
+.btn-ghost:hover{background:var(--surface-2)}
+.btn-soft{background:var(--surface-2);color:var(--ink)}
+.btn-soft:hover{background:#2e2855}
+.btn-danger{background:rgba(255,92,122,.12);color:#ff9fb0;border-color:rgba(255,92,122,.35)}
+.btn-danger:hover{background:rgba(255,92,122,.24);color:#ffd3db}
+.btn-danger-solid{background:var(--danger);color:#2a0710}
+.btn-danger-solid:hover{background:#ff738d}
+.btn-sm{padding:8px 13px;font-size:.86rem;border-radius:10px;gap:6px}
+.btn-icon{width:36px;height:36px;padding:0;border-radius:10px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+
+/* ---------- Layout ---------- */
+main{flex:1;width:100%;max-width:1180px;margin:0 auto;padding:44px 24px 72px}
+.banner{background:rgba(255,200,87,.12);border-bottom:1px solid rgba(255,200,87,.3);color:#ffe1a3;font-size:.88rem;padding:10px 24px;text-align:center}
+.footer{width:100%;max-width:1180px;margin:0 auto;padding:22px 24px 28px;border-top:1px solid var(--line);color:var(--muted);font-size:.84rem;display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:wrap}
+.eyebrow{font-family:var(--mono);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-2);margin-bottom:10px}
+.lead{color:var(--muted);font-size:1.08rem;line-height:1.55;max-width:52ch;margin-top:12px}
+.pill{display:inline-flex;align-items:center;justify-content:center;min-width:28px;padding:2px 9px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);font-family:var(--mono);font-size:.78rem;color:var(--muted);font-weight:600}
+
+/* ---------- Home ---------- */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:44px;align-items:start}
+.hero-title{
+  font-family:var(--font);font-weight:900;font-size:clamp(4.4rem,12.5vw,9.4rem);line-height:.9;letter-spacing:-.01em;
+  margin:0 0 0 -.03em;color:var(--ink);
+  text-shadow:.045em .045em 0 var(--accent-2), .09em .09em 0 var(--accent);
+}
+.hero-lead{font-size:clamp(1.05rem,1.6vw,1.2rem);line-height:1.55;color:var(--muted);max-width:44ch;margin-top:26px}
+
+.scoreboard{position:relative;overflow:hidden;margin-top:34px;max-width:540px;padding:22px 26px 24px;border-radius:var(--radius);border:1px solid var(--line);background:linear-gradient(160deg,var(--surface),var(--bg-2));box-shadow:0 24px 60px -34px rgba(0,0,0,.9)}
+.scoreboard::after{content:"";position:absolute;right:-70px;top:-80px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle, rgba(255,107,61,.22), transparent 65%);pointer-events:none}
+.score-head{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:36px}
+.mono-label{font-family:var(--mono);font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.score-row{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-top:6px;position:relative;z-index:1}
+.score-num{font-family:var(--mono);font-weight:800;font-size:clamp(4rem,9vw,6.4rem);line-height:.95;letter-spacing:-.05em;color:var(--accent);font-variant-numeric:tabular-nums;text-shadow:0 0 36px rgba(255,107,61,.38)}
+.score-word{font-size:clamp(1.05rem,2vw,1.35rem);font-weight:600;color:var(--ink);opacity:.92}
+.score-note{display:flex;align-items:center;gap:6px;margin-top:10px;font-size:.82rem;color:var(--muted)}
+.score-edit{margin-top:10px;position:relative;z-index:1}
+.score-edit-row{display:flex;align-items:center;gap:10px}
+.step-btn{width:46px;height:50px;border-radius:12px;border:1px solid var(--line-strong);background:var(--surface-2);color:var(--ink);font-size:1.5rem;font-weight:700;line-height:1;cursor:pointer;transition:background .15s}
+.step-btn:hover:not([disabled]){background:#302a5a}
+.step-btn[disabled]{opacity:.35;cursor:not-allowed}
+.count-input{width:130px;height:50px;text-align:center;font-family:var(--mono);font-size:1.7rem;font-weight:700;color:var(--ink);background:var(--bg);border:1px solid var(--line-strong);border-radius:12px;padding:0 8px}
+.count-input:focus{outline:none;border-color:var(--accent-2);box-shadow:0 0 0 3px rgba(143,123,255,.22)}
+.score-edit-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.hero-actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:30px}
+.hero-meta{font-family:var(--mono);font-size:.8rem;color:var(--muted)}
+
+.participants{position:sticky;top:84px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px 20px 20px}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.panel-head h2{font-size:1.15rem;font-weight:800;letter-spacing:-.01em}
+.people{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px;max-height:400px;overflow:auto;margin-right:-6px;padding-right:6px}
+.person{display:grid;grid-template-columns:26px 34px minmax(0,1fr) auto;align-items:center;gap:10px;padding:7px 6px;border-radius:12px}
+.person:hover{background:rgba(255,255,255,.04)}
+.person-idx{font-family:var(--mono);font-size:.72rem;color:var(--muted);opacity:.75;text-align:right}
+.avatar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:.9rem;color:#150f26;flex:none}
+.av-0{background:linear-gradient(135deg,#9a86ff,#6f55f0)}
+.av-1{background:linear-gradient(135deg,#ff9d6b,#ff6b3d)}
+.av-2{background:linear-gradient(135deg,#5eeab0,#1fae86)}
+.av-3{background:linear-gradient(135deg,#ff8fc0,#e2508f)}
+.av-4{background:linear-gradient(135deg,#ffd166,#e0a11c)}
+.av-5{background:linear-gradient(135deg,#7fb2ff,#3f78e8)}
+.person-name{font-weight:600;font-size:.97rem;overflow-wrap:anywhere}
+.person-main{min-width:0;display:flex;flex-direction:column;gap:4px}
+.person-roles{display:flex;flex-wrap:wrap;gap:4px}
+.person-roles .role-badge{font-size:.6rem;padding:1px 6px;letter-spacing:.03em}
+.person-remove{width:30px;height:30px;border-radius:9px;border:1px solid transparent;background:transparent;color:var(--muted);display:grid;place-items:center;cursor:pointer;transition:background .15s, color .15s, border-color .15s}
+.person-remove:hover{background:rgba(255,92,122,.15);color:#ff9fb0;border-color:rgba(255,92,122,.35)}
+.person-form{display:flex;gap:8px;margin-top:14px}
+.person-form input{flex:1;min-width:0;height:42px;padding:0 12px;border-radius:12px;border:1px solid var(--line-strong);background:var(--bg);color:var(--ink);font:inherit;font-size:.95rem}
+.person-form input::placeholder{color:var(--muted);opacity:.8}
+.person-form input:focus{outline:none;border-color:var(--accent-2);box-shadow:0 0 0 3px rgba(143,123,255,.2)}
+.panel-note{display:flex;align-items:flex-start;gap:7px;margin-top:14px;font-size:.84rem;color:var(--muted);line-height:1.4}
+.panel-note .ic{margin-top:2px}
+.empty-mini{border:1px dashed var(--line-strong);border-radius:14px;padding:18px 14px;text-align:center;color:var(--muted);font-size:.9rem;line-height:1.5}
+.form-error{color:#ff9fb0;font-size:.86rem;line-height:1.4;min-height:0;margin-top:8px}
+.form-error:empty{display:none}
+
+/* ---------- Games page ---------- */
+.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px 28px;flex-wrap:wrap;padding-bottom:26px;border-bottom:1px solid var(--line)}
+.page-head-text{min-width:0}
+.page-head h1{font-size:clamp(2.2rem,5vw,3.4rem);font-weight:900;line-height:1.02;letter-spacing:-.02em}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:22px}
+.search{display:flex;align-items:center;gap:9px;height:46px;padding:0 13px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--muted);width:min(360px,100%);flex:1 1 260px;max-width:360px}
+.search:focus-within{border-color:var(--accent-2);box-shadow:0 0 0 3px rgba(143,123,255,.18)}
+.search input{flex:1;min-width:0;height:100%;border:0;outline:none;background:transparent;color:var(--ink);font:inherit;font-size:.95rem}
+.search input::placeholder{color:var(--muted);opacity:.85}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);font-size:.87rem;font-weight:600;cursor:pointer;transition:color .15s, background .15s, border-color .15s}
+.chip:hover{color:var(--ink);border-color:var(--line-strong)}
+.chip.is-active{background:var(--ink);color:#141029;border-color:transparent}
+.chip-count{font-family:var(--mono);font-size:.76rem;opacity:.65}
+.result-count{font-family:var(--mono);font-size:.8rem;color:var(--muted);margin-top:22px}
+.result-count + .game-grid{margin-top:14px}
+
+.game-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(268px,1fr));gap:22px;margin-top:24px}
+.game-card{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden;text-decoration:none;color:inherit;transition:transform .18s ease, border-color .18s ease, box-shadow .18s ease}
+.game-card:hover{transform:translateY(-3px);border-color:rgba(143,123,255,.55);box-shadow:0 22px 44px -26px rgba(0,0,0,.9)}
+.game-cover{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--surface-2)}
+.game-cover img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
+.game-card:hover .game-cover img{transform:scale(1.04)}
+.cover-ph{position:relative;width:100%;height:100%;display:grid;place-items:center;overflow:hidden}
+.cover-ph::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 82% 12%, rgba(255,255,255,.3), transparent 46%), repeating-linear-gradient(135deg, rgba(255,255,255,.07) 0 2px, transparent 2px 14px)}
+.cover-ph span{position:relative;font-weight:900;font-size:clamp(2.4rem,6vw,3.4rem);letter-spacing:.02em;color:rgba(255,255,255,.94);text-shadow:0 4px 22px rgba(0,0,0,.35)}
+.ph-0{background:linear-gradient(135deg,#5a3fe0,#9a86ff)}
+.ph-1{background:linear-gradient(135deg,#e2552b,#ff9d6b)}
+.ph-2{background:linear-gradient(135deg,#0f8f7a,#4fd8c0)}
+.ph-3{background:linear-gradient(135deg,#a12f6e,#ff7eb6)}
+.ph-4{background:linear-gradient(135deg,#b57a12,#ffd166)}
+.ph-5{background:linear-gradient(135deg,#2a5bd7,#6fa8ff)}
+.status-badge{display:inline-flex;align-items:center;gap:7px;padding:5px 11px;border-radius:999px;font-size:.78rem;font-weight:700;line-height:1.2;white-space:nowrap;color:#d8d2ef;background:rgba(15,13,26,.8);border:1px solid var(--line)}
+.game-cover .status-badge{position:absolute;top:12px;left:12px;z-index:1;backdrop-filter:blur(6px)}
+.status-badge i{width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
+.status-badge.st-playing{color:#5eeab0}
+.status-badge.st-planned{color:#b3a6ff}
+.status-badge.st-done{color:#ffb38a}
+.status-badge.st-dropped{color:#b9b3cc}
+.status-badge.static{background:var(--surface-2)}
+.shot-count{position:absolute;right:12px;bottom:12px;z-index:1;display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border-radius:8px;background:rgba(15,13,26,.82);color:var(--ink);font-family:var(--mono);font-size:.78rem;font-weight:600}
+.game-body{padding:15px 18px 18px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.game-genre{font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-2)}
+.game-title{font-size:1.2rem;font-weight:800;line-height:1.25;letter-spacing:-.01em;overflow-wrap:anywhere}
+.game-desc{color:var(--muted);font-size:.92rem;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+
+.empty{margin-top:26px;border:1px dashed var(--line-strong);border-radius:var(--radius);padding:54px 24px;text-align:center;background:rgba(26,22,48,.5)}
+.empty.narrow{padding:38px 24px;margin-top:14px}
+.empty-icon{width:74px;height:74px;margin:0 auto 16px;border-radius:22px;display:grid;place-items:center;background:rgba(143,123,255,.14);border:1px solid rgba(143,123,255,.3);color:var(--accent-2)}
+.empty h2{font-size:1.45rem;font-weight:800;letter-spacing:-.01em}
+.empty p{color:var(--muted);max-width:46ch;margin:8px auto 0;line-height:1.55}
+.empty .btn{margin-top:20px}
+.empty-note{font-size:.84rem;margin-top:12px !important}
+
+/* ---------- Game detail ---------- */
+.back{display:inline-flex;align-items:center;gap:7px;color:var(--muted);text-decoration:none;font-size:.9rem;font-weight:600;margin-bottom:24px;padding:6px 10px 6px 6px;border-radius:10px}
+.back:hover{color:var(--ink);background:rgba(255,255,255,.05)}
+.detail-head{max-width:860px}
+.detail-title-row{display:flex;align-items:flex-start;justify-content:space-between;gap:14px 20px;flex-wrap:wrap}
+.detail-title-row h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:900;line-height:1.05;letter-spacing:-.02em;overflow-wrap:anywhere;min-width:0}
+.detail-actions{display:flex;gap:8px;flex-wrap:wrap;padding-top:6px}
+.badges{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:16px}
+.genre-tag{display:inline-flex;align-items:center;padding:5px 11px;border-radius:999px;border:1px solid rgba(143,123,255,.4);color:#c3b8ff;font-family:var(--mono);font-size:.75rem;letter-spacing:.1em;text-transform:uppercase}
+.meta-mono{font-family:var(--mono);font-size:.76rem;color:var(--muted)}
+.detail-desc{margin-top:18px;font-size:1.04rem;line-height:1.65;color:#d6d0ec;white-space:pre-line;overflow-wrap:anywhere;max-width:72ch}
+.shots-section{margin-top:40px;padding-top:28px;border-top:1px solid var(--line)}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.section-head h2{font-size:1.5rem;font-weight:800;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-top:20px}
+.shot{position:relative;margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--bg-2);aspect-ratio:16/10}
+.shot-open{display:block;width:100%;height:100%;padding:0;border:0;background:var(--surface-2);cursor:zoom-in}
+.shot-open img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s ease}
+.shot-open:hover img{transform:scale(1.035)}
+.shot-open:focus-visible{outline-offset:-3px}
+.shot-del{position:absolute;top:9px;right:9px;z-index:1;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;cursor:pointer;background:rgba(15,13,26,.82);border:1px solid rgba(255,92,122,.45);color:#ff9fb0;backdrop-filter:blur(4px);transition:background .15s, color .15s}
+.shot-del:hover{background:var(--danger);color:#fff;border-color:var(--danger)}
+.empty-inline{margin-top:20px;border:1px dashed var(--line-strong);border-radius:16px;padding:34px 20px;text-align:center;color:var(--muted);line-height:1.55}
+.empty-inline-title{color:var(--ink);font-weight:700;font-size:1.05rem;margin-bottom:4px}
+.dropzone{margin-top:20px;display:flex;align-items:center;justify-content:center;gap:14px;padding:22px 20px;border:1.5px dashed rgba(143,123,255,.5);border-radius:16px;background:rgba(143,123,255,.06);color:var(--muted);cursor:pointer;transition:border-color .15s, background .15s, color .15s;text-align:left}
+.dropzone:hover,.dropzone.is-drag{border-color:var(--accent-2);background:rgba(143,123,255,.13);color:var(--ink)}
+.dropzone.is-busy{opacity:.65;pointer-events:none;cursor:progress}
+.dropzone-icon{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:rgba(143,123,255,.16);color:var(--accent-2);flex:none}
+.dropzone-text{display:flex;flex-direction:column;gap:2px;min-width:0}
+.dropzone-text strong{color:var(--ink);font-size:1rem}
+.dropzone-text span{font-size:.86rem;line-height:1.45}
+
+.notfound{max-width:560px;margin:40px auto;text-align:center}
+.notfound h1{font-size:clamp(1.9rem,4vw,2.6rem);font-weight:900;letter-spacing:-.02em}
+.notfound p{color:var(--muted);margin-top:10px;line-height:1.55}
+.notfound .btn{margin-top:22px}
+
+/* ---------- Modal ---------- */
+.overlay{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:20px;overflow-y:auto;background:rgba(8,6,18,.74);backdrop-filter:blur(4px);animation:fade .15s ease}
+.dialog{width:min(100%,460px);margin:auto;padding:26px;border-radius:22px;border:1px solid var(--line-strong);background:linear-gradient(170deg,#201b3c,#16122b);box-shadow:0 34px 90px -24px rgba(0,0,0,.9);animation:pop .18s ease}
+.dialog-wide{width:min(100%,580px)}
+.dialog h2{font-size:1.4rem;font-weight:800;letter-spacing:-.01em;line-height:1.2}
+.dialog-lead{color:var(--muted);font-size:.93rem;line-height:1.55;margin-top:8px}
+.dialog-hint{font-size:.84rem;color:var(--muted);margin-top:10px;line-height:1.5}
+.dialog-hint code{font-family:var(--mono);background:var(--surface-2);border:1px solid var(--line-strong);padding:1px 7px;border-radius:6px;color:var(--ink);font-size:.86em}
+.dialog-icon{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:rgba(143,123,255,.15);border:1px solid rgba(143,123,255,.32);color:var(--accent-2);margin-bottom:14px}
+.field{display:flex;flex-direction:column;gap:6px;margin-top:16px;min-width:0}
+.field label{font-size:.82rem;font-weight:700;color:#cfc8e8}
+.field label .req{color:var(--accent)}
+.field input,.field select,.field textarea{width:100%;padding:11px 13px;border-radius:12px;border:1px solid var(--line-strong);background:var(--bg);color:var(--ink);font:inherit;font-size:.97rem}
+.field textarea{min-height:96px;resize:vertical;line-height:1.5}
+.field select{height:44px;padding:0 10px}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--accent-2);box-shadow:0 0 0 3px rgba(143,123,255,.2)}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.dialog-actions{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin-top:22px}
+.admin-section{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.admin-section h3{font-size:1rem;font-weight:800}
+.admin-text{color:var(--muted);font-size:.88rem;line-height:1.5;margin-top:6px}
+.admin-row{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+.admin-section .dialog-actions{margin-top:14px}
+.danger-zone{margin-top:24px;padding:16px 16px;border:1px solid rgba(255,92,122,.3);border-radius:16px;display:flex;align-items:center;justify-content:space-between;gap:12px 16px;flex-wrap:wrap;background:rgba(255,92,122,.05)}
+.danger-zone .admin-text{margin-top:4px;max-width:40ch}
+
+/* ---------- Lightbox ---------- */
+.lightbox{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:70px 22px 26px;background:rgba(6,4,14,.94);animation:fade .15s ease}
+.lightbox-bar{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 20px}
+.lightbox-caption{font-family:var(--mono);font-size:.82rem;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lightbox-close{width:42px;height:42px;flex:none;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08);border:1px solid var(--line-strong);color:var(--ink);cursor:pointer}
+.lightbox-close:hover{background:var(--surface-2)}
+.lightbox-img{max-width:100%;max-height:calc(100vh - 110px);border-radius:12px;box-shadow:0 30px 90px -20px rgba(0,0,0,.9);object-fit:contain}
+.lightbox-nav{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.09);border:1px solid var(--line-strong);color:var(--ink);cursor:pointer;transition:background .15s}
+.lightbox-nav:hover{background:var(--accent-2);color:#140d24;border-color:transparent}
+.lightbox-nav.prev{left:16px}
+.lightbox-nav.next{right:16px}
+
+/* ---------- Toasts ---------- */
+.toasts{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:95;display:flex;flex-direction:column;align-items:center;gap:8px;width:max-content;max-width:calc(100% - 28px);pointer-events:none}
+.toast{padding:11px 18px;border-radius:14px;background:#282250;border:1px solid var(--line-strong);color:var(--ink);font-size:.9rem;font-weight:600;line-height:1.4;text-align:center;box-shadow:0 16px 36px -14px rgba(0,0,0,.85);animation:toastin .2s ease;transition:opacity .22s ease, transform .22s ease}
+.toast.is-out{opacity:0;transform:translateY(6px)}
+.toast-error{background:#3b1c2a;border-color:rgba(255,92,122,.55);color:#ffd6de}
+
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes toastin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1000px){
+  .hero{grid-template-columns:1fr;gap:34px}
+  .participants{position:static}
+  .people{max-height:none}
+  .scoreboard{max-width:none}
+}
+@media (max-width:720px){
+  .topbar-inner{padding:10px 16px;gap:10px}
+  .nav{order:3;width:100%;overflow-x:auto;padding-bottom:2px}
+  main{padding:28px 16px 56px}
+  .footer{padding:20px 16px 26px}
+  .hero-lead{margin-top:20px}
+  .scoreboard{margin-top:26px;padding:18px 18px 20px}
+  .detail-actions{padding-top:0}
+  .dialog{padding:20px}
+  .field-row{grid-template-columns:1fr}
+  .lightbox{padding:64px 10px 20px}
+  .lightbox-nav.prev{left:8px}
+  .lightbox-nav.next{right:8px}
+  .dropzone{flex-direction:column;text-align:center}
+}
+@media (max-width:520px){
+  .btn-label{display:none}
+  .game-grid{grid-template-columns:1fr;gap:18px}
+  .shots{grid-template-columns:1fr 1fr;gap:10px}
+  .shot-del{width:30px;height:30px}
+  .dialog-actions .btn{flex:1 1 auto}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms !important;transition-duration:.001ms !important;scroll-behavior:auto !important}
+}
+
+/* ---------- Аккаунт, вход и регистрация ---------- */
+.user-chip{display:inline-flex;align-items:center;flex-wrap:wrap;gap:5px 8px;max-width:min(100%,560px);padding:5px 12px 5px 8px;border-radius:22px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);font:inherit;font-weight:700;font-size:.88rem;cursor:pointer;transition:background .15s, border-color .15s}
+.chip-roles{display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap;max-width:100%;min-width:0}
+.chip-roles .role-badge{flex:none;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.user-chip:hover{background:var(--surface-2);border-color:rgba(143,123,255,.5)}
+.user-chip .avatar{width:28px;height:28px;font-size:.78rem;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#150f26;flex:none}
+.user-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.role-badge{flex:none;display:inline-flex;align-items:center;font-family:var(--mono);font-size:.66rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--line-strong);color:#d6d0ec;white-space:nowrap;line-height:1.5}
+.role-badge.rb-green{color:#7ff0c1;background:rgba(61,220,151,.13);border-color:rgba(61,220,151,.42)}
+.role-badge.rb-violet{color:#c7bcff;background:rgba(143,123,255,.16);border-color:rgba(143,123,255,.48)}
+.role-badge.rb-orange{color:#ffb38a;background:rgba(255,107,61,.15);border-color:rgba(255,107,61,.48)}
+.role-badge.rb-pink{color:#ffa3cd;background:rgba(255,92,160,.15);border-color:rgba(255,92,160,.48)}
+.role-badge.rb-blue{color:#9cc4ff;background:rgba(90,150,255,.15);border-color:rgba(90,150,255,.48)}
+.role-badge.rb-yellow{color:#ffe08a;background:rgba(255,200,87,.14);border-color:rgba(255,200,87,.42)}
+.role-badge.rb-gray{color:#c9c3df;background:rgba(255,255,255,.06);border-color:var(--line-strong)}
+.link-btn{background:none;border:0;padding:0;color:var(--accent-2);font:inherit;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.link-btn:hover{color:#b9adff}
+.footer-right{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+.dialog-switch{margin-top:16px;font-size:.88rem;color:var(--muted);text-align:center}
+.dialog-lead code,.setup-note code,.steps code{font-family:var(--mono);background:var(--surface-2);border:1px solid var(--line);padding:1px 6px;border-radius:6px;color:var(--ink);font-size:.86em;overflow-wrap:anywhere}
+.me-line{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:.95rem;flex-wrap:wrap;color:#d6d0ec}
+.me-roles{display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap}
+.me-line .avatar{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#150f26;flex:none}
+.me-login{font-family:var(--mono);font-size:.82rem;color:var(--muted)}
+.you-tag{font-family:var(--mono);font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:4px 8px;border:1px dashed var(--line-strong);border-radius:999px}
+.users-list{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:8px;max-height:320px;overflow:auto;margin-right:-4px;padding-right:4px}
+.user-row{display:flex;flex-direction:column;gap:8px;padding:9px 10px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.02)}
+.user-row-top{display:flex;align-items:center;gap:10px;min-width:0;flex-wrap:wrap}
+.user-row-badges{display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap;flex:none;max-width:100%}
+.user-row-badges:empty{display:none}
+.user-row-top .user-row-main{flex:1 1 120px}
+.user-roles{display:flex;gap:6px;flex-wrap:wrap}
+.role-chip{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:999px;border:1px dashed var(--line-strong);background:transparent;color:var(--muted);font:inherit;font-size:.78rem;font-weight:600;line-height:1.3;cursor:pointer;transition:background .15s, border-color .15s, color .15s}
+.role-chip:hover{border-color:var(--ink);color:var(--ink);border-style:solid}
+.role-chip[disabled]{opacity:.55;cursor:progress}
+.role-chip.is-on{border-style:solid;font-weight:700}
+.role-chip.rb-green.is-on{color:#7ff0c1;background:rgba(61,220,151,.13);border-color:rgba(61,220,151,.45)}
+.role-chip.rb-violet.is-on{color:#c7bcff;background:rgba(143,123,255,.16);border-color:rgba(143,123,255,.5)}
+.role-chip.rb-orange.is-on{color:#ffb38a;background:rgba(255,107,61,.15);border-color:rgba(255,107,61,.5)}
+.role-chip.rb-pink.is-on{color:#ffa3cd;background:rgba(255,92,160,.15);border-color:rgba(255,92,160,.5)}
+.role-chip.rb-blue.is-on{color:#9cc4ff;background:rgba(90,150,255,.15);border-color:rgba(90,150,255,.5)}
+.role-chip.rb-yellow.is-on{color:#ffe08a;background:rgba(255,200,87,.14);border-color:rgba(255,200,87,.45)}
+.role-chip.rb-gray.is-on{color:#c9c3df;background:rgba(255,255,255,.07);border-color:var(--line-strong)}
+.person-lock{display:inline-grid;place-items:center;width:26px;height:26px;color:var(--muted);opacity:.7;flex:none}
+.footer-dot{opacity:.6}
+.user-row .avatar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:.9rem;color:#150f26;flex:none}
+.user-row-main{min-width:0;display:flex;flex-direction:column;gap:1px}
+.user-row-name{font-weight:700;font-size:.94rem;overflow-wrap:anywhere}
+.user-row-login{font-family:var(--mono);font-size:.76rem;color:var(--muted);overflow-wrap:anywhere}
+.user-row-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+
+/* ---------- Экраны загрузки, ошибки и подключения сервера ---------- */
+.screen-center{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:90px 20px;color:var(--muted);text-align:center}
+.spinner{width:38px;height:38px;border-radius:50%;border:3px solid rgba(255,255,255,.14);border-top-color:var(--accent);animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.setup{max-width:700px;margin:8px auto 0}
+.setup h1{font-size:clamp(2rem,4.6vw,3rem);font-weight:900;letter-spacing:-.02em;line-height:1.05}
+.steps{margin:22px 0 0;padding:0 0 0 22px;color:#d6d0ec;line-height:1.62;font-size:.96rem}
+.steps li{margin-bottom:8px}
+.setup form{margin-top:24px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px}
+.setup form .field{margin-top:0}
+.setup .dialog-actions.left{justify-content:flex-start;margin-top:16px}
+.setup-note{margin-top:16px;font-size:.86rem;color:var(--muted);line-height:1.55}
+
+@media (max-width:720px){
+  .user-row-actions{justify-content:flex-start}
+  .user-row-top .user-row-actions{margin-left:auto}
+  .dialog-lead code{overflow-wrap:anywhere}
+}
+@media (max-width:520px){
+  .user-chip{max-width:min(100%,320px);gap:5px 6px;padding:5px 9px 5px 6px}
+  .chip-roles{max-width:100%}
+  .role-badge{font-size:.58rem;padding:2px 6px;letter-spacing:.03em}
+}
+
+/* ---------- Аватары и роли ---------- */
+.avatar{overflow:hidden}
+.avatar.avatar-img{padding:0;background:var(--surface-2);display:block;border:1px solid var(--line-strong)}
+.avatar.avatar-img img{width:100%;height:100%;object-fit:cover;display:block;border-radius:50%}
+.avatar.avatar-lg{width:64px;height:64px;font-size:1.5rem}
+.avatar-edit{display:flex;align-items:center;gap:16px;margin-top:12px;flex-wrap:wrap}
+.avatar-actions{flex:1 1 240px;min-width:0}
+.avatar-buttons{display:flex;gap:8px;flex-wrap:wrap}
+.avatar-actions .admin-text{margin-top:8px}
+
+.roles-list{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.role-row{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:10px;align-items:center;padding:7px 10px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.02)}
+.role-row-main{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
+.role-note{font-size:.76rem;color:var(--muted)}
+.role-dot{width:12px;height:12px;border-radius:50%;display:inline-block;flex:none}
+.role-dot.rb-green,.swatch.rb-green{background:#3ddc97}
+.role-dot.rb-violet,.swatch.rb-violet{background:#8f7bff}
+.role-dot.rb-orange,.swatch.rb-orange{background:#ff6b3d}
+.role-dot.rb-pink,.swatch.rb-pink{background:#ff5ca0}
+.role-dot.rb-blue,.swatch.rb-blue{background:#5a96ff}
+.role-dot.rb-yellow,.swatch.rb-yellow{background:#ffc857}
+.role-dot.rb-gray,.swatch.rb-gray{background:#8d87a8}
+.role-form{margin-top:14px;padding:12px 14px;border:1px dashed var(--line-strong);border-radius:14px;background:rgba(255,255,255,.02)}
+.role-form h4{margin:0;font-size:.9rem;font-weight:800}
+.role-form-row{display:flex;gap:8px 10px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.role-form input[type=text]{flex:1 1 200px;min-width:0;height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--line-strong);background:var(--bg);color:var(--ink);font:inherit;font-size:.93rem}
+.role-form input[type=text]::placeholder{color:var(--muted);opacity:.8}
+.role-form input[type=text]:focus{outline:none;border-color:var(--accent-2);box-shadow:0 0 0 3px rgba(143,123,255,.2)}
+.swatches{display:inline-flex;gap:7px;align-items:center;flex-wrap:wrap}
+.swatch{width:28px;height:28px;border-radius:50%;border:2px solid transparent;cursor:pointer;padding:0;outline-offset:2px;transition:transform .12s}
+.swatch:hover{transform:scale(1.08)}
+.swatch.is-active{border-color:var(--ink);box-shadow:0 0 0 2px rgba(255,255,255,.18)}
+.check{display:inline-flex;align-items:center;gap:7px;font-size:.86rem;color:#d6d0ec;cursor:pointer;margin-left:6px}
+.check input{width:16px;height:16px;accent-color:var(--accent-2);cursor:pointer}
+.role-select{height:36px;max-width:180px;border-radius:10px;border:1px solid var(--line-strong);background:var(--bg);color:var(--ink);font:inherit;font-size:.85rem;padding:0 8px;cursor:pointer}
+.role-select:focus{outline:none;border-color:var(--accent-2);box-shadow:0 0 0 3px rgba(143,123,255,.2)}
+.role-select[disabled]{opacity:.55;cursor:progress}
+.user-row-name .role-badge{margin-left:4px;vertical-align:1px}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#/" aria-label="СДВГ — на главную">
+      <img class="brand-logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjU2IiByb2xlPSJpbWciIGFyaWEtbGFiZWw9ItCh0JTQktCTIj4KICA8ZGVmcz4KICAgIDxwYXR0ZXJuIGlkPSJzdHJpcGVzIiB3aWR0aD0iNDQiIGhlaWdodD0iNDQiIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiIHBhdHRlcm5UcmFuc2Zvcm09InJvdGF0ZSg0NSkiPgogICAgICA8cmVjdCB3aWR0aD0iNDQiIGhlaWdodD0iNDQiIGZpbGw9IiMyYTJmMzciLz4KICAgICAgPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjE1IiBoZWlnaHQ9IjQ0IiBmaWxsPSIjMzgzZTQ4Ii8+CiAgICAgIDxyZWN0IHg9IjE1IiB5PSIwIiB3aWR0aD0iOSIgaGVpZ2h0PSI0NCIgZmlsbD0iIzFiMWUyNCIvPgogICAgICA8cmVjdCB4PSIzMCIgeT0iMCIgd2lkdGg9IjYiIGhlaWdodD0iNDQiIGZpbGw9IiM0MzRhNTUiLz4KICAgICAgPHJlY3QgeD0iMzYiIHk9IjAiIHdpZHRoPSI4IiBoZWlnaHQ9IjQ0IiBmaWxsPSIjMWQyMTI5Ii8+CiAgICA8L3BhdHRlcm4+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9InJlZGdsb3ciIGN4PSIwLjA4IiBjeT0iMC45NiIgcj0iMC45NSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2Q4MzMyZSIgc3RvcC1vcGFjaXR5PSIwLjkyIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMC40MiIgc3RvcC1jb2xvcj0iI2EzMjcyYiIgc3RvcC1vcGFjaXR5PSIwLjQ1Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMC44IiBzdG9wLWNvbG9yPSIjNWExYTIwIiBzdG9wLW9wYWNpdHk9IjAuMDgiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMDAwMDAwIiBzdG9wLW9wYWNpdHk9IjAiLz4KICAgIDwvcmFkaWFsR3JhZGllbnQ+CiAgICA8cGF0dGVybiBpZD0iZG90cyIgd2lkdGg9IjciIGhlaWdodD0iNyIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxjaXJjbGUgY3g9IjIiIGN5PSIyIiByPSIxLjA1IiBmaWxsPSIjZmZmZmZmIiBmaWxsLW9wYWNpdHk9IjAuMjIiLz4KICAgIDwvcGF0dGVybj4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZG90ZmFkZSIgeDE9IjAiIHkxPSIxIiB4Mj0iMC43NSIgeTI9IjAuMjUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZmZmZmYiIHN0b3Atb3BhY2l0eT0iMC45Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMC41NSIgc3RvcC1jb2xvcj0iI2ZmZmZmZiIgc3RvcC1vcGFjaXR5PSIwLjI1Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmZmZmZiIgc3RvcC1vcGFjaXR5PSIwIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPG1hc2sgaWQ9ImRvdG1hc2siPgogICAgICA8cmVjdCB3aWR0aD0iMjU2IiBoZWlnaHQ9IjI1NiIgZmlsbD0idXJsKCNkb3RmYWRlKSIvPgogICAgPC9tYXNrPgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iMjU2IiBoZWlnaHQ9IjI1NiIgZmlsbD0idXJsKCNzdHJpcGVzKSIvPgogIDxyZWN0IHdpZHRoPSIyNTYiIGhlaWdodD0iMjU2IiBmaWxsPSJ1cmwoI3JlZGdsb3cpIi8+CiAgPHJlY3Qgd2lkdGg9IjI1NiIgaGVpZ2h0PSIyNTYiIGZpbGw9InVybCgjZG90cykiIG1hc2s9InVybCgjZG90bWFzaykiLz4KICA8ZyBmaWxsPSJub25lIiBzdHJva2U9IiNmZjNiMzAiIHN0cm9rZS13aWR0aD0iMTEiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiIHN0cm9rZS1saW5lY2FwPSJidXR0Ij4KICAgIDxwb2x5bGluZSBwb2ludHM9Ijg4LDg0IDEyOCw2MCAxNjgsODQiLz4KICAgIDxwb2x5bGluZSBwb2ludHM9Ijg4LDEwNCAxMjgsODAgMTY4LDEwNCIvPgogIDwvZz4KICA8dGV4dCB4PSIxMzMiIHk9IjE3MSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IidBcmlhbCBCbGFjaycsJ1NlZ29lIFVJIEJsYWNrJyxJbXBhY3QsQXJpYWwsc2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjkwMCIgZm9udC1zaXplPSI4NiIgdGV4dExlbmd0aD0iMjA0IiBsZW5ndGhBZGp1c3Q9InNwYWNpbmdBbmRHbHlwaHMiIGZpbGw9IiNmZjNiMzAiPtCh0JTQktCTPC90ZXh0PgogIDx0ZXh0IHg9IjEyOCIgeT0iMTY2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iJ0FyaWFsIEJsYWNrJywnU2Vnb2UgVUkgQmxhY2snLEltcGFjdCxBcmlhbCxzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iOTAwIiBmb250LXNpemU9Ijg2IiB0ZXh0TGVuZ3RoPSIyMDQiIGxlbmd0aEFkanVzdD0ic3BhY2luZ0FuZEdseXBocyIgZmlsbD0iI2YzZWVlNCI+0KHQlNCS0JM8L3RleHQ+CiAgPGcgc3Ryb2tlPSIjZjNlZWU0IiBzdHJva2Utd2lkdGg9IjMuNiI+CiAgICA8bGluZSB4MT0iODYiIHkxPSIxOTIiIHgyPSIxMTYiIHkyPSIxOTIiLz4KICAgIDxsaW5lIHgxPSIxNDAiIHkxPSIxOTIiIHgyPSIxNzAiIHkyPSIxOTIiLz4KICA8L2c+CiAgPHJlY3QgeD0iMTIxIiB5PSIxODUiIHdpZHRoPSIxNCIgaGVpZ2h0PSIxNCIgZmlsbD0iI2ZmM2IzMCIgdHJhbnNmb3JtPSJyb3RhdGUoNDUgMTI4IDE5MikiLz4KPC9zdmc+Cg==" alt="" width="40" height="40">
+      <span class="brand-name">СДВГ</span>
+    </a>
+    <nav class="nav" aria-label="Разделы сайта">
+      <a href="#/" data-nav="home">Главная</a>
+      <a href="#/games" data-nav="games">Игры и скриншоты</a>
+    </nav>
+    <div class="admin-slot" id="adminSlot"></div>
+  </div>
+</header>
+
+<div id="banner" class="banner" hidden></div>
+
+<main id="app" aria-live="off"></main>
+
+<footer class="footer">
+  <span>СДВГ · игровое комьюнити</span>
+  <span class="footer-right"><span>Данные хранятся в Google Таблице через Apps Script</span><span id="serverSettingsSlot"></span></span>
+</footer>
+
+<div id="modalRoot"></div>
+<div id="lightboxRoot"></div>
+<div id="toasts" class="toasts" aria-live="polite"></div>
+
+<noscript>
+  <p style="padding:24px;text-align:center">Для работы сайта нужен включённый JavaScript.</p>
+</noscript>
+
+<script>// Адрес сервера Google Apps Script (веб-приложение, ссылка заканчивается на /exec).
+// Это адрес вашего развёртывания; его также можно поменять прямо на сайте кнопкой «Адрес сервера».
+window.SDVG_CONFIG = {
+  API_URL: 'https://script.google.com/macros/s/AKfycbxX2GyJ3LUIA3vM0X3sj9wdoYXjUjHr2t9-O6vBSafW5wmVaKvoPJsJGhGIYZme440J/exec'
+};
+</script>
+<script>'use strict';
+// Общая часть клиента: константы, значки, состояние, связь с Google Apps Script,
+// тосты, модальные окна и маршрутизация. Интерфейс — в app.js.
+
+var STATUSES = ['Играем', 'В планах', 'Пройдено', 'Заброшено'];
+var STATUS_CLASS = { 'Играем': 'st-playing', 'В планах': 'st-planned', 'Пройдено': 'st-done', 'Заброшено': 'st-dropped' };
+var GENRES = ['Шутер', 'RPG', 'Выживание', 'Кооп', 'Хоррор', 'Песочница', 'Гонки', 'Стратегия', 'Инди'];
+var MAX_SHOT_DIM = 1280;
+var SHOT_QUALITY = 0.8;
+var MAX_NAME = 40;
+var MAX_TITLE = 60;
+var MAX_GENRE = 30;
+var MAX_DESC = 600;
+var MIN_PASSWORD = 6;
+var LOGIN_RE = /^[A-Za-z0-9_.-]{3,32}$/;
+var ROLE_COLORS = ['green', 'violet', 'orange', 'pink', 'blue', 'yellow', 'gray'];
+var ROLE_COLOR_NAMES = { green: 'зелёный', violet: 'фиолетовый', orange: 'оранжевый', pink: 'розовый', blue: 'синий', yellow: 'жёлтый', gray: 'серый' };
+var DEFAULT_ROLES = [
+  { id: 'admin', name: 'Админ', color: 'green', admin: true },
+  { id: 'user', name: 'Участник', color: 'gray', admin: false }
+];
+
+var LS_URL = 'sdvg-api-url';
+var LS_TOKEN = 'sdvg-token';
+
+// Состояние приложения (только в памяти; данные живут на сервере).
+var app = {
+  screen: 'loading',      // loading | ready | error | setup
+  error: '',
+  data: null,
+  user: null,
+  setup: { initialized: false, needsCode: false },
+  editingCount: false,
+  countError: '',
+  query: '',
+  status: '',
+  lightbox: null,
+  busy: false
+};
+var apiUrl = '';
+var authToken = '';
+var modal = null;
+var modalTrigger = null;
+var lightboxTrigger = null;
+var lastRouteKey = null;
+
+// ---------- Значки ----------
+var ICONS = {
+  lock: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+  pencil: '<path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3Z"/><path d="m13.5 6.5 3 3"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  x: '<path d="M6 6l12 12M18 6 6 18"/>',
+  trash: '<path d="M4 7h16M9 7V5h6v2M7 7l1 13h8l1-13M10 11v5M14 11v5"/>',
+  'arrow-left': '<path d="M19 12H5M11 6l-6 6 6 6"/>',
+  gamepad: '<path d="M7 8h10a4 4 0 0 1 4 4v1a4 4 0 0 1-7 2.6L12 14l-2 1.6A4 4 0 0 1 3 13v-1a4 4 0 0 1 4-4Z"/><path d="M8 11v2M7 12h2M15.5 11.5h.01M17.5 13.5h.01"/>',
+  image: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m21 15-5-5-9 9"/>',
+  upload: '<path d="M12 16V5M7 10l5-5 5 5M4 19h16"/>',
+  search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+  sliders: '<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>',
+  shield: '<path d="M12 3 5 6v5c0 4.4 3 8.3 7 10 4-1.7 7-5.6 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/>',
+  'chevron-left': '<path d="m15 6-6 6 6 6"/>',
+  'chevron-right': '<path d="m9 6 6 6-6 6"/>',
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/>'
+};
+
+function icon(name, size) {
+  size = size || 18;
+  return '<svg class="ic" width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + (ICONS[name] || '') + '</svg>';
+}
+function $(sel, root) { return (root || document).querySelector(sel); }
+function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+function esc(v) {
+  return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+  });
+}
+function uid() {
+  return Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+}
+function plural(n, one, few, many) {
+  var n10 = n % 10, n100 = n % 100;
+  if (n10 === 1 && n100 !== 11) return one;
+  if (n10 >= 2 && n10 <= 4 && (n100 < 12 || n100 > 14)) return few;
+  return many;
+}
+function clampText(v, max) {
+  return String(v == null ? '' : v).replace(/\s+/g, ' ').trim().slice(0, max);
+}
+function initials(title) {
+  var words = String(title || '').trim().split(/\s+/).filter(Boolean);
+  var s = words.slice(0, 2).map(function (w) { return w.charAt(0); }).join('').toUpperCase();
+  return s || '?';
+}
+function hashInt(str) {
+  var h = 0, s = String(str || '');
+  for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
+  return h;
+}
+function formatDate(ts) {
+  var d = new Date(ts);
+  if (isNaN(d.getTime())) return '';
+  try {
+    return d.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' });
+  } catch (e) {
+    return d.toLocaleDateString();
+  }
+}
+function formatNum(n) {
+  try { return Number(n).toLocaleString('ru-RU'); } catch (e) { return String(n); }
+}
+function avatarLetter(name) {
+  var s = String(name || '').trim();
+  return s ? s.charAt(0).toUpperCase() : '?';
+}
+function normalizeAvatar(a) {
+  if (!a || typeof a !== 'object' || !a.url) return null;
+  return { url: String(a.url), altUrl: String(a.altUrl || '') };
+}
+function normalizeUser(u) {
+  if (!u || typeof u !== 'object') return null;
+  // Роли: новый формат — массив roles; старый (одна роль в role) тоже понимаем.
+  var roles = [];
+  if (Array.isArray(u.roles)) {
+    u.roles.forEach(function (id) { id = String(id); if (id && roles.indexOf(id) === -1) roles.push(id); });
+  }
+  if (!roles.length && u.role) roles.push(String(u.role));
+  if (!roles.length) roles.push('user');
+  var admin = !!u.isAdmin;
+  if (u.isAdmin === undefined) admin = roles.some(function (id) { return !!roleById(id).admin; });
+  return {
+    id: String(u.id || ''),
+    login: String(u.login || ''),
+    name: String(u.name || u.login || ''),
+    roles: roles,
+    isAdmin: admin,
+    avatar: normalizeAvatar(u.avatar)
+  };
+}
+function userRoleIds(user) {
+  if (!user) return ['user'];
+  if (Array.isArray(user.roles) && user.roles.length) return user.roles.slice();
+  return ['user'];
+}
+function roleBadgesHtml(roleIds) {
+  var ids = Array.isArray(roleIds) ? roleIds : [roleIds];
+  var html = '';
+  ids.forEach(function (id) { html += roleBadgeHtml(roleById(id)); });
+  return html;
+}
+function normalizeRole(r) {
+  return {
+    id: String(r && r.id || ''),
+    name: String(r && r.name || 'Роль'),
+    color: r && ROLE_COLORS.indexOf(r.color) !== -1 ? r.color : 'violet',
+    admin: !!(r && r.admin)
+  };
+}
+function siteRoles() {
+  var roles = app.data && app.data.roles;
+  return Array.isArray(roles) && roles.length ? roles : DEFAULT_ROLES;
+}
+function roleById(id) {
+  var roles = siteRoles();
+  for (var i = 0; i < roles.length; i++) if (roles[i].id === id) return roles[i];
+  for (var j = 0; j < roles.length; j++) if (roles[j].id === 'user') return roles[j];
+  return { id: 'user', name: 'Участник', color: 'gray', admin: false };
+}
+function roleBadgeHtml(role) {
+  if (!role) return '';
+  return '<span class="role-badge rb-' + esc(role.color) + '">' + esc(role.name) + '</span>';
+}
+// Круглый аватар: фото пользователя (если загружено) или буква имени на цветном фоне.
+function avatarHtml(person, extraClass) {
+  var cls = 'avatar' + (extraClass ? ' ' + extraClass : '');
+  var av = person && person.avatar;
+  if (av && av.url) {
+    return '<span class="' + cls + ' avatar-img"><img src="' + esc(av.url) + '" data-alt="' + esc(av.altUrl || '') + '" onerror="sdvgImgFallback(this)" alt=""></span>';
+  }
+  var key = person && (person.id || person.name) ? String(person.id || person.name) : '';
+  return '<span class="' + cls + ' av-' + (hashInt(key) % 6) + '" aria-hidden="true">' + esc(avatarLetter(person && person.name)) + '</span>';
+}
+function isAdmin() {
+  return !!(app.user && app.user.isAdmin);
+}
+function siteData() {
+  return app.data || { count: 0, participants: [], games: [], roles: DEFAULT_ROLES, users: null };
+}
+function findGame(id) {
+  var games = siteData().games;
+  for (var i = 0; i < games.length; i++) if (games[i].id === id) return games[i];
+  return null;
+}
+function allShotsCount(list) {
+  return list.reduce(function (sum, g) { return sum + g.screenshots.length; }, 0);
+}
+
+// ---------- Локальные настройки: адрес сервера и токен ----------
+function getStoredUrl() {
+  try { return String(localStorage.getItem(LS_URL) || '').trim(); } catch (e) { return ''; }
+}
+function setStoredUrl(v) {
+  try {
+    if (v) localStorage.setItem(LS_URL, v); else localStorage.removeItem(LS_URL);
+  } catch (e) { /* хранилище недоступно — адрес останется только в памяти */ }
+}
+function resolveApiUrl() {
+  var stored = getStoredUrl();
+  if (stored) return stored;
+  var cfg = window.SDVG_CONFIG && window.SDVG_CONFIG.API_URL ? String(window.SDVG_CONFIG.API_URL) : '';
+  return cfg.trim();
+}
+function getStoredToken() {
+  try { return String(localStorage.getItem(LS_TOKEN) || ''); } catch (e) { return ''; }
+}
+function setStoredToken(t) {
+  try {
+    if (t) localStorage.setItem(LS_TOKEN, t); else localStorage.removeItem(LS_TOKEN);
+  } catch (e) { /* ignore */ }
+}
+function clearSession() {
+  authToken = '';
+  app.user = null;
+  setStoredToken('');
+}
+function setSession(token, user) {
+  authToken = token || '';
+  app.user = normalizeUser(user);
+  setStoredToken(authToken);
+}
+
+// ---------- Запросы к Apps Script ----------
+function apiError(code, message) {
+  var e = new Error(message || 'Ошибка');
+  e.code = code || 'server';
+  return e;
+}
+
+async function api(action, payload, baseUrl) {
+  var url = String(baseUrl || apiUrl || '').trim();
+  if (!url) throw apiError('no-url', 'Адрес сервера не указан.');
+  var body = Object.assign({ action: action }, payload || {});
+  if (!body.token && authToken && !baseUrl) body.token = authToken;
+  var controller = null;
+  var timer = null;
+  try {
+    if (typeof AbortController !== 'undefined') {
+      controller = new AbortController();
+      timer = setTimeout(function () { controller.abort(); }, 30000);
+    }
+  } catch (e) { controller = null; }
+  var res;
+  try {
+    res = await fetch(url, {
+      method: 'POST',
+      redirect: 'follow',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(body),
+      signal: controller ? controller.signal : undefined
+    });
+  } catch (err) {
+    if (timer) clearTimeout(timer);
+    if (err && err.name === 'AbortError') {
+      throw apiError('timeout', 'Сервер не ответил за 30 секунд. Проверьте интернет и попробуйте ещё раз.');
+    }
+    throw apiError('network', 'Нет связи с сервером. Проверьте интернет и адрес сервера (кнопка «Адрес сервера» внизу страницы).');
+  }
+  if (timer) clearTimeout(timer);
+  var text = '';
+  try { text = await res.text(); } catch (e) { text = ''; }
+  var json = null;
+  try { json = JSON.parse(text); } catch (e) { json = null; }
+  if (!json || typeof json !== 'object') {
+    throw apiError('bad-response', 'Сервер вернул неожиданный ответ. Проверьте, что веб-приложение Apps Script развёрнуто с доступом «Все» и адрес заканчивается на /exec.');
+  }
+  if (json.ok !== true) {
+    var code = json.code || 'server';
+    var msg = json.error || 'Ошибка сервера.';
+    if (code === 'auth' && authToken && !baseUrl) {
+      var had = !!app.user;
+      clearSession();
+      if (had) toast('Сессия истекла — войдите в аккаунт снова', 'error', 4200);
+      if (typeof renderAdminSlot === 'function') renderAdminSlot();
+      if (!modal && typeof render === 'function') render();
+    }
+    throw apiError(code, msg);
+  }
+  return json;
+}
+
+function applyServerData(data) {
+  data = data || {};
+  var games = Array.isArray(data.games) ? data.games.map(function (g) {
+    var shots = Array.isArray(g.screenshots) ? g.screenshots : [];
+    return {
+      id: String(g.id),
+      title: String(g.title || 'Без названия'),
+      genre: String(g.genre || ''),
+      status: STATUSES.indexOf(g.status) !== -1 ? g.status : STATUSES[0],
+      description: String(g.description || ''),
+      createdAt: +g.createdAt || 0,
+      screenshots: shots.filter(function (s) { return s && s.url; }).map(function (s) {
+        return { id: String(s.id), url: String(s.url), altUrl: String(s.altUrl || ''), w: +s.w || 0, h: +s.h || 0 };
+      })
+    };
+  }) : [];
+  app.data = {
+    count: Math.max(0, Math.floor(+data.count || 0)),
+    participants: (Array.isArray(data.participants) ? data.participants : []).map(function (p) {
+      return {
+        id: String(p.id),
+        name: String(p.name),
+        userId: String(p.userId || ''),
+        avatar: normalizeAvatar(p.avatar),
+        roles: Array.isArray(p.roles) ? p.roles.map(String) : []
+      };
+    }),
+    games: games,
+    roles: Array.isArray(data.roles) && data.roles.length ? data.roles.map(normalizeRole) : DEFAULT_ROLES.slice(),
+    users: Array.isArray(data.users) ? data.users.map(function (u) {
+      var nu = normalizeUser(u);
+      nu.createdAt = +u.createdAt || 0;
+      nu.lastLogin = +u.lastLogin || 0;
+      return nu;
+    }) : null
+  };
+}
+
+// Фолбэк для картинок с Google Диска: если основной адрес не загрузился, пробуем запасной.
+function sdvgImgFallback(img) {
+  try {
+    var alt = img.getAttribute('data-alt');
+    if (alt && img.getAttribute('data-alt-used') !== '1') {
+      img.setAttribute('data-alt-used', '1');
+      img.src = alt;
+    } else {
+      img.onerror = null;
+    }
+  } catch (e) { /* ignore */ }
+}
+
+// ---------- Тосты ----------
+function toast(msg, kind, ms) {
+  var root = document.getElementById('toasts');
+  if (!root) return;
+  var el = document.createElement('div');
+  el.className = 'toast' + (kind === 'error' ? ' toast-error' : '');
+  el.textContent = msg;
+  root.appendChild(el);
+  setTimeout(function () {
+    el.classList.add('is-out');
+    setTimeout(function () { el.remove(); }, 240);
+  }, ms || 2800);
+}
+
+// ---------- Маршруты ----------
+function getRoute() {
+  var raw = String(location.hash || '').replace(/^#\/?/, '');
+  if (!raw) return { name: 'home' };
+  var parts = raw.split('/').filter(Boolean);
+  if (parts[0] === 'games') {
+    if (parts.length === 1) return { name: 'games' };
+    if (parts.length === 2) return { name: 'game', id: decodeURIComponent(parts[1]) };
+  }
+  return { name: 'notfound' };
+}
+function go(hash) {
+  if (location.hash === hash) render();
+  else location.hash = hash;
+}
+
+// ---------- Модальные окна ----------
+function showModal(cfg) {
+  if (!modal) modalTrigger = document.activeElement;
+  modal = cfg;
+  renderModal();
+}
+function clearModalDom() {
+  modal = null;
+  var root = document.getElementById('modalRoot');
+  if (root) root.innerHTML = '';
+  if (!app.lightbox) document.body.classList.remove('modal-open');
+}
+function closeModal(restoreFocus) {
+  if (!modal) return;
+  clearModalDom();
+  if (restoreFocus !== false && modalTrigger && document.contains(modalTrigger) && typeof modalTrigger.focus === 'function') {
+    try { modalTrigger.focus(); } catch (e) { /* ignore */ }
+  }
+  if (restoreFocus !== false) modalTrigger = null;
+}
+function trapFocus(e) {
+  var root = document.getElementById('modalRoot');
+  var dlg = root && root.querySelector('.dialog');
+  if (!dlg) return;
+  var all = dlg.querySelectorAll('button, [href], input:not([type=hidden]), select, textarea, [tabindex]:not([tabindex="-1"])');
+  var f = [];
+  for (var i = 0; i < all.length; i++) {
+    if (!all[i].disabled && all[i].offsetParent !== null) f.push(all[i]);
+  }
+  if (!f.length) { e.preventDefault(); return; }
+  var first = f[0], last = f[f.length - 1];
+  var active = document.activeElement;
+  if (e.shiftKey && (active === first || !dlg.contains(active))) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && (active === last || !dlg.contains(active))) { e.preventDefault(); first.focus(); }
+}
+function renderModal() {
+  var root = document.getElementById('modalRoot');
+  if (!root) return;
+  if (!modal) {
+    root.innerHTML = '';
+    if (!app.lightbox) document.body.classList.remove('modal-open');
+    return;
+  }
+  var html = '';
+  if (modal.type === 'login') html = loginModalHtml();
+  else if (modal.type === 'register') html = registerModalHtml();
+  else if (modal.type === 'game-form') html = gameFormModalHtml();
+  else if (modal.type === 'confirm') html = confirmModalHtml();
+  else if (modal.type === 'account') html = accountModalHtml();
+  else if (modal.type === 'server') html = serverModalHtml();
+  root.innerHTML = html;
+  document.body.classList.add('modal-open');
+  var dlg = root.querySelector('.dialog');
+  if (!dlg) return;
+  var overlay = root.querySelector('[data-overlay]');
+  if (overlay) overlay.addEventListener('mousedown', function (e) { if (e.target === overlay) closeModal(); });
+  Array.prototype.forEach.call(root.querySelectorAll('[data-close]'), function (b) {
+    b.addEventListener('click', function () { closeModal(); });
+  });
+  if (modal.type === 'login') bindLoginModal(dlg);
+  else if (modal.type === 'register') bindRegisterModal(dlg);
+  else if (modal.type === 'game-form') bindGameFormModal(dlg);
+  else if (modal.type === 'confirm') bindConfirmModal(dlg);
+  else if (modal.type === 'account') bindAccountModal(dlg);
+  else if (modal.type === 'server') bindServerModal(dlg);
+  var auto = dlg.querySelector('[data-autofocus]') || dlg.querySelector('.field input:not([type="hidden"]), .field select, .field textarea') || dlg.querySelector('button');
+  if (auto && !auto.disabled) {
+    try {
+      auto.focus();
+      if (auto.tagName === 'INPUT' && auto.type !== 'password' && auto.type !== 'number' && auto.type !== 'file' && typeof auto.setSelectionRange === 'function') {
+        var v = auto.value.length;
+        auto.setSelectionRange(v, v);
+      }
+    } catch (e) { /* ignore */ }
+  }
+}
+</script>
+<script>'use strict';
+// Интерфейс: экраны, главная, библиотека игр, карточка игры, модальные окна и загрузка скриншотов.
+// Общие помощники, состояние и связь с сервером — в core.js.
+
+// ---------- Шапка: блок аккаунта ----------
+function renderAdminSlot() {
+  var slot = document.getElementById('adminSlot');
+  if (!slot) return;
+  if (app.user) {
+    var u = app.user;
+    var ids = userRoleIds(u);
+    var roleNames = ids.map(function (id) { return roleById(id).name; }).join(', ');
+    slot.innerHTML =
+      '<button type="button" class="user-chip" id="accountBtn" aria-label="Аккаунт: ' + esc(u.name) + ', роли: ' + esc(roleNames) + '" title="Аккаунт и настройки">' +
+        '<span class="chip-roles">' + roleBadgesHtml(ids) + '</span>' +
+        avatarHtml(u, 'avatar-sm') +
+        '<span class="user-name">' + esc(u.name) + '</span>' +
+      '</button>' +
+      '<button class="btn btn-ghost btn-sm" id="logoutBtn" type="button">Выйти</button>';
+    document.getElementById('accountBtn').addEventListener('click', openAccountModal);
+    document.getElementById('logoutBtn').addEventListener('click', logout);
+  } else if (apiUrl) {
+    slot.innerHTML =
+      '<button class="btn btn-ghost btn-sm" id="loginBtn" type="button">Войти</button>' +
+      '<button class="btn btn-primary btn-sm" id="registerBtn" type="button">Регистрация</button>';
+    document.getElementById('loginBtn').addEventListener('click', function () { openLogin(); });
+    document.getElementById('registerBtn').addEventListener('click', function () { openRegister(); });
+  } else {
+    slot.innerHTML = '';
+  }
+}
+
+// Кнопка «Адрес сервера» в подвале — только для админа.
+function renderFooterSlot() {
+  var slot = document.getElementById('serverSettingsSlot');
+  if (!slot) return;
+  if (isAdmin()) {
+    slot.innerHTML = '<span class="footer-dot" aria-hidden="true">·</span> <button type="button" class="link-btn" id="serverSettingsBtn">Адрес сервера</button>';
+    document.getElementById('serverSettingsBtn').addEventListener('click', function () { openServerModal(false); });
+  } else {
+    slot.innerHTML = '';
+  }
+}
+
+async function logout() {
+  var token = authToken;
+  clearSession();
+  if (modal) closeModal(false);
+  render();
+  toast('Вы вышли из аккаунта');
+  if (token) {
+    try { await api('logout', { token: token }); } catch (e) { /* локальный выход уже выполнен */ }
+  }
+}
+
+// ---------- Загрузка и отрисовка ----------
+async function boot() {
+  apiUrl = resolveApiUrl();
+  authToken = getStoredToken();
+  if (!apiUrl) {
+    app.screen = 'setup';
+    app.error = '';
+    render();
+    return;
+  }
+  app.screen = 'loading';
+  app.error = '';
+  render();
+  try {
+    if (authToken) {
+      try {
+        var me = await api('me');
+        app.user = normalizeUser(me.user);
+        if (me.data) applyServerData(me.data);
+        if (me.setup) app.setup = me.setup;
+      } catch (e) {
+        if (e.code !== 'auth') throw e;
+      }
+    }
+    if (!app.data) {
+      var res = await api('getData');
+      applyServerData(res.data);
+      app.setup = res.setup || { initialized: true, needsCode: false };
+    }
+    app.screen = 'ready';
+  } catch (e) {
+    app.screen = 'error';
+    app.error = e.message || 'Не удалось загрузить данные.';
+  }
+  render();
+}
+
+function render() {
+  var route = getRoute();
+  var appEl = document.getElementById('app');
+  if (!appEl) return;
+  $$('.nav a').forEach(function (a) {
+    var key = a.getAttribute('data-nav');
+    var active = (key === 'home' && route.name === 'home') || (key === 'games' && (route.name === 'games' || route.name === 'game'));
+    a.classList.toggle('is-active', active);
+    if (active) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+  });
+  renderAdminSlot();
+  renderFooterSlot();
+
+  if (app.screen !== 'ready') {
+    if (app.screen === 'setup') {
+      appEl.innerHTML = setupScreenHtml();
+      bindSetupScreen();
+      document.title = 'Подключение сервера — СДВГ';
+    } else if (app.screen === 'error') {
+      appEl.innerHTML = errorScreenHtml();
+      bindErrorScreen();
+      document.title = 'Нет связи — СДВГ';
+    } else {
+      appEl.innerHTML = loadingScreenHtml();
+      document.title = 'Загрузка — СДВГ';
+    }
+    lastRouteKey = null;
+    return;
+  }
+
+  var routeKey = route.name + ':' + (route.id || '');
+  var changed = routeKey !== lastRouteKey;
+  if (route.name === 'home') {
+    appEl.innerHTML = homeHtml();
+    bindHome();
+    document.title = 'СДВГ — игровое комьюнити';
+  } else if (route.name === 'games') {
+    appEl.innerHTML = gamesPageHtml();
+    bindGamesPage();
+    document.title = 'Игры и скриншоты — СДВГ';
+  } else if (route.name === 'game') {
+    var game = findGame(route.id);
+    if (game) {
+      appEl.innerHTML = detailHtml(game);
+      bindDetail(game);
+      document.title = game.title + ' — СДВГ';
+    } else {
+      appEl.innerHTML = missingGameHtml();
+      document.title = 'Игра не найдена — СДВГ';
+    }
+  } else {
+    appEl.innerHTML = notFoundHtml();
+    document.title = 'Страница не найдена — СДВГ';
+  }
+  if (app.lightbox) renderLightbox();
+  else { var lr = document.getElementById('lightboxRoot'); if (lr) lr.innerHTML = ''; }
+  if (!modal && !app.lightbox) document.body.classList.remove('modal-open');
+  if (changed) {
+    lastRouteKey = routeKey;
+    try { window.scrollTo(0, 0); } catch (e) { /* ignore */ }
+    var h = appEl.querySelector('h1');
+    if (h) {
+      h.setAttribute('tabindex', '-1');
+      try { h.focus({ preventScroll: true }); } catch (e) { try { h.focus(); } catch (e2) { /* ignore */ } }
+    }
+  }
+}
+
+// ---------- Экраны подключения и загрузки ----------
+function loadingScreenHtml() {
+  return '<div class="screen-center" role="status"><div class="spinner" aria-hidden="true"></div><p>Загружаем данные с сервера…</p></div>';
+}
+
+function errorScreenHtml() {
+  return '<section class="setup">' +
+    '<p class="eyebrow">// нет связи</p>' +
+    '<h1>Не удалось загрузить данные</h1>' +
+    '<p class="lead">' + esc(app.error || 'Сервер не ответил.') + '</p>' +
+    '<div class="hero-actions">' +
+      '<button class="btn btn-primary" id="retryBtn" type="button">Повторить</button>' +
+      (isAdmin() ? '<button class="btn btn-ghost" id="changeUrlBtn" type="button">Изменить адрес сервера</button>' : '') +
+    '</div>' +
+  '</section>';
+}
+function bindErrorScreen() {
+  var r = document.getElementById('retryBtn');
+  if (r) r.addEventListener('click', boot);
+  var c = document.getElementById('changeUrlBtn');
+  if (c) c.addEventListener('click', function () { openServerModal(true); });
+}
+
+function setupScreenHtml() {
+  return '<section class="setup">' +
+    '<p class="eyebrow">// подключение сервера</p>' +
+    '<h1>Подключите Google-сервер</h1>' +
+    '<p class="lead">Аккаунты, счётчик, участники, игры и скриншоты хранятся в Google Таблице через Apps Script. Сервер разворачивается один раз за пару минут.</p>' +
+    '<ol class="steps">' +
+      '<li>Откройте <strong>script.google.com</strong> → «Новый проект» и вставьте в файл <code>Код.gs</code> содержимое <code>apps-script/Code.gs</code> из папки сайта.</li>' +
+      '<li>Нажмите «Развернуть» → «Новое развёртывание» → тип «Веб-приложение».</li>' +
+      '<li>Укажите «Запуск от имени: Я» и «У кого есть доступ: Все», разрешите доступ и скопируйте ссылку, которая заканчивается на <code>/exec</code>.</li>' +
+      '<li>Вставьте ссылку сюда — и зарегистрируйте первый аккаунт: он станет администратором.</li>' +
+    '</ol>' +
+    '<form id="setupForm" novalidate>' +
+      '<div class="field">' +
+        '<label for="apiUrlInput">Ссылка веб-приложения Apps Script</label>' +
+        '<input id="apiUrlInput" type="url" inputmode="url" autocomplete="off" placeholder="https://script.google.com/macros/s/…/exec" aria-describedby="setupError">' +
+      '</div>' +
+      '<p class="form-error" id="setupError" role="alert"></p>' +
+      '<div class="dialog-actions left"><button type="submit" class="btn btn-primary">Проверить и сохранить</button></div>' +
+    '</form>' +
+    '<p class="setup-note">Подробная инструкция по развёртыванию — в файле <code>apps-script/README.md</code> рядом с сайтом. Адрес сервера хранится только в этом браузере.</p>' +
+  '</section>';
+}
+function bindSetupScreen() {
+  var form = document.getElementById('setupForm');
+  if (!form) return;
+  var input = document.getElementById('apiUrlInput');
+  var err = document.getElementById('setupError');
+  var btn = form.querySelector('button[type=submit]');
+  input.addEventListener('input', function () { err.textContent = ''; input.removeAttribute('aria-invalid'); });
+  form.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var ok = await testAndSaveServer(input.value, err, btn);
+    if (ok) {
+      clearSession();
+      boot();
+    } else {
+      input.setAttribute('aria-invalid', 'true');
+      input.focus();
+    }
+  });
+}
+
+function looksLikeScriptUrl(u) {
+  // Обычный адрес: https://script.google.com/macros/s/ID/exec;
+  // у рабочих аккаунтов Google бывает https://script.google.com/a/macros/domain/s/ID/exec — подходит оба.
+  return /^https?:\/\/[^\s]+\/exec(\?[^\s]*)?$/i.test(u);
+}
+
+async function testAndSaveServer(url, errEl, btn) {
+  var u = String(url || '').trim();
+  if (errEl) errEl.textContent = '';
+  if (!u) { if (errEl) errEl.textContent = 'Вставьте ссылку веб-приложения Apps Script.'; return false; }
+  if (!/^https?:\/\//i.test(u)) { if (errEl) errEl.textContent = 'Ссылка должна начинаться с https://'; return false; }
+  if (!looksLikeScriptUrl(u)) {
+    if (errEl) errEl.textContent = 'Это не похоже на ссылку веб-приложения Apps Script: она должна заканчиваться на /exec (например, https://script.google.com/macros/s/…/exec).';
+    return false;
+  }
+  var oldText = btn ? btn.textContent : '';
+  if (btn) { btn.disabled = true; btn.textContent = 'Проверяем…'; }
+  try {
+    var res = await api('ping', {}, u);
+    if (!res || res.service !== 'sdvg') throw apiError('bad-response', 'По этой ссылке отвечает не сервер СДВГ. Проверьте, что вставлен адрес именно вашего веб-приложения.');
+    setStoredUrl(u);
+    apiUrl = u;
+    if (btn) { btn.disabled = false; btn.textContent = oldText; }
+    return true;
+  } catch (e) {
+    if (errEl) errEl.textContent = e.message || 'Не удалось подключиться к серверу.';
+    if (btn) { btn.disabled = false; btn.textContent = oldText; }
+    return false;
+  }
+}
+
+// ---------- Главная ----------
+function homeHtml() {
+  var st = siteData();
+  var n = st.count;
+  var shots = allShotsCount(st.games);
+  var gameCount = st.games.length;
+  var meta = gameCount || shots
+    ? gameCount + ' ' + plural(gameCount, 'игра', 'игры', 'игр') + ' · ' + shots + ' ' + plural(shots, 'скриншот', 'скриншота', 'скриншотов')
+    : 'В библиотеке пока нет игр';
+  // Счётчик обновляется сам: он равен числу людей в списке «Участники».
+  var scoreBody =
+    '<div class="score-row">' +
+      '<span class="score-num" id="serverCount">' + formatNum(n) + '</span>' +
+      '<span class="score-word" id="serverCountWord">' + plural(n, 'участник', 'участника', 'участников') + '</span>' +
+    '</div>' +
+    '<p class="score-note">' + icon('user', 13) + ' Считается автоматически по списку участников</p>';
+  return '' +
+    '<section class="hero">' +
+      '<div class="hero-main">' +
+        '<p class="eyebrow">// игровое комьюнити</p>' +
+        '<h1 class="hero-title">СДВГ</h1>' +
+        '<p class="hero-lead">Собираемся на сервере, играем вместе и храним лучшие скриншоты в одном месте.</p>' +
+        '<div class="scoreboard" role="group" aria-label="Участники на сервере">' +
+          '<div class="score-head">' +
+            '<span class="mono-label">Сейчас на сервере</span>' +
+          '</div>' +
+          scoreBody +
+        '</div>' +
+        '<div class="hero-actions">' +
+          '<a class="btn btn-primary" href="#/games">' + icon('gamepad', 18) + ' Открыть библиотеку игр</a>' +
+          '<span class="hero-meta">' + meta + '</span>' +
+        '</div>' +
+      '</div>' +
+      '<aside class="participants" aria-labelledby="participantsTitle">' +
+        '<div class="panel-head">' +
+          '<h2 id="participantsTitle">Участники</h2>' +
+          '<span class="pill" aria-label="Человек в списке: ' + st.participants.length + '">' + st.participants.length + '</span>' +
+        '</div>' +
+        participantsHtml() +
+      '</aside>' +
+    '</section>';
+}
+
+function participantsHtml() {
+  var list = siteData().participants;
+  var rows = list.map(function (p, i) {
+    var roleIds = Array.isArray(p.roles) ? p.roles : [];
+    var badges = roleIds.length ? '<span class="person-roles">' + roleBadgesHtml(roleIds) + '</span>' : '';
+    return '<li class="person">' +
+      '<span class="person-idx" aria-hidden="true">' + String(i + 1).padStart(2, '0') + '</span>' +
+      avatarHtml(p) +
+      '<span class="person-main">' +
+        '<span class="person-name">' + esc(p.name) + '</span>' +
+        badges +
+      '</span>' +
+      (!isAdmin()
+        ? ''
+        : p.userId
+          ? '<span class="person-lock" title="Зарегистрированный участник — убирается вместе с аккаунтом в разделе «Пользователи»" aria-label="Зарегистрированный участник">' + icon('user', 14) + '</span>'
+          : '<button type="button" class="person-remove" data-remove-person="' + esc(p.id) + '" aria-label="Удалить участника ' + esc(p.name) + '" title="Удалить">' + icon('x', 15) + '</button>') +
+    '</li>';
+  }).join('');
+  var body = list.length
+    ? '<ul class="people" id="peopleList">' + rows + '</ul>'
+    : '<div class="empty-mini">' + (isAdmin() ? 'Пока никого. Зарегистрированные пользователи появятся здесь сами, а вписать участника без аккаунта можно в поле ниже.' : 'Список пока пуст. Он пополняется при регистрации.') + '</div>';
+  var foot = isAdmin()
+    ? '<form class="person-form" id="personForm" novalidate>' +
+        '<input id="personInput" name="name" type="text" maxlength="' + MAX_NAME + '" placeholder="Имя участника" autocomplete="off" aria-label="Имя нового участника" aria-describedby="personError">' +
+        '<button type="submit" class="btn btn-primary btn-sm">' + icon('plus', 15) + ' Добавить</button>' +
+      '</form>' +
+      '<p class="form-error" id="personError" role="alert"></p>'
+    : '<p class="panel-note">' + icon('lock', 13) + '<span>Вписывать и удалять участников может админ.</span></p>';
+  return body + foot;
+}
+
+function bindHome() {
+  var form = document.getElementById('personForm');
+  if (form) {
+    var nameInput = document.getElementById('personInput');
+    var nameErr = document.getElementById('personError');
+    var addBtn = form.querySelector('button[type=submit]');
+    nameInput.addEventListener('input', function () {
+      nameErr.textContent = '';
+      nameInput.removeAttribute('aria-invalid');
+    });
+    form.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      if (addBtn && addBtn.disabled) return;
+      var name = clampText(nameInput.value, MAX_NAME);
+      if (!name) {
+        nameErr.textContent = 'Введите имя участника.';
+        nameInput.setAttribute('aria-invalid', 'true');
+        nameInput.focus();
+        return;
+      }
+      if (addBtn) addBtn.disabled = true;
+      try {
+        var res = await api('addParticipant', { name: name });
+        applyServerData(res.data);
+        render();
+        toast('Участник добавлен');
+        var again = document.getElementById('personInput');
+        if (again) again.focus();
+      } catch (ex) {
+        if (ex.code === 'forbidden' || ex.code === 'auth') {
+          toast(ex.message, 'error', 4200);
+          if (ex.code === 'forbidden') boot(); else render();
+          return;
+        }
+        if (document.contains(nameErr)) {
+          nameErr.textContent = ex.message || 'Не удалось добавить участника.';
+          nameInput.setAttribute('aria-invalid', 'true');
+          nameInput.focus();
+        }
+        if (addBtn && document.contains(addBtn)) addBtn.disabled = false;
+      }
+    });
+  }
+
+  var people = document.getElementById('peopleList');
+  if (people) {
+    people.addEventListener('click', async function (e) {
+      var btn = e.target.closest ? e.target.closest('[data-remove-person]') : null;
+      if (!btn || btn.disabled) return;
+      var id = btn.getAttribute('data-remove-person');
+      btn.disabled = true;
+      try {
+        var res = await api('removeParticipant', { id: id });
+        applyServerData(res.data);
+        render();
+        toast('Участник удалён');
+      } catch (ex) {
+        if (ex.code === 'not-found') { toast('Участник уже удалён — список обновлён', 'error', 3500); boot(); return; }
+        toast(ex.message || 'Не удалось удалить участника.', 'error', 4200);
+        if (document.contains(btn)) btn.disabled = false;
+        if (ex.code === 'forbidden') boot();
+      }
+    });
+  }
+}
+
+// ---------- Страница «Игры и скриншоты» ----------
+function filteredGames() {
+  var q = app.query.trim().toLowerCase();
+  return siteData().games.filter(function (g) {
+    if (app.status && g.status !== app.status) return false;
+    if (!q) return true;
+    return g.title.toLowerCase().indexOf(q) !== -1 || g.genre.toLowerCase().indexOf(q) !== -1;
+  }).sort(function (a, b) { return b.createdAt - a.createdAt; });
+}
+
+function chipHtml(status, label) {
+  var all = siteData().games;
+  var count = status ? all.filter(function (g) { return g.status === status; }).length : all.length;
+  var on = app.status === status;
+  return '<button type="button" class="chip' + (on ? ' is-active' : '') + '" data-status="' + esc(status) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+    esc(label) + '<span class="chip-count">' + count + '</span></button>';
+}
+
+function gamesPageHtml() {
+  return '' +
+    '<section class="page-head">' +
+      '<div class="page-head-text">' +
+        '<p class="eyebrow">// библиотека</p>' +
+        '<h1>Игры и скриншоты</h1>' +
+        '<p class="lead">Во что играем на сервере и как это выглядит. У каждой игры — своя карточка и галерея скриншотов.</p>' +
+      '</div>' +
+      '<button class="btn btn-primary" id="addGameBtn" type="button">' + icon('plus', 18) + ' Добавить игру</button>' +
+    '</section>' +
+    '<div class="toolbar">' +
+      '<label class="search" for="gameSearch">' + icon('search', 18) +
+        '<input id="gameSearch" type="search" placeholder="Поиск по названию или жанру" value="' + esc(app.query) + '" autocomplete="off" aria-label="Поиск игр">' +
+      '</label>' +
+      '<div class="chips" role="group" aria-label="Фильтр по статусу">' +
+        chipHtml('', 'Все') + STATUSES.map(function (s) { return chipHtml(s, s); }).join('') +
+      '</div>' +
+    '</div>' +
+    '<div id="gamesWrap">' + gamesWrapHtml() + '</div>';
+}
+
+function gamesWrapHtml() {
+  var all = siteData().games;
+  if (!all.length) return emptyLibraryHtml();
+  var list = filteredGames();
+  var filtered = app.query.trim() !== '' || app.status !== '';
+  var head = '<p class="result-count" id="resultCount" role="status">' +
+    (filtered
+      ? 'Найдено: ' + list.length + ' из ' + all.length
+      : 'Всего: ' + all.length + ' ' + plural(all.length, 'игра', 'игры', 'игр')) +
+    '</p>';
+  if (!list.length) {
+    return head +
+      '<div class="empty narrow">' +
+        '<h2>Ничего не нашлось</h2>' +
+        '<p>Попробуйте изменить запрос или сбросить фильтр.</p>' +
+        '<button class="btn btn-ghost" id="resetFiltersBtn" type="button">Сбросить фильтр</button>' +
+      '</div>';
+  }
+  return head + '<div class="game-grid">' + list.map(gameCardHtml).join('') + '</div>';
+}
+
+function emptyLibraryHtml() {
+  var adminPart = isAdmin()
+    ? '<button class="btn btn-primary" id="addGameEmptyBtn" type="button">' + icon('plus', 18) + ' Добавить первую игру</button>'
+    : (app.user
+        ? '<p class="empty-note">Добавлять игры и скриншоты может только админ.</p>'
+        : '<button class="btn btn-primary" id="loginFromEmptyBtn" type="button">' + icon('lock', 18) + ' Войти, чтобы добавить игру</button>' +
+          '<p class="empty-note">Первый зарегистрированный аккаунт становится админом.</p>');
+  return '<div class="empty">' +
+    '<div class="empty-icon" aria-hidden="true">' + icon('gamepad', 34) + '</div>' +
+    '<h2>Библиотека пока пуста</h2>' +
+    '<p>Здесь появятся игры сервера и их скриншоты. ' + (isAdmin() ? 'Начните с первой игры.' : 'Добавить первую игру может админ.') + '</p>' +
+    adminPart +
+  '</div>';
+}
+
+function shotImg(shot, alt, extra) {
+  return '<img src="' + esc(shot.url) + '" data-alt="' + esc(shot.altUrl || '') + '" onerror="sdvgImgFallback(this)" alt="' + esc(alt) + '"' + (extra || '') + '>';
+}
+
+function gameCardHtml(g) {
+  var cover = g.screenshots.length
+    ? shotImg(g.screenshots[0], '', ' loading="lazy"')
+    : '<div class="cover-ph ph-' + (hashInt(g.id) % 6) + '" aria-hidden="true"><span>' + esc(initials(g.title)) + '</span></div>';
+  var genre = g.genre ? '<span class="game-genre">' + esc(g.genre) + '</span>' : '';
+  var desc = g.description ? '<p class="game-desc">' + esc(g.description) + '</p>' : '';
+  var shots = g.screenshots.length
+    ? '<span class="shot-count" title="Скриншотов: ' + g.screenshots.length + '">' + icon('image', 14) + g.screenshots.length + '</span>'
+    : '';
+  return '<a class="game-card" href="#/games/' + encodeURIComponent(g.id) + '">' +
+    '<div class="game-cover">' + cover +
+      '<span class="status-badge ' + STATUS_CLASS[g.status] + '"><i></i>' + esc(g.status) + '</span>' +
+      shots +
+    '</div>' +
+    '<div class="game-body">' + genre + '<h3 class="game-title">' + esc(g.title) + '</h3>' + desc + '</div>' +
+  '</a>';
+}
+
+function addGameClick() {
+  if (isAdmin()) { openGameForm(); return; }
+  if (app.user) { toast('Добавлять игры может только админ.', 'error'); return; }
+  openLogin(function () {
+    if (isAdmin()) openGameForm();
+    else toast('Вы вошли как участник. Добавлять игры может только админ.', 'error', 4200);
+  });
+}
+
+function bindGamesPage() {
+  [$('#addGameBtn'), $('#addGameEmptyBtn')].forEach(function (b) {
+    if (b) b.addEventListener('click', addGameClick);
+  });
+  var loginEmpty = $('#loginFromEmptyBtn');
+  if (loginEmpty) loginEmpty.addEventListener('click', function () {
+    openLogin(function () { if (isAdmin()) openGameForm(); });
+  });
+  var search = $('#gameSearch');
+  if (search) {
+    search.addEventListener('input', function () {
+      app.query = search.value;
+      updateGamesWrap();
+    });
+  }
+  $$('.chip[data-status]').forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      app.status = chip.getAttribute('data-status') || '';
+      updateChips();
+      updateGamesWrap();
+    });
+  });
+  bindGamesWrap();
+}
+
+function bindGamesWrap() {
+  var reset = $('#resetFiltersBtn');
+  if (reset) reset.addEventListener('click', function () {
+    app.query = '';
+    app.status = '';
+    render();
+    var s = $('#gameSearch');
+    if (s) s.focus();
+  });
+}
+function updateGamesWrap() {
+  var wrap = $('#gamesWrap');
+  if (!wrap) return;
+  wrap.innerHTML = gamesWrapHtml();
+  bindGamesWrap();
+}
+function updateChips() {
+  $$('.chip[data-status]').forEach(function (chip) {
+    var on = (chip.getAttribute('data-status') || '') === app.status;
+    chip.classList.toggle('is-active', on);
+    chip.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+}
+
+// ---------- Страница игры ----------
+function detailHtml(g) {
+  var shots = g.screenshots;
+  var shotsHtml;
+  if (shots.length) {
+    shotsHtml = '<div class="shots">' + shots.map(function (s, i) {
+      return '<figure class="shot">' +
+        '<button type="button" class="shot-open" data-shot-index="' + i + '" aria-label="Открыть скриншот ' + (i + 1) + ' на весь экран">' +
+          shotImg(s, 'Скриншот ' + (i + 1) + ': ' + g.title, ' loading="lazy"') +
+        '</button>' +
+        (isAdmin()
+          ? '<button type="button" class="shot-del" data-del-shot="' + esc(s.id) + '" aria-label="Удалить скриншот ' + (i + 1) + '" title="Удалить скриншот">' + icon('trash', 15) + '</button>'
+          : '') +
+      '</figure>';
+    }).join('') + '</div>';
+  } else {
+    shotsHtml = '<div class="empty-inline">' +
+      '<p class="empty-inline-title">Скриншотов пока нет</p>' +
+      '<p>' + (isAdmin() ? 'Добавьте первые — они появятся здесь.' : 'Админ ещё не добавил скриншоты к этой игре.') + '</p>' +
+    '</div>';
+  }
+  var drop = isAdmin()
+    ? '<div class="dropzone" id="dropzone" role="button" tabindex="0" aria-label="Добавить скриншоты">' +
+        '<span class="dropzone-icon" aria-hidden="true">' + icon('upload', 26) + '</span>' +
+        '<span class="dropzone-text"><strong>Добавить скриншоты</strong><span>Перетащите файлы сюда или нажмите · PNG, JPG, WebP · можно несколько сразу</span></span>' +
+      '</div>' +
+      '<input type="file" id="shotInput" accept="image/png,image/jpeg,image/webp,image/gif,image/bmp" aria-label="Выбрать скриншоты" multiple hidden>' +
+      '<p class="form-error" id="shotError" role="alert"></p>'
+    : '';
+  var date = formatDate(g.createdAt);
+  return '' +
+    '<a class="back" href="#/games">' + icon('arrow-left', 16) + ' Все игры</a>' +
+    '<header class="detail-head">' +
+      '<div class="detail-title-row">' +
+        '<h1>' + esc(g.title) + '</h1>' +
+        (isAdmin()
+          ? '<div class="detail-actions">' +
+              '<button type="button" class="btn btn-soft btn-sm" id="editGameBtn">' + icon('pencil', 15) + ' Редактировать</button>' +
+              '<button type="button" class="btn btn-danger btn-sm" id="deleteGameBtn">' + icon('trash', 15) + ' Удалить</button>' +
+            '</div>'
+          : '') +
+      '</div>' +
+      '<div class="badges">' +
+        '<span class="status-badge static ' + STATUS_CLASS[g.status] + '"><i></i>' + esc(g.status) + '</span>' +
+        (g.genre ? '<span class="genre-tag">' + esc(g.genre) + '</span>' : '') +
+        (date ? '<span class="meta-mono">добавлено ' + esc(date) + '</span>' : '') +
+      '</div>' +
+      (g.description ? '<p class="detail-desc">' + esc(g.description) + '</p>' : '') +
+    '</header>' +
+    '<section class="shots-section" aria-labelledby="shotsTitle">' +
+      '<div class="section-head">' +
+        '<h2 id="shotsTitle">Скриншоты <span class="pill">' + shots.length + '</span></h2>' +
+      '</div>' +
+      shotsHtml +
+      drop +
+    '</section>';
+}
+
+function bindDetail(game) {
+  var gameId = game.id;
+  var editBtn = document.getElementById('editGameBtn');
+  if (editBtn) editBtn.addEventListener('click', function () {
+    var g = findGame(gameId);
+    if (g) openGameForm(g);
+  });
+  var delBtn = document.getElementById('deleteGameBtn');
+  if (delBtn) delBtn.addEventListener('click', function () {
+    var g = findGame(gameId);
+    if (!g) return;
+    var cnt = g.screenshots.length;
+    openConfirm({
+      title: 'Удалить игру?',
+      text: 'Игра «' + g.title + '»' + (cnt ? ' и все её скриншоты (' + cnt + ' шт.)' : '') + ' будут удалены с сайта и с Google Диска. Это действие нельзя отменить.',
+      confirmLabel: 'Удалить игру',
+      onConfirm: async function () {
+        try {
+          var res = await api('deleteGame', { id: gameId });
+          applyServerData(res.data);
+          toast('Игра удалена');
+          go('#/games');
+        } catch (ex) {
+          toast(ex.message || 'Не удалось удалить игру.', 'error', 4500);
+          if (ex.code === 'not-found') boot();
+        }
+      }
+    });
+  });
+  var shotsBox = $('.shots');
+  if (shotsBox) shotsBox.addEventListener('click', function (e) {
+    if (!e.target.closest) return;
+    var del = e.target.closest('[data-del-shot]');
+    if (del) { deleteShot(gameId, del.getAttribute('data-del-shot')); return; }
+    var open = e.target.closest('[data-shot-index]');
+    if (open) openLightbox(parseInt(open.getAttribute('data-shot-index'), 10), open);
+  });
+  var zone = document.getElementById('dropzone');
+  var input = document.getElementById('shotInput');
+  if (zone && input) {
+    zone.addEventListener('click', function () { input.click(); });
+    zone.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); input.click(); }
+    });
+    input.addEventListener('change', function () {
+      var files = input.files;
+      input.value = '';
+      handleShotFiles(gameId, files);
+    });
+    zone.addEventListener('dragover', function (e) { e.preventDefault(); zone.classList.add('is-drag'); });
+    zone.addEventListener('dragleave', function () { zone.classList.remove('is-drag'); });
+    zone.addEventListener('drop', function (e) {
+      e.preventDefault();
+      zone.classList.remove('is-drag');
+      var files = e.dataTransfer ? e.dataTransfer.files : null;
+      if (files && files.length) handleShotFiles(gameId, files);
+    });
+  }
+}
+
+function deleteShot(gameId, shotId) {
+  var g = findGame(gameId);
+  if (!g) return;
+  var idx = -1;
+  for (var i = 0; i < g.screenshots.length; i++) if (g.screenshots[i].id === shotId) { idx = i; break; }
+  if (idx === -1) return;
+  openConfirm({
+    title: 'Удалить скриншот?',
+    text: 'Скриншот ' + (idx + 1) + ' из игры «' + g.title + '» будет удалён с сайта и с Google Диска. Это действие нельзя отменить.',
+    confirmLabel: 'Удалить скриншот',
+    onConfirm: async function () {
+      try {
+        var res = await api('deleteScreenshot', { gameId: gameId, shotId: shotId });
+        applyServerData(res.data);
+        toast('Скриншот удалён');
+        render();
+      } catch (ex) {
+        toast(ex.message || 'Не удалось удалить скриншот.', 'error', 4500);
+        if (ex.code === 'not-found') boot();
+      }
+    }
+  });
+}
+
+// ---------- Загрузка и сжатие скриншотов ----------
+function setShotError(text) {
+  var el = document.getElementById('shotError');
+  if (el) el.textContent = text || '';
+}
+
+function loadImageFile(file) {
+  return new Promise(function (resolve, reject) {
+    var url = null;
+    try { url = URL.createObjectURL(file); } catch (e) { reject(apiError('image', 'decode')); return; }
+    var img = new Image();
+    img.onload = function () { URL.revokeObjectURL(url); resolve(img); };
+    img.onerror = function () { URL.revokeObjectURL(url); reject(apiError('image', 'decode')); };
+    img.src = url;
+  });
+}
+
+function optimizeImage(file) {
+  return loadImageFile(file).then(function (img) {
+    var w = img.naturalWidth || img.width;
+    var h = img.naturalHeight || img.height;
+    if (!w || !h) throw apiError('image', 'decode');
+    var scale = Math.min(1, MAX_SHOT_DIM / Math.max(w, h));
+    var cw = Math.max(1, Math.round(w * scale));
+    var ch = Math.max(1, Math.round(h * scale));
+    var canvas = document.createElement('canvas');
+    canvas.width = cw;
+    canvas.height = ch;
+    var ctx = canvas.getContext('2d');
+    if (!ctx) throw apiError('image', 'canvas');
+    ctx.fillStyle = '#15122a';
+    ctx.fillRect(0, 0, cw, ch);
+    ctx.drawImage(img, 0, 0, cw, ch);
+    var data = '';
+    try { data = canvas.toDataURL('image/webp', SHOT_QUALITY); } catch (e) { data = ''; }
+    if (!data || data.indexOf('data:image/webp') !== 0) {
+      data = canvas.toDataURL('image/jpeg', SHOT_QUALITY);
+    }
+    if (!data || data.indexOf('data:image/') !== 0 || data.length < 32) throw apiError('image', 'encode');
+    return { src: data, w: cw, h: ch };
+  });
+}
+
+// Аватар: вырезаем квадрат по центру и сжимаем до 384×384 (WebP, при необходимости JPEG).
+function resizeAvatarFile(file) {
+  return loadImageFile(file).then(function (img) {
+    var w = img.naturalWidth || img.width;
+    var h = img.naturalHeight || img.height;
+    if (!w || !h) throw apiError('image', 'decode');
+    var side = Math.min(w, h);
+    var sx = Math.round((w - side) / 2);
+    var sy = Math.round((h - side) / 2);
+    var out = 384;
+    var canvas = document.createElement('canvas');
+    canvas.width = out;
+    canvas.height = out;
+    var ctx = canvas.getContext('2d');
+    if (!ctx) throw apiError('image', 'canvas');
+    ctx.fillStyle = '#15122a';
+    ctx.fillRect(0, 0, out, out);
+    ctx.drawImage(img, sx, sy, side, side, 0, 0, out, out);
+    var data = '';
+    try { data = canvas.toDataURL('image/webp', 0.86); } catch (e) { data = ''; }
+    if (!data || data.indexOf('data:image/webp') !== 0) data = canvas.toDataURL('image/jpeg', 0.86);
+    if (!data || data.indexOf('data:image/') !== 0 || data.length < 32) throw apiError('image', 'encode');
+    return data;
+  });
+}
+
+async function handleShotFiles(gameId, files) {
+  var game = findGame(gameId);
+  if (!game) return;
+  var all = Array.prototype.slice.call(files || []);
+  if (!all.length) return;
+  var images = all.filter(function (f) { return f && typeof f.type === 'string' && f.type.indexOf('image/') === 0; });
+  var skipped = all.length - images.length;
+  if (!images.length) {
+    setShotError('Это не изображения. Подойдут PNG, JPG, WebP, GIF или BMP.');
+    toast('Файлы не добавлены: это не изображения', 'error');
+    return;
+  }
+  var zone = document.getElementById('dropzone');
+  if (zone) {
+    zone.classList.add('is-busy');
+    zone.setAttribute('aria-busy', 'true');
+    var strong = zone.querySelector('strong');
+    if (strong) strong.textContent = 'Загружаю скриншоты…';
+  }
+  setShotError('');
+
+  var added = 0, failed = 0, errorMsg = '';
+  for (var i = 0; i < images.length; i++) {
+    if (!findGame(gameId)) { errorMsg = 'Игра была удалена, пока шла загрузка.'; break; }
+    try {
+      var shot = await optimizeImage(images[i]);
+      var res = await api('addScreenshot', { gameId: gameId, dataUrl: shot.src, width: shot.w, height: shot.h });
+      applyServerData(res.data);
+      added++;
+    } catch (ex) {
+      if (ex && ex.code === 'image') { failed++; continue; }
+      errorMsg = (ex && ex.message) || 'Не удалось загрузить скриншот.';
+      break;
+    }
+  }
+
+  render();
+  if (errorMsg) {
+    setShotError(errorMsg + (added ? ' До ошибки добавлено: ' + added + '.' : ''));
+    toast(errorMsg, 'error', 5000);
+  }
+  if (added) {
+    var msg = 'Добавлено ' + added + ' ' + plural(added, 'скриншот', 'скриншота', 'скриншотов');
+    if (failed) msg += ', не удалось прочитать файлов: ' + failed;
+    if (skipped) msg += ', пропущено не-изображений: ' + skipped;
+    toast(msg);
+  } else if (!errorMsg && skipped && !failed) {
+    setShotError('Это не изображения. Подойдут PNG, JPG, WebP, GIF или BMP.');
+    toast('Скриншоты не добавлены', 'error');
+  } else if (!errorMsg && failed) {
+    setShotError('Не удалось прочитать изображения. Попробуйте PNG или JPG.');
+    toast('Скриншоты не добавлены', 'error');
+  }
+}
+
+// ---------- Служебные страницы ----------
+function missingGameHtml() {
+  return '<div class="notfound">' +
+    '<h1>Игра не найдена</h1>' +
+    '<p>Возможно, её удалили или ссылка устарела.</p>' +
+    '<a class="btn btn-primary" href="#/games">К библиотеке игр</a>' +
+  '</div>';
+}
+function notFoundHtml() {
+  return '<div class="notfound">' +
+    '<h1>Страница не найдена</h1>' +
+    '<p>Такого адреса на сайте нет. Начните с главной или откройте библиотеку игр.</p>' +
+    '<a class="btn btn-primary" href="#/">На главную</a>' +
+  '</div>';
+}
+
+// ---------- Окна входа и регистрации ----------
+function openLogin(after, error) {
+  showModal({ type: 'login', error: error || '', after: typeof after === 'function' ? after : null });
+}
+function loginModalHtml() {
+  var m = modal;
+  var noUsers = app.setup && app.setup.initialized === false;
+  return '<div class="overlay" data-overlay>' +
+    '<div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dlgTitle">' +
+      '<span class="dialog-icon" aria-hidden="true">' + icon('user', 22) + '</span>' +
+      '<h2 id="dlgTitle">Вход в аккаунт</h2>' +
+      '<p class="dialog-lead">' + (noUsers ? 'Аккаунтов пока нет — первый зарегистрированный станет администратором.' : 'Войдите, чтобы управлять сайтом, если у вас есть права админа.') + '</p>' +
+      '<form id="loginForm" novalidate>' +
+        '<div class="field">' +
+          '<label for="loginName">Логин</label>' +
+          '<input id="loginName" name="login" type="text" maxlength="32" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Например, anya" aria-describedby="loginError">' +
+        '</div>' +
+        '<div class="field">' +
+          '<label for="loginPass">Пароль</label>' +
+          '<input id="loginPass" name="password" type="password" maxlength="72" autocomplete="current-password" placeholder="Ваш пароль" aria-describedby="loginError">' +
+        '</div>' +
+        '<p class="form-error" id="loginError" role="alert">' + esc(m.error || '') + '</p>' +
+        '<div class="dialog-actions">' +
+          '<button type="button" class="btn btn-ghost" data-close>Отмена</button>' +
+          '<button type="submit" class="btn btn-primary">Войти</button>' +
+        '</div>' +
+      '</form>' +
+      '<p class="dialog-switch">Нет аккаунта? <button type="button" class="link-btn" id="toRegister">Зарегистрироваться</button></p>' +
+    '</div>' +
+  '</div>';
+}
+function bindLoginModal(dlg) {
+  var form = $('#loginForm', dlg), login = $('#loginName', dlg), pass = $('#loginPass', dlg), err = $('#loginError', dlg);
+  var btn = form.querySelector('button[type=submit]');
+  var toReg = $('#toRegister', dlg);
+  function clearOnInput(el) {
+    el.addEventListener('input', function () {
+      if (document.contains(err)) err.textContent = '';
+      el.removeAttribute('aria-invalid');
+    });
+  }
+  clearOnInput(login);
+  clearOnInput(pass);
+  if (toReg) toReg.addEventListener('click', function () {
+    var after = modal ? modal.after : null;
+    clearModalDom();
+    modalTrigger = null;
+    openRegister(after);
+  });
+  form.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    if (btn.disabled) return;
+    err.textContent = '';
+    var l = String(login.value || '').trim().toLowerCase();
+    var p = String(pass.value || '');
+    if (!l) { err.textContent = 'Введите логин.'; login.setAttribute('aria-invalid', 'true'); login.focus(); return; }
+    if (!p) { err.textContent = 'Введите пароль.'; pass.setAttribute('aria-invalid', 'true'); pass.focus(); return; }
+    btn.disabled = true;
+    btn.textContent = 'Входим…';
+    try {
+      var res = await api('login', { login: l, password: p });
+      var after = modal ? modal.after : null;
+      setSession(res.token, res.user);
+      if (res.data) applyServerData(res.data);
+      if (res.setup) app.setup = res.setup;
+      clearModalDom();
+      modalTrigger = null;
+      render();
+      toast('Вы вошли как ' + res.user.name + (res.user.isAdmin ? ' (админ)' : ''));
+      if (after) after();
+    } catch (ex) {
+      if (document.contains(err)) {
+        err.textContent = ex.message || 'Не удалось войти.';
+        pass.setAttribute('aria-invalid', 'true');
+        pass.focus();
+        try { pass.select(); } catch (e2) { /* ignore */ }
+      }
+      if (document.contains(btn)) { btn.disabled = false; btn.textContent = 'Войти'; }
+    }
+  });
+}
+
+function openRegister(after, error) {
+  showModal({ type: 'register', error: error || '', after: typeof after === 'function' ? after : null });
+}
+function registerModalHtml() {
+  var m = modal;
+  var first = app.setup && app.setup.initialized === false;
+  var needsCode = first && app.setup && app.setup.needsCode;
+  return '<div class="overlay" data-overlay>' +
+    '<div class="dialog dialog-wide" role="dialog" aria-modal="true" aria-labelledby="dlgTitle">' +
+      '<h2 id="dlgTitle">Регистрация</h2>' +
+      '<p class="dialog-lead">' + (first
+        ? 'Вы создаёте первый аккаунт — он станет администратором: сможет менять число участников, состав сервера и библиотеку игр.'
+        : 'Новый аккаунт получит роль участника: можно смотреть сайт. Права админа выдаёт админ.') + '</p>' +
+      '<form id="registerForm" novalidate>' +
+        '<div class="field">' +
+          '<label for="regName">Имя (как показывать на сайте)</label>' +
+          '<input id="regName" name="name" type="text" maxlength="' + MAX_NAME + '" autocomplete="nickname" placeholder="Например, Аня" aria-describedby="regError">' +
+        '</div>' +
+        '<div class="field-row">' +
+          '<div class="field">' +
+            '<label for="regLogin">Логин</label>' +
+            '<input id="regLogin" name="login" type="text" maxlength="32" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="латиница, цифры, _ . -" aria-describedby="regError">' +
+          '</div>' +
+          '<div class="field">' +
+            '<label for="regPass">Пароль</label>' +
+            '<input id="regPass" name="password" type="password" maxlength="72" autocomplete="new-password" placeholder="От ' + MIN_PASSWORD + ' символов" aria-describedby="regError">' +
+          '</div>' +
+        '</div>' +
+        '<div class="field">' +
+          '<label for="regPass2">Повторите пароль</label>' +
+          '<input id="regPass2" name="password2" type="password" maxlength="72" autocomplete="new-password" aria-describedby="regError">' +
+        '</div>' +
+        (needsCode
+          ? '<div class="field">' +
+              '<label for="regSetupCode">Код настройки</label>' +
+              '<input id="regSetupCode" name="setupCode" type="text" maxlength="64" autocomplete="off" placeholder="SETUP_CODE из свойств скрипта" aria-describedby="regError">' +
+            '</div>'
+          : '') +
+        '<p class="form-error" id="regError" role="alert">' + esc(m.error || '') + '</p>' +
+        '<div class="dialog-actions">' +
+          '<button type="button" class="btn btn-ghost" data-close>Отмена</button>' +
+          '<button type="submit" class="btn btn-primary">Создать аккаунт</button>' +
+        '</div>' +
+      '</form>' +
+      '<p class="dialog-switch">Уже есть аккаунт? <button type="button" class="link-btn" id="toLogin">Войти</button></p>' +
+    '</div>' +
+  '</div>';
+}
+function bindRegisterModal(dlg) {
+  var form = $('#registerForm', dlg);
+  var nameI = $('#regName', dlg), loginI = $('#regLogin', dlg), passI = $('#regPass', dlg), pass2I = $('#regPass2', dlg);
+  var codeI = $('#regSetupCode', dlg), err = $('#regError', dlg);
+  var btn = form.querySelector('button[type=submit]');
+  var toLogin = $('#toLogin', dlg);
+  [nameI, loginI, passI, pass2I, codeI].forEach(function (el) {
+    if (!el) return;
+    el.addEventListener('input', function () { if (document.contains(err)) err.textContent = ''; el.removeAttribute('aria-invalid'); });
+  });
+  if (toLogin) toLogin.addEventListener('click', function () {
+    var after = modal ? modal.after : null;
+    clearModalDom();
+    modalTrigger = null;
+    openLogin(after);
+  });
+  form.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    if (btn.disabled) return;
+    err.textContent = '';
+    var name = clampText(nameI.value, MAX_NAME);
+    var login = String(loginI.value || '').trim().toLowerCase();
+    var pass = String(passI.value || '');
+    var pass2 = String(pass2I.value || '');
+    var setupCode = codeI ? String(codeI.value || '').trim() : '';
+    var bad = null;
+    if (!LOGIN_RE.test(login)) bad = { el: loginI, msg: 'Логин: от 3 до 32 символов — латиница, цифры, точка, дефис или подчёркивание.' };
+    else if (pass.length < MIN_PASSWORD) bad = { el: passI, msg: 'Пароль должен быть не короче ' + MIN_PASSWORD + ' символов.' };
+    else if (pass.length > 72) bad = { el: passI, msg: 'Пароль слишком длинный: максимум 72 символа.' };
+    else if (pass !== pass2) bad = { el: pass2I, msg: 'Пароли не совпадают.' };
+    else if (codeI && app.setup && app.setup.needsCode && !setupCode) bad = { el: codeI, msg: 'Введите код настройки (SETUP_CODE из свойств скрипта).' };
+    if (bad) {
+      err.textContent = bad.msg;
+      bad.el.setAttribute('aria-invalid', 'true');
+      bad.el.focus();
+      return;
+    }
+    btn.disabled = true;
+    btn.textContent = 'Создаём…';
+    try {
+      var res = await api('register', { login: login, password: pass, name: name, setupCode: setupCode });
+      var after = modal ? modal.after : null;
+      setSession(res.token, res.user);
+      if (res.data) applyServerData(res.data);
+      app.setup = res.setup || { initialized: true, needsCode: false };
+      clearModalDom();
+      modalTrigger = null;
+      render();
+      toast(res.user.isAdmin ? 'Аккаунт создан. Вы — администратор.' : 'Аккаунт создан. Вы вошли как участник.', 'ok', 3600);
+      if (after) after();
+    } catch (ex) {
+      if (document.contains(err)) {
+        err.textContent = ex.message || 'Не удалось зарегистрироваться.';
+        if (ex.code === 'login-taken') { loginI.setAttribute('aria-invalid', 'true'); loginI.focus(); }
+        else if (ex.code === 'setup-code') { if (codeI) { codeI.setAttribute('aria-invalid', 'true'); codeI.focus(); } else { err.focus(); } }
+        else { loginI.focus(); }
+      }
+      if (document.contains(btn)) { btn.disabled = false; btn.textContent = 'Создать аккаунт'; }
+    }
+  });
+}
+
+// ---------- Окно игры ----------
+function openGameForm(game) {
+  showModal({ type: 'game-form', game: game || null, error: '' });
+}
+function gameFormModalHtml() {
+  var m = modal;
+  var g = m.game;
+  var statusOptions = STATUSES.map(function (s) {
+    return '<option value="' + s + '"' + ((g ? g.status : STATUSES[0]) === s ? ' selected' : '') + '>' + s + '</option>';
+  }).join('');
+  var datalist = GENRES.map(function (x) { return '<option value="' + esc(x) + '"></option>'; }).join('');
+  return '<div class="overlay" data-overlay>' +
+    '<div class="dialog dialog-wide" role="dialog" aria-modal="true" aria-labelledby="dlgTitle">' +
+      '<h2 id="dlgTitle">' + (g ? 'Редактировать игру' : 'Новая игра') + '</h2>' +
+      '<p class="dialog-lead">' + (g ? 'Измените данные игры и сохраните.' : 'Заполните карточку — скриншоты можно добавить сразу после создания.') + '</p>' +
+      '<form id="gameForm" novalidate>' +
+        '<div class="field">' +
+          '<label for="gfTitle">Название <span class="req" aria-hidden="true">*</span></label>' +
+          '<input id="gfTitle" name="title" type="text" maxlength="' + MAX_TITLE + '" required placeholder="Например, Valheim" value="' + esc(g ? g.title : '') + '" autocomplete="off" aria-describedby="gfError">' +
+        '</div>' +
+        '<div class="field-row">' +
+          '<div class="field">' +
+            '<label for="gfGenre">Жанр</label>' +
+            '<input id="gfGenre" name="genre" type="text" maxlength="' + MAX_GENRE + '" list="genreList" placeholder="Кооп, RPG…" value="' + esc(g ? g.genre : '') + '" autocomplete="off">' +
+            '<datalist id="genreList">' + datalist + '</datalist>' +
+          '</div>' +
+          '<div class="field">' +
+            '<label for="gfStatus">Статус</label>' +
+            '<select id="gfStatus" name="status">' + statusOptions + '</select>' +
+          '</div>' +
+        '</div>' +
+        '<div class="field">' +
+          '<label for="gfDesc">Описание</label>' +
+          '<textarea id="gfDesc" name="description" maxlength="' + MAX_DESC + '" rows="4" placeholder="Во что играем, с кем, какие правила…">' + esc(g ? g.description : '') + '</textarea>' +
+        '</div>' +
+        '<p class="form-error" id="gfError" role="alert">' + esc(m.error || '') + '</p>' +
+        '<div class="dialog-actions">' +
+          '<button type="button" class="btn btn-ghost" data-close>Отмена</button>' +
+          '<button type="submit" class="btn btn-primary">' + (g ? 'Сохранить изменения' : 'Добавить игру') + '</button>' +
+        '</div>' +
+      '</form>' +
+    '</div>' +
+  '</div>';
+}
+function bindGameFormModal(dlg) {
+  var form = $('#gameForm', dlg), title = $('#gfTitle', dlg), genre = $('#gfGenre', dlg),
+    statusSel = $('#gfStatus', dlg), desc = $('#gfDesc', dlg), err = $('#gfError', dlg);
+  var btn = form.querySelector('button[type=submit]');
+  title.addEventListener('input', function () {
+    if (title.getAttribute('aria-invalid') === 'true') { title.removeAttribute('aria-invalid'); err.textContent = ''; }
+  });
+  form.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    if (btn.disabled) return;
+    var m = modal;
+    if (!m || m.type !== 'game-form') return;
+    err.textContent = '';
+    var t = clampText(title.value, MAX_TITLE);
+    if (!t) {
+      err.textContent = 'Введите название игры.';
+      title.setAttribute('aria-invalid', 'true');
+      title.focus();
+      return;
+    }
+    var data = {
+      title: t,
+      genre: clampText(genre.value, MAX_GENRE),
+      status: STATUSES.indexOf(statusSel.value) !== -1 ? statusSel.value : STATUSES[0],
+      description: String(desc.value || '').replace(/\r\n/g, '\n').trim().slice(0, MAX_DESC)
+    };
+    var isEdit = !!m.game;
+    if (isEdit) data.id = m.game.id;
+    btn.disabled = true;
+    btn.textContent = 'Сохраняем…';
+    try {
+      var res = await api('saveGame', { game: data });
+      applyServerData(res.data);
+      clearModalDom();
+      modalTrigger = null;
+      if (isEdit) {
+        render();
+        toast('Изменения сохранены');
+      } else {
+        toast('Игра добавлена');
+        go('#/games/' + encodeURIComponent(res.gameId || ''));
+      }
+    } catch (ex) {
+      if (document.contains(err)) err.textContent = ex.message || 'Не удалось сохранить игру.';
+      if (document.contains(btn)) { btn.disabled = false; btn.textContent = isEdit ? 'Сохранить изменения' : 'Добавить игру'; }
+      if (ex.code === 'not-found') { clearModalDom(); modalTrigger = null; boot(); }
+    }
+  });
+}
+
+// ---------- Подтверждение ----------
+function openConfirm(o) {
+  showModal({
+    type: 'confirm',
+    title: o.title,
+    text: o.text,
+    confirmLabel: o.confirmLabel || 'Удалить',
+    danger: o.danger !== false,
+    onConfirm: o.onConfirm
+  });
+}
+function confirmModalHtml() {
+  var m = modal;
+  return '<div class="overlay" data-overlay>' +
+    '<div class="dialog" role="alertdialog" aria-modal="true" aria-labelledby="dlgTitle" aria-describedby="dlgText">' +
+      '<h2 id="dlgTitle">' + esc(m.title) + '</h2>' +
+      '<p class="dialog-lead" id="dlgText">' + esc(m.text) + '</p>' +
+      '<div class="dialog-actions">' +
+        '<button type="button" class="btn btn-ghost" data-close data-autofocus>Отмена</button>' +
+        '<button type="button" class="btn ' + (m.danger === false ? 'btn-primary' : 'btn-danger-solid') + '" id="confirmBtn">' + esc(m.confirmLabel || 'Удалить') + '</button>' +
+      '</div>' +
+    '</div>' +
+  '</div>';
+}
+function bindConfirmModal(dlg) {
+  var btn = $('#confirmBtn', dlg);
+  btn.addEventListener('click', function () {
+    var m = modal;
+    if (!m) return;
+    var fn = m.onConfirm;
+    clearModalDom();
+    modalTrigger = null;
+    if (typeof fn === 'function') fn();
+  });
+}
+
+// ---------- Аккаунт и управление пользователями ----------
+function openAccountModal() {
+  if (!app.user) { openLogin(); return; }
+  showModal({ type: 'account', passError: '', roleError: '', roleEdit: null });
+}
+function avatarSectionHtml(u) {
+  return '<section class="admin-section">' +
+    '<h3>Аватар</h3>' +
+    '<div class="avatar-edit">' +
+      avatarHtml(u, 'avatar-lg') +
+      '<div class="avatar-actions">' +
+        '<div class="avatar-buttons">' +
+          '<button type="button" class="btn btn-soft btn-sm" id="avatarUploadBtn">' + icon('upload', 15) + ' Загрузить аватар</button>' +
+          (u.avatar ? '<button type="button" class="btn btn-danger btn-sm" id="avatarRemoveBtn">Убрать</button>' : '') +
+        '</div>' +
+        '<p class="admin-text">Фото обрезается до квадрата 384×384 и показывается рядом с вашим именем в шапке и в списке пользователей. Без фото — буква имени.</p>' +
+        '<input type="file" id="avatarInput" accept="image/png,image/jpeg,image/webp,image/gif,image/bmp" hidden aria-label="Файл аватара">' +
+      '</div>' +
+    '</div>' +
+  '</section>';
+}
+function rolesSectionHtml() {
+  var roles = siteRoles();
+  var edit = modal.roleEdit || null;
+  var list = roles.map(function (r) {
+    var builtin = r.id === 'admin' || r.id === 'user';
+    var actions = builtin
+      ? '<span class="you-tag">встроенная</span>'
+      : '<button type="button" class="btn btn-ghost btn-sm" data-role-edit="' + esc(r.id) + '">Изменить</button>' +
+        '<button type="button" class="btn btn-danger btn-sm" data-role-delete="' + esc(r.id) + '">Удалить</button>';
+    return '<li class="role-row">' +
+      '<span class="role-dot rb-' + esc(r.color) + '" aria-hidden="true"></span>' +
+      '<span class="role-row-main">' + roleBadgeHtml(r) + (r.admin ? '<span class="role-note">управляет сайтом</span>' : '') + '</span>' +
+      '<span class="user-row-actions">' + actions + '</span>' +
+    '</li>';
+  }).join('');
+  var color = edit ? edit.color : 'violet';
+  var swatches = ROLE_COLORS.map(function (c) {
+    return '<button type="button" class="swatch rb-' + c + (c === color ? ' is-active' : '') + '" data-role-color="' + c + '" aria-label="Цвет: ' + esc(ROLE_COLOR_NAMES[c]) + '" aria-pressed="' + (c === color ? 'true' : 'false') + '" title="' + esc(ROLE_COLOR_NAMES[c]) + '"></button>';
+  }).join('');
+  return '<section class="admin-section">' +
+    '<h3>Роли <span class="pill">' + roles.length + '</span></h3>' +
+    '<p class="admin-text">Роли показываются слева от имени аккаунта; у одного человека их может быть несколько. Роли с правом управления могут менять сайт, выдавать роли и удалять пользователей.</p>' +
+    '<ul class="roles-list" id="rolesList">' + list + '</ul>' +
+    '<form id="roleForm" class="role-form" novalidate>' +
+      '<h4>' + (edit ? 'Изменить роль' : 'Новая роль') + '</h4>' +
+      '<div class="role-form-row">' +
+        '<input id="roleName" type="text" maxlength="24" placeholder="Название, например «Капитан»" value="' + esc(edit ? edit.name : '') + '" aria-label="Название роли" autocomplete="off" aria-describedby="roleError">' +
+        '<button type="submit" class="btn btn-soft btn-sm">' + (edit ? 'Сохранить' : 'Добавить роль') + '</button>' +
+        (edit ? '<button type="button" class="btn btn-ghost btn-sm" id="roleCancelBtn">Отмена</button>' : '') +
+      '</div>' +
+      '<div class="role-form-row">' +
+        '<span class="swatches" role="group" aria-label="Цвет роли">' + swatches + '</span>' +
+        '<label class="check"><input type="checkbox" id="roleAdmin"' + (edit && edit.admin ? ' checked' : '') + '> <span>Права администратора</span></label>' +
+      '</div>' +
+      '<p class="form-error" id="roleError" role="alert">' + esc(modal.roleError || '') + '</p>' +
+    '</form>' +
+  '</section>';
+}
+function usersSectionHtml() {
+  var users = (app.data && app.data.users) || [];
+  var meId = app.user ? app.user.id : '';
+  var roles = siteRoles();
+  var rows = users.map(function (x) {
+    var self = x.id === meId;
+    var ids = userRoleIds(x);
+    var toggles = roles.map(function (r) {
+      var on = ids.indexOf(r.id) !== -1;
+      return '<button type="button" class="role-chip rb-' + esc(r.color) + (on ? ' is-on' : '') + '" data-user-toggle-role="' + esc(x.id) + '" data-role-id="' + esc(r.id) + '" aria-pressed="' + (on ? 'true' : 'false') + '" title="' + (on ? 'Убрать роль «' + esc(r.name) + '»' : 'Выдать роль «' + esc(r.name) + '»') + '">' + (on ? '✓ ' : '+ ') + esc(r.name) + '</button>';
+    }).join('');
+    var actions = self
+      ? '<span class="you-tag">это вы</span>'
+      : '<button type="button" class="btn btn-danger btn-sm" data-user-delete="' + esc(x.id) + '">Удалить</button>';
+    return '<li class="user-row">' +
+      '<div class="user-row-top">' +
+        '<span class="user-row-badges">' + roleBadgesHtml(ids) + '</span>' +
+        avatarHtml(x) +
+        '<span class="user-row-main">' +
+          '<span class="user-row-name">' + esc(x.name) + '</span>' +
+          '<span class="user-row-login">@' + esc(x.login) + '</span>' +
+        '</span>' +
+        '<span class="user-row-actions">' + actions + '</span>' +
+      '</div>' +
+      '<div class="user-roles" role="group" aria-label="Роли пользователя ' + esc(x.name) + (self ? ' (это вы)' : '') + '">' + toggles + '</div>' +
+    '</li>';
+  }).join('');
+  return '<section class="admin-section">' +
+    '<h3>Пользователи <span class="pill">' + users.length + '</span></h3>' +
+    '<p class="admin-text">Нажмите на роль под именем, чтобы выдать или убрать её — в том числе себе. У одного человека может быть сколько угодно ролей; права администратора даёт любая роль с пометкой «управляет сайтом».</p>' +
+    (users.length ? '<ul class="users-list" id="usersList">' + rows + '</ul>' : '') +
+  '</section>';
+}
+function accountModalHtml() {
+  var u = app.user;
+  if (!u) return '';
+  var admin = isAdmin();
+  var meIds = userRoleIds(u);
+  var avatarSection = avatarSectionHtml(u);
+  var rolesHtml = admin ? rolesSectionHtml() : '';
+  var usersHtml = admin ? usersSectionHtml() : '';
+  return '<div class="overlay" data-overlay>' +
+    '<div class="dialog dialog-wide" role="dialog" aria-modal="true" aria-labelledby="dlgTitle">' +
+      '<h2 id="dlgTitle">' + (admin ? 'Аккаунт и управление' : 'Мой аккаунт') + '</h2>' +
+      '<div class="me-line">' +
+        '<span class="me-roles">' + roleBadgesHtml(meIds) + '</span>' +
+        avatarHtml(u) +
+        '<span><strong>' + esc(u.name) + '</strong> <span class="me-login">@' + esc(u.login) + '</span></span>' +
+      '</div>' +
+      avatarSection +
+      '<form id="passForm" class="admin-section" novalidate>' +
+        '<h3>Сменить пароль</h3>' +
+        '<div class="field-row">' +
+          '<div class="field"><label for="passCurrent">Текущий пароль</label><input id="passCurrent" type="password" maxlength="72" autocomplete="current-password" aria-describedby="passError"></div>' +
+          '<div class="field"><label for="passNew">Новый пароль</label><input id="passNew" type="password" maxlength="72" autocomplete="new-password" placeholder="От ' + MIN_PASSWORD + ' символов" aria-describedby="passError"></div>' +
+        '</div>' +
+        '<div class="field"><label for="passNew2">Повторите новый пароль</label><input id="passNew2" type="password" maxlength="72" autocomplete="new-password" aria-describedby="passError"></div>' +
+        '<p class="form-error" id="passError" role="alert">' + esc(modal.passError || '') + '</p>' +
+        '<div class="dialog-actions"><button type="submit" class="btn btn-soft btn-sm">Сменить пароль</button></div>' +
+      '</form>' +
+      rolesHtml +
+      usersHtml +
+      '<div class="dialog-actions"><button type="button" class="btn btn-primary" data-close>Готово</button></div>' +
+    '</div>' +
+  '</div>';
+}
+function bindAccountModal(dlg) {
+  var form = $('#passForm', dlg);
+  var cur = $('#passCurrent', dlg), nw = $('#passNew', dlg), nw2 = $('#passNew2', dlg), err = $('#passError', dlg);
+  var btn = form.querySelector('button[type=submit]');
+  [cur, nw, nw2].forEach(function (el) {
+    el.addEventListener('input', function () {
+      if (document.contains(err)) err.textContent = '';
+      el.removeAttribute('aria-invalid');
+    });
+  });
+  form.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    if (btn.disabled) return;
+    err.textContent = '';
+    var c = String(cur.value || '');
+    var n1 = String(nw.value || '');
+    var n2 = String(nw2.value || '');
+    var bad = null;
+    if (!c) bad = { el: cur, msg: 'Введите текущий пароль.' };
+    else if (n1.length < MIN_PASSWORD) bad = { el: nw, msg: 'Новый пароль должен быть не короче ' + MIN_PASSWORD + ' символов.' };
+    else if (n1.length > 72) bad = { el: nw, msg: 'Пароль слишком длинный: максимум 72 символа.' };
+    else if (n1 !== n2) bad = { el: nw2, msg: 'Новые пароли не совпадают.' };
+    else if (n1 === c) bad = { el: nw, msg: 'Новый пароль совпадает с текущим — придумайте другой.' };
+    if (bad) {
+      err.textContent = bad.msg;
+      bad.el.setAttribute('aria-invalid', 'true');
+      bad.el.focus();
+      return;
+    }
+    btn.disabled = true;
+    btn.textContent = 'Меняем…';
+    try {
+      await api('changePassword', { current: c, newPassword: n1 });
+      cur.value = '';
+      nw.value = '';
+      nw2.value = '';
+      toast('Пароль изменён');
+    } catch (ex) {
+      if (document.contains(err)) err.textContent = ex.message || 'Не удалось сменить пароль.';
+      if (ex.code === 'bad-credentials') { cur.setAttribute('aria-invalid', 'true'); cur.focus(); }
+    }
+    if (document.contains(btn)) { btn.disabled = false; btn.textContent = 'Сменить пароль'; }
+  });
+
+  // ----- Аватар -----
+  var avatarInput = $('#avatarInput', dlg);
+  var uploadBtn = $('#avatarUploadBtn', dlg);
+  if (uploadBtn && avatarInput) uploadBtn.addEventListener('click', function () { avatarInput.click(); });
+  if (avatarInput) avatarInput.addEventListener('change', async function () {
+    var file = avatarInput.files && avatarInput.files[0];
+    avatarInput.value = '';
+    if (!file) return;
+    if (!file.type || file.type.indexOf('image/') !== 0) {
+      toast('Выберите изображение: PNG, JPG, WebP, GIF или BMP.', 'error');
+      return;
+    }
+    if (uploadBtn) { uploadBtn.disabled = true; uploadBtn.textContent = 'Загружаем…'; }
+    try {
+      var dataUrl = await resizeAvatarFile(file);
+      var res = await api('setAvatar', { dataUrl: dataUrl });
+      if (res.user) app.user = normalizeUser(res.user);
+      if (res.data) applyServerData(res.data);
+      render();
+      if (modal && modal.type === 'account') renderModal();
+      toast('Аватар обновлён');
+    } catch (ex) {
+      toast((ex && ex.message) || 'Не удалось обновить аватар.', 'error', 4500);
+      if (uploadBtn && document.contains(uploadBtn)) { uploadBtn.disabled = false; uploadBtn.innerHTML = icon('upload', 15) + ' Загрузить аватар'; }
+    }
+  });
+  var removeAvatarBtn = $('#avatarRemoveBtn', dlg);
+  if (removeAvatarBtn) removeAvatarBtn.addEventListener('click', async function () {
+    if (removeAvatarBtn.disabled) return;
+    removeAvatarBtn.disabled = true;
+    try {
+      var res = await api('deleteAvatar', {});
+      if (res.user) app.user = normalizeUser(res.user);
+      if (res.data) applyServerData(res.data);
+      render();
+      if (modal && modal.type === 'account') renderModal();
+      toast('Аватар убран');
+    } catch (ex) {
+      toast((ex && ex.message) || 'Не удалось убрать аватар.', 'error', 4500);
+      if (document.contains(removeAvatarBtn)) removeAvatarBtn.disabled = false;
+    }
+  });
+
+  // ----- Роли: список и форма -----
+  var rolesList = $('#rolesList', dlg);
+  if (rolesList) {
+    rolesList.addEventListener('click', function (e) {
+      if (!e.target.closest) return;
+      var editBtn = e.target.closest('[data-role-edit]');
+      if (editBtn) {
+        var rid = editBtn.getAttribute('data-role-edit');
+        var r = null;
+        siteRoles().forEach(function (x) { if (x.id === rid) r = x; });
+        if (!r) return;
+        modal.roleEdit = { id: r.id, name: r.name, color: r.color, admin: !!r.admin };
+        modal.roleError = '';
+        renderModal();
+        var nameEl = document.getElementById('roleName');
+        if (nameEl) { nameEl.focus(); try { nameEl.select(); } catch (e2) { /* ignore */ } }
+        return;
+      }
+      var delRoleBtn = e.target.closest('[data-role-delete]');
+      if (delRoleBtn) {
+        var did = delRoleBtn.getAttribute('data-role-delete');
+        var dr = null;
+        siteRoles().forEach(function (x) { if (x.id === did) dr = x; });
+        if (!dr) return;
+        openConfirm({
+          title: 'Удалить роль «' + dr.name + '»?',
+          text: 'Роль исчезнет у всех, кому она выдана; у кого не останется других ролей — станет «Участник». Это действие нельзя отменить.',
+          confirmLabel: 'Удалить роль',
+          onConfirm: async function () {
+            try {
+              var res = await api('deleteRole', { id: did });
+              if (res.me) app.user = normalizeUser(res.me);
+              if (res.data) applyServerData(res.data);
+              render();
+              toast('Роль удалена');
+              if (app.user) openAccountModal();
+            } catch (ex) {
+              toast((ex && ex.message) || 'Не удалось удалить роль.', 'error', 4500);
+              if (app.user) openAccountModal();
+            }
+          }
+        });
+      }
+    });
+  }
+  var roleForm = $('#roleForm', dlg);
+  if (roleForm) {
+    var roleName = $('#roleName', dlg), roleAdmin = $('#roleAdmin', dlg), roleErr = $('#roleError', dlg);
+    var roleBtn = roleForm.querySelector('button[type=submit]');
+    var editState = modal.roleEdit ? { id: modal.roleEdit.id, color: modal.roleEdit.color } : { id: '', color: 'violet' };
+    roleName.addEventListener('input', function () {
+      if (document.contains(roleErr)) roleErr.textContent = '';
+      roleName.removeAttribute('aria-invalid');
+    });
+    Array.prototype.forEach.call(dlg.querySelectorAll('[data-role-color]'), function (sw) {
+      sw.addEventListener('click', function () {
+        editState.color = sw.getAttribute('data-role-color');
+        Array.prototype.forEach.call(dlg.querySelectorAll('[data-role-color]'), function (s2) {
+          var on = s2 === sw;
+          s2.classList.toggle('is-active', on);
+          s2.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+      });
+    });
+    var cancelEdit = $('#roleCancelBtn', dlg);
+    if (cancelEdit) cancelEdit.addEventListener('click', function () {
+      modal.roleEdit = null;
+      modal.roleError = '';
+      renderModal();
+    });
+    roleForm.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      if (roleBtn.disabled) return;
+      var name = clampText(roleName.value, 24);
+      if (name.length < 2) {
+        roleErr.textContent = 'Название роли — от 2 до 24 символов.';
+        roleName.setAttribute('aria-invalid', 'true');
+        roleName.focus();
+        return;
+      }
+      roleBtn.disabled = true;
+      try {
+        var payload = { name: name, color: editState.color, admin: !!(roleAdmin && roleAdmin.checked) };
+        if (editState.id) payload.id = editState.id;
+        var res = await api('saveRole', { role: payload });
+        if (res.me) app.user = normalizeUser(res.me);
+        if (res.data) applyServerData(res.data);
+        modal.roleEdit = null;
+        modal.roleError = '';
+        render();
+        if (modal && modal.type === 'account') renderModal();
+        toast(editState.id ? 'Роль сохранена' : 'Роль добавлена');
+      } catch (ex) {
+        if (document.contains(roleErr)) {
+          roleErr.textContent = (ex && ex.message) || 'Не удалось сохранить роль.';
+          if (ex && ex.code === 'duplicate') roleName.setAttribute('aria-invalid', 'true');
+        }
+        if (document.contains(roleBtn)) roleBtn.disabled = false;
+      }
+    });
+  }
+
+  // ----- Пользователи: выдача ролей (несколько на человека) и удаление -----
+  var usersList = $('#usersList', dlg);
+  if (usersList) {
+    usersList.addEventListener('click', async function (e) {
+      if (!e.target.closest) return;
+      var toggle = e.target.closest('[data-user-toggle-role]');
+      if (toggle && !toggle.disabled) {
+        var uidValue = toggle.getAttribute('data-user-toggle-role');
+        var roleId = toggle.getAttribute('data-role-id');
+        var target = null;
+        ((app.data && app.data.users) || []).forEach(function (x) { if (x.id === uidValue) target = x; });
+        if (!target) return;
+        var cur = userRoleIds(target).slice();
+        var idx = cur.indexOf(roleId);
+        if (idx === -1) cur.push(roleId); else cur.splice(idx, 1);
+        if (!cur.length) { toast('У пользователя должна быть хотя бы одна роль.', 'error'); return; }
+        toggle.disabled = true;
+        try {
+          var res = await api('setRole', { userId: uidValue, roleIds: cur });
+          if (res.me) app.user = normalizeUser(res.me);
+          if (res.data) applyServerData(res.data);
+          var fresh = null;
+          ((app.data && app.data.users) || []).forEach(function (x) { if (x.id === uidValue) fresh = x; });
+          var names = (fresh ? userRoleIds(fresh) : cur).map(function (id) { return roleById(id).name; }).join(', ');
+          toast('Роли обновлены: ' + target.name + ' — ' + names);
+          render();
+          if (modal && modal.type === 'account') renderModal();
+        } catch (ex) {
+          toast((ex && ex.message) || 'Не удалось изменить роли.', 'error', 4200);
+          if (modal && modal.type === 'account') renderModal();
+        }
+        return;
+      }
+      var delBtn = e.target.closest('[data-user-delete]');
+      if (delBtn && !delBtn.disabled) {
+        var delId = delBtn.getAttribute('data-user-delete');
+        var target = null;
+        ((app.data && app.data.users) || []).forEach(function (x) { if (x.id === delId) target = x; });
+        if (!target) return;
+        openConfirm({
+          title: 'Удалить аккаунт?',
+          text: 'Аккаунт «' + target.name + ' (@' + target.login + ')» будет удалён вместе с записью в списке «Участники», пользователь больше не сможет войти. Игры и скриншоты останутся на месте.',
+          confirmLabel: 'Удалить аккаунт',
+          onConfirm: async function () {
+            try {
+              var res = await api('deleteUser', { userId: delId });
+              if (res.me) app.user = normalizeUser(res.me);
+              if (res.data) applyServerData(res.data);
+              render();
+              toast('Аккаунт удалён');
+              if (app.user) openAccountModal();
+            } catch (ex) {
+              toast((ex && ex.message) || 'Не удалось удалить аккаунт.', 'error', 4500);
+              if (app.user) openAccountModal();
+            }
+          }
+        });
+      }
+    });
+  }
+}
+
+// ---------- Окно «Адрес сервера» ----------
+function openServerModal(firstRun) {
+  // Адрес сервера может менять только админ. (Первичная настройка на экране «Подключите Google-сервер»
+  // доступна, пока адреса ещё нет вообще — иначе сервер не к чему подключить.)
+  if (!firstRun && !isAdmin()) {
+    toast('Адрес сервера может менять только админ.', 'error');
+    return;
+  }
+  showModal({ type: 'server', error: '', firstRun: !!firstRun });
+}
+function serverModalHtml() {
+  var m = modal;
+  var current = m.firstRun ? '' : (apiUrl || getStoredUrl() || '');
+  return '<div class="overlay" data-overlay>' +
+    '<div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dlgTitle">' +
+      '<h2 id="dlgTitle">Адрес сервера</h2>' +
+      '<p class="dialog-lead">Сайт хранит данные в Google Таблице через веб-приложение Apps Script. Вставьте ссылку развёрнутого веб-приложения — она начинается с <code>https://script.google.com/macros/s/</code> и заканчивается на <code>/exec</code>.</p>' +
+      '<form id="serverForm" novalidate>' +
+        '<div class="field">' +
+          '<label for="serverUrlInput">Ссылка веб-приложения</label>' +
+          '<input id="serverUrlInput" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://script.google.com/macros/s/…/exec" value="' + esc(current) + '" aria-describedby="serverError">' +
+        '</div>' +
+        '<p class="dialog-hint">Адрес сохраняется только в этом браузере. После смены сервера вход нужно будет выполнить заново.</p>' +
+        '<p class="form-error" id="serverError" role="alert">' + esc(m.error || '') + '</p>' +
+        '<div class="dialog-actions">' +
+          '<button type="button" class="btn btn-ghost" data-close>Отмена</button>' +
+          '<button type="submit" class="btn btn-primary">Проверить и сохранить</button>' +
+        '</div>' +
+      '</form>' +
+    '</div>' +
+  '</div>';
+}
+function bindServerModal(dlg) {
+  var form = $('#serverForm', dlg), input = $('#serverUrlInput', dlg), err = $('#serverError', dlg);
+  var btn = form.querySelector('button[type=submit]');
+  input.addEventListener('input', function () { err.textContent = ''; input.removeAttribute('aria-invalid'); });
+  form.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    if (btn.disabled) return;
+    var ok = await testAndSaveServer(input.value, err, btn);
+    if (!ok) {
+      input.setAttribute('aria-invalid', 'true');
+      input.focus();
+      return;
+    }
+    clearSession();
+    closeModal(false);
+    modalTrigger = null;
+    boot();
+  });
+}
+
+// ---------- Просмотр скриншотов (лайтбокс) ----------
+function openLightbox(index, trigger) {
+  var route = getRoute();
+  if (route.name !== 'game') return;
+  var g = findGame(route.id);
+  if (!g || !g.screenshots[index]) return;
+  app.lightbox = { gameId: g.id, index: index };
+  lightboxTrigger = trigger || null;
+  renderLightbox();
+  document.body.classList.add('modal-open');
+}
+function closeLightbox() {
+  app.lightbox = null;
+  var root = document.getElementById('lightboxRoot');
+  if (root) root.innerHTML = '';
+  if (!modal) document.body.classList.remove('modal-open');
+  if (lightboxTrigger && document.contains(lightboxTrigger)) {
+    try { lightboxTrigger.focus(); } catch (e) { /* ignore */ }
+  }
+  lightboxTrigger = null;
+}
+function stepLightbox(dir) {
+  var lb = app.lightbox;
+  if (!lb) return;
+  var g = findGame(lb.gameId);
+  if (!g || !g.screenshots.length) { closeLightbox(); return; }
+  lb.index = (lb.index + dir + g.screenshots.length) % g.screenshots.length;
+  renderLightbox();
+}
+function renderLightbox() {
+  var lb = app.lightbox;
+  var root = document.getElementById('lightboxRoot');
+  if (!root) return;
+  if (!lb) { root.innerHTML = ''; return; }
+  var g = findGame(lb.gameId);
+  if (!g || !g.screenshots[lb.index]) { closeLightbox(); return; }
+  var shots = g.screenshots, s = shots[lb.index], many = shots.length > 1;
+  root.innerHTML = '<div class="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр скриншотов: ' + esc(g.title) + '">' +
+    '<div class="lightbox-bar">' +
+      '<span class="lightbox-caption">' + esc(g.title) + ' · ' + (lb.index + 1) + ' из ' + shots.length + '</span>' +
+      '<button type="button" class="lightbox-close" id="lbClose" aria-label="Закрыть просмотр">' + icon('x', 20) + '</button>' +
+    '</div>' +
+    (many ? '<button type="button" class="lightbox-nav prev" id="lbPrev" aria-label="Предыдущий скриншот">' + icon('chevron-left', 24) + '</button>' : '') +
+    '<img class="lightbox-img" src="' + esc(s.url) + '" data-alt="' + esc(s.altUrl || '') + '" onerror="sdvgImgFallback(this)" alt="Скриншот ' + (lb.index + 1) + ': ' + esc(g.title) + '">' +
+    (many ? '<button type="button" class="lightbox-nav next" id="lbNext" aria-label="Следующий скриншот">' + icon('chevron-right', 24) + '</button>' : '') +
+  '</div>';
+  var close = document.getElementById('lbClose');
+  if (close) { close.addEventListener('click', closeLightbox); try { close.focus(); } catch (e) { /* ignore */ } }
+  var prev = document.getElementById('lbPrev');
+  if (prev) prev.addEventListener('click', function () { stepLightbox(-1); });
+  var next = document.getElementById('lbNext');
+  if (next) next.addEventListener('click', function () { stepLightbox(1); });
+  var box = root.querySelector('.lightbox');
+  if (box) box.addEventListener('mousedown', function (e) { if (e.target === box) closeLightbox(); });
+}
+
+// ---------- Клавиатура и запуск ----------
+function onGlobalKeydown(e) {
+  if (app.lightbox) {
+    if (e.key === 'Escape') { e.preventDefault(); closeLightbox(); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); stepLightbox(-1); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); stepLightbox(1); }
+    else if (e.key === 'Tab') {
+      var root = document.getElementById('lightboxRoot');
+      var f = root ? $$('button', root) : [];
+      if (f.length) {
+        e.preventDefault();
+        var i = f.indexOf(document.activeElement);
+        f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
+      }
+    }
+    return;
+  }
+  if (modal) {
+    if (e.key === 'Escape') { e.preventDefault(); closeModal(); }
+    else if (e.key === 'Tab') trapFocus(e);
+    return;
+  }
+}
+
+function init() {
+  window.addEventListener('hashchange', render);
+  document.addEventListener('keydown', onGlobalKeydown);
+  window.addEventListener('dragover', function (e) { if (document.getElementById('dropzone')) e.preventDefault(); });
+  window.addEventListener('drop', function (e) { if (document.getElementById('dropzone')) e.preventDefault(); });
+  boot();
+}
+init();
+</script>
+</body>
+</html>
