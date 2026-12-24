@@ -1135,6 +1135,8 @@ function render() {
   if (changed) {
     lastRouteKey = routeKey;
     try { window.scrollTo(0, 0); } catch (e) { /* ignore */ }
+    var topbar = document.querySelector('.topbar');
+    if (topbar) topbar.classList.remove('is-compact');
     var h = appEl.querySelector('h1');
     if (h) {
       h.setAttribute('tabindex', '-1');
@@ -2807,7 +2809,7 @@ function onGlobalKeydown(e) {
   }
 }
 
-// ---------- Мобильная шапка: при листании вниз сворачивается до логотипа и аватарки, при листании вверх — разворачивается ----------
+// ---------- Мобильная шапка: при листании вниз сворачивается до логотипа и аватарки, при возврате к началу страницы — разворачивается ----------
 // На мобильных шапка закреплена (position:fixed), а её исходная высота хранится в --topbar-h:
 // так сворачивание не меняет высоту документа и не сдвигает страницу (из-за этого раньше дёргалось).
 function updateMobileTopbarHeight() {
@@ -2845,12 +2847,9 @@ function initMobileTopbar() {
     }
     var dy = y - lastY;
     if (Math.abs(dy) < 18) return; // порог, чтобы шапка не дёргалась на мелких движениях
-    if (dy > 0) {
-      // Сворачиваем, только когда шапка уже прокручена: иначе под ней останется пустая полоса.
-      if (y > baseHeight() + 6) header.classList.add('is-compact');
-    } else {
-      header.classList.remove('is-compact');
-    }
+    // Сворачиваем только при прокрутке вниз и только когда шапка уже прокручена (иначе под ней пустая полоса).
+    // При прокрутке вверх шапка остаётся свёрнутой и разворачивается, только когда страница вернулась к началу.
+    if (dy > 0 && y > baseHeight() + 6) header.classList.add('is-compact');
     lastY = y;
   }
   window.addEventListener('scroll', function () {
