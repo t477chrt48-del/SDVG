@@ -41,7 +41,7 @@ var _sheets = {};
 // ======================= HTTP-точки входа =======================
 
 function doGet(e) {
-  return json_({ ok: true, service: 'sdvg', version: 7, hint: 'Отправляйте POST с JSON: { "action": "getData" }', time: Date.now() });
+  return json_({ ok: true, service: 'sdvg', version: 8, hint: 'Отправляйте POST с JSON: { "action": "getData" }', time: Date.now() });
 }
 
 function doPost(e) {
@@ -74,7 +74,7 @@ function setup() {
 
 function route_(action, p) {
   switch (action) {
-    case 'ping': return { ok: true, service: 'sdvg', version: 7, time: Date.now() };
+    case 'ping': return { ok: true, service: 'sdvg', version: 8, time: Date.now() };
     case 'register': return actionRegister_(p);
     case 'login': return actionLogin_(p);
     case 'logout': return withLock_(function () { return actionLogout_(p); });
@@ -484,8 +484,9 @@ function actionDeleteGame_(p) {
   return { ok: true, data: buildData_(admin) };
 }
 
+// Добавлять скриншоты может любой вошедший участник сайта (не только админ).
 function actionAddScreenshot_(p) {
-  var admin = authUser_(p, true);
+  var user = authUser_(p);
   var gameId = String(p.gameId || '');
   var games = readTable_('games').rows;
   var game = null;
@@ -519,7 +520,7 @@ function actionAddScreenshot_(p) {
     height: Math.max(0, Math.floor(Number(p.height) || 0)),
     createdAt: Date.now()
   });
-  return { ok: true, data: buildData_(admin) };
+  return { ok: true, data: buildData_(user) };
 }
 
 function actionDeleteScreenshot_(p) {

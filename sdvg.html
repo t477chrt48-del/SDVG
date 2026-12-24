@@ -232,6 +232,8 @@ main{flex:1;width:100%;max-width:1180px;margin:0 auto;padding:44px 24px 72px}
 .dropzone{margin-top:20px;display:flex;align-items:center;justify-content:center;gap:14px;padding:22px 20px;border:1.5px dashed rgba(143,123,255,.5);border-radius:16px;background:rgba(143,123,255,.06);color:var(--muted);cursor:pointer;transition:border-color .15s, background .15s, color .15s;text-align:left}
 .dropzone:hover,.dropzone.is-drag{border-color:var(--accent-2);background:rgba(143,123,255,.13);color:var(--ink)}
 .dropzone.is-busy{opacity:.65;pointer-events:none;cursor:progress}
+.dropzone-guest{border-color:var(--line-strong);background:rgba(255,255,255,.02)}
+.dropzone-guest .dropzone-icon{background:rgba(255,255,255,.06);color:var(--muted)}
 .dropzone-icon{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:rgba(143,123,255,.16);color:var(--accent-2);flex:none}
 .dropzone-text{display:flex;flex-direction:column;gap:2px;min-width:0}
 .dropzone-text strong{color:var(--ink);font-size:1rem}
@@ -1510,17 +1512,24 @@ function detailHtml(g) {
   } else {
     shotsHtml = '<div class="empty-inline">' +
       '<p class="empty-inline-title">Скриншотов пока нет</p>' +
-      '<p>' + (isAdmin() ? 'Добавьте первые — они появятся здесь.' : 'Админ ещё не добавил скриншоты к этой игре.') + '</p>' +
+      '<p>' + (app.user ? 'Добавьте первые — они появятся здесь.' : 'Пока никто не добавил скриншоты. Войдите в аккаунт, чтобы загрузить свои.') + '</p>' +
     '</div>';
   }
-  var drop = isAdmin()
-    ? '<div class="dropzone" id="dropzone" role="button" tabindex="0" aria-label="Добавить скриншоты">' +
+  // Скриншоты могут добавлять все вошедшие участники; гостю предлагаем войти.
+  var drop;
+  if (app.user) {
+    drop = '<div class="dropzone" id="dropzone" role="button" tabindex="0" aria-label="Добавить скриншоты">' +
         '<span class="dropzone-icon" aria-hidden="true">' + icon('upload', 26) + '</span>' +
         '<span class="dropzone-text"><strong>Добавить скриншоты</strong><span>Перетащите файлы сюда или нажмите · PNG, JPG, WebP · можно несколько сразу</span></span>' +
       '</div>' +
       '<input type="file" id="shotInput" accept="image/png,image/jpeg,image/webp,image/gif,image/bmp" aria-label="Выбрать скриншоты" multiple hidden>' +
-      '<p class="form-error" id="shotError" role="alert"></p>'
-    : '';
+      '<p class="form-error" id="shotError" role="alert"></p>';
+  } else {
+    drop = '<div class="dropzone dropzone-guest" id="dropzoneLogin" role="button" tabindex="0" aria-label="Войти, чтобы добавлять скриншоты">' +
+        '<span class="dropzone-icon" aria-hidden="true">' + icon('lock', 26) + '</span>' +
+        '<span class="dropzone-text"><strong>Добавлять скриншоты могут все участники</strong><span>Войдите в аккаунт — и здесь появится загрузка скриншотов</span></span>' +
+      '</div>';
+  }
   var date = formatDate(g.createdAt);
   return '' +
     '<a class="back" href="#/games">' + icon('arrow-left', 16) + ' Все игры</a>' +
@@ -1712,6 +1721,15 @@ function bindDetail(game) {
       zone.classList.remove('is-drag');
       var files = e.dataTransfer ? e.dataTransfer.files : null;
       if (files && files.length) handleShotFiles(gameId, files);
+    });
+  }
+  // Гость видит приглашение войти — после входа страница перерисуется с загрузкой скриншотов.
+  var guestZone = document.getElementById('dropzoneLogin');
+  if (guestZone) {
+    var askLogin = function () { openLogin(function () { render(); }); };
+    guestZone.addEventListener('click', askLogin);
+    guestZone.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); askLogin(); }
     });
   }
 }
