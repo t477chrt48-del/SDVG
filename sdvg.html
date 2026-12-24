@@ -463,10 +463,12 @@ main{flex:1;width:100%;max-width:1180px;margin:0 auto;padding:44px 24px 72px}
 
 /* ---------- Мобильная шапка: прячется при листании вниз ---------- */
 @media (max-width:720px){
-  .topbar{transition:transform .32s cubic-bezier(.32,.72,0,1);will-change:transform}
-  .topbar.is-hidden{transform:translateY(calc(-100% - 12px));pointer-events:none}
-  .topbar .user-chip .chip-roles{transform-origin:right center;transition:transform .26s ease, opacity .2s ease}
-  .topbar.is-hidden .user-chip .chip-roles{transform:translateX(28px) scale(.55);opacity:0}
+  .topbar{transition:transform .5s cubic-bezier(.22,1,.36,1);will-change:transform}
+  .topbar.is-hidden{transform:translateY(calc(-100% - 14px));pointer-events:none}
+  .topbar .user-chip .chip-roles{transform-origin:right center;
+    transition:transform .42s cubic-bezier(.22,1,.36,1) .07s, opacity .34s ease .07s}
+  .topbar.is-hidden .user-chip .chip-roles{transform:translateX(20px) scale(.62);opacity:0;
+    transition:transform .32s cubic-bezier(.4,0,.2,1), opacity .26s ease}
   .topbar.is-hidden .user-chip{background:var(--surface)}
 }
 </style>
@@ -2804,7 +2806,7 @@ function initMobileTopbar() {
       return;
     }
     var dy = y - lastY;
-    if (Math.abs(dy) < 8) return; // порог, чтобы шапка не дёргалась на мелких движениях
+    if (Math.abs(dy) < 12) return; // порог, чтобы шапка не дёргалась на мелких движениях
     if (dy > 0) header.classList.add('is-hidden');
     else header.classList.remove('is-hidden');
     lastY = y;
