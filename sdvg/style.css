@@ -318,8 +318,7 @@ main{flex:1;width:100%;max-width:1180px;margin:0 auto;padding:44px 24px 72px}
 
 /* ---------- Аккаунт, вход и регистрация ---------- */
 .user-chip{display:inline-flex;align-items:center;flex-wrap:wrap;gap:5px 8px;max-width:min(100%,560px);padding:5px 12px 5px 8px;border-radius:22px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);font:inherit;font-weight:700;font-size:.88rem;cursor:pointer;transition:background .15s, border-color .15s}
-.chip-roles{display:inline-grid;grid-template-columns:minmax(0,1fr);max-width:100%;min-width:0;overflow:hidden}
-.chip-roles-inner{display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap;max-width:100%;min-width:0}
+.chip-roles{display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap;max-width:100%;min-width:0}
 .chip-roles .role-badge{flex:none;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 .user-chip:hover{background:var(--surface-2);border-color:rgba(143,123,255,.5)}
 .user-chip .avatar{width:28px;height:28px;font-size:.78rem;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#150f26;flex:none}
@@ -451,34 +450,3 @@ main{flex:1;width:100%;max-width:1180px;margin:0 auto;padding:44px 24px 72px}
 .info-preview .mono-label{display:block;margin-bottom:2px}
 .info-preview .info-text{margin-top:6px;font-size:.95rem}
 .info-preview-empty{color:var(--muted);font-size:.86rem}
-
-/* ---------- Мобильная шапка: при листании вниз сворачивается до логотипа и аватарки ---------- */
-@media (max-width:720px){
-  body{padding-top:var(--topbar-h,112px)}
-  .topbar{position:fixed;top:0;left:0;right:0}
-  .topbar.is-measuring,.topbar.is-measuring *{transition:none!important;animation:none!important}
-  .topbar-inner{row-gap:10px;
-    transition:row-gap .58s cubic-bezier(.22,1,.36,1), padding .58s cubic-bezier(.22,1,.36,1)}
-  .nav{max-height:46px;overflow-x:auto;overflow-y:hidden;opacity:1;
-    transition:max-height .58s cubic-bezier(.22,1,.36,1), padding .58s cubic-bezier(.22,1,.36,1), opacity .32s ease}
-  .admin-slot{gap:8px;transition:gap .58s cubic-bezier(.22,1,.36,1)}
-  .topbar .user-chip{overflow:hidden;gap:5px 8px;padding:5px 12px 5px 8px;border-radius:22px;
-    transition:gap .58s cubic-bezier(.22,1,.36,1), padding .58s cubic-bezier(.22,1,.36,1), border-radius .58s cubic-bezier(.22,1,.36,1), background .2s, border-color .2s}
-  .topbar .user-chip .chip-roles{grid-template-columns:minmax(0,1fr);
-    transition:grid-template-columns .58s cubic-bezier(.22,1,.36,1), opacity .36s ease}
-  .topbar .user-chip .chip-roles-inner{transform-origin:right center;
-    transition:transform .58s cubic-bezier(.22,1,.36,1), opacity .36s ease}
-  .topbar .user-chip .user-name{display:inline-block;max-width:200px;
-    transition:max-width .58s cubic-bezier(.22,1,.36,1), opacity .36s ease}
-  .topbar .admin-slot #logoutBtn{max-width:96px;white-space:nowrap;overflow:hidden;
-    transition:max-width .58s cubic-bezier(.22,1,.36,1), opacity .32s ease, padding .58s cubic-bezier(.22,1,.36,1), border-width .58s cubic-bezier(.22,1,.36,1), margin .58s cubic-bezier(.22,1,.36,1)}
-
-  .topbar.is-compact .topbar-inner{row-gap:0;padding-top:8px;padding-bottom:8px}
-  .topbar.is-compact .nav{max-height:0;padding-bottom:0;opacity:0;pointer-events:none}
-  .topbar.is-compact .admin-slot{gap:0}
-  .topbar.is-compact .user-chip{gap:0;padding:4px;border-radius:50%}
-  .topbar.is-compact .user-chip .chip-roles{grid-template-columns:minmax(0,0fr);opacity:0;height:0}
-  .topbar.is-compact .user-chip .chip-roles-inner{transform:translateX(14px) scale(.7);opacity:0}
-  .topbar.is-compact .user-chip .user-name{max-width:0;opacity:0}
-  .topbar.is-compact .admin-slot #logoutBtn{max-width:0;opacity:0;padding-left:0;padding-right:0;border-width:0;margin-left:-8px;pointer-events:none}
-}

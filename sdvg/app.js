@@ -12,7 +12,7 @@ function renderAdminSlot() {
     var roleNames = ids.map(function (id) { return roleById(id).name; }).join(', ');
     slot.innerHTML =
       '<button type="button" class="user-chip" id="accountBtn" aria-label="Аккаунт: ' + esc(u.name) + ', роли: ' + esc(roleNames) + '" title="Аккаунт и настройки">' +
-        '<span class="chip-roles"><span class="chip-roles-inner">' + roleBadgesHtml(ids) + '</span></span>' +
+        '<span class="chip-roles">' + roleBadgesHtml(ids) + '</span>' +
         avatarHtml(u, 'avatar-sm') +
         '<span class="user-name">' + esc(u.name) + '</span>' +
       '</button>' +
@@ -28,7 +28,6 @@ function renderAdminSlot() {
   } else {
     slot.innerHTML = '';
   }
-  updateMobileTopbarHeight();
 }
 
 // Кнопка «Адрес сервера» в подвале — только для админа.
@@ -151,8 +150,6 @@ function render() {
   if (changed) {
     lastRouteKey = routeKey;
     try { window.scrollTo(0, 0); } catch (e) { /* ignore */ }
-    var topbar = document.querySelector('.topbar');
-    if (topbar) topbar.classList.remove('is-compact');
     var h = appEl.querySelector('h1');
     if (h) {
       h.setAttribute('tabindex', '-1');
@@ -1825,63 +1822,6 @@ function onGlobalKeydown(e) {
   }
 }
 
-// ---------- Мобильная шапка: при листании вниз сворачивается до логотипа и аватарки, при возврате к началу страницы — разворачивается ----------
-// На мобильных шапка закреплена (position:fixed), а её исходная высота хранится в --topbar-h:
-// так сворачивание не меняет высоту документа и не сдвигает страницу (из-за этого раньше дёргалось).
-function updateMobileTopbarHeight() {
-  var header = document.querySelector('.topbar');
-  if (!header) return;
-  if (!window.matchMedia('(max-width: 720px)').matches) return;
-  var compact = header.classList.contains('is-compact');
-  if (compact) { header.classList.add('is-measuring'); header.classList.remove('is-compact'); }
-  var h = Math.round(header.getBoundingClientRect().height);
-  document.documentElement.style.setProperty('--topbar-h', h + 'px');
-  if (compact) { header.classList.remove('is-measuring'); header.classList.add('is-compact'); }
-}
-function initMobileTopbar() {
-  var header = document.querySelector('.topbar');
-  if (!header) return;
-  var mq = window.matchMedia('(max-width: 720px)');
-  var lastY = window.scrollY || window.pageYOffset || 0;
-  var ticking = false;
-  function baseHeight() {
-    var v = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--topbar-h'));
-    return v > 0 ? v : 112;
-  }
-  function update() {
-    ticking = false;
-    var y = Math.max(0, window.scrollY || window.pageYOffset || 0);
-    if (!mq.matches) {
-      header.classList.remove('is-compact');
-      lastY = y;
-      return;
-    }
-    if (y <= 4) {
-      header.classList.remove('is-compact');
-      lastY = y;
-      return;
-    }
-    var dy = y - lastY;
-    if (Math.abs(dy) < 18) return; // порог, чтобы шапка не дёргалась на мелких движениях
-    // Сворачиваем только при прокрутке вниз и только когда шапка уже прокручена (иначе под ней пустая полоса).
-    // При прокрутке вверх шапка остаётся свёрнутой и разворачивается, только когда страница вернулась к началу.
-    if (dy > 0 && y > baseHeight() + 6) header.classList.add('is-compact');
-    lastY = y;
-  }
-  window.addEventListener('scroll', function () {
-    if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
-  }, { passive: true });
-  window.addEventListener('resize', updateMobileTopbarHeight, { passive: true });
-  function onBreakpointChange() {
-    updateMobileTopbarHeight();
-    if (!mq.matches) header.classList.remove('is-compact');
-    lastY = window.scrollY || window.pageYOffset || 0;
-  }
-  if (mq.addEventListener) mq.addEventListener('change', onBreakpointChange);
-  else if (mq.addListener) mq.addListener(onBreakpointChange);
-  updateMobileTopbarHeight();
-}
-
 function init() {
   window.addEventListener('hashchange', render);
   document.addEventListener('keydown', onGlobalKeydown);
@@ -1889,7 +1829,6 @@ function init() {
   document.addEventListener('keydown', onInfoSpoilerKeydown);
   window.addEventListener('dragover', function (e) { if (document.getElementById('dropzone')) e.preventDefault(); });
   window.addEventListener('drop', function (e) { if (document.getElementById('dropzone')) e.preventDefault(); });
-  initMobileTopbar();
   boot();
 }
 init();
