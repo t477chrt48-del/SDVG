@@ -460,6 +460,15 @@ main{flex:1;width:100%;max-width:1180px;margin:0 auto;padding:44px 24px 72px}
 .info-preview .mono-label{display:block;margin-bottom:2px}
 .info-preview .info-text{margin-top:6px;font-size:.95rem}
 .info-preview-empty{color:var(--muted);font-size:.86rem}
+
+/* ---------- Мобильная шапка: прячется при листании вниз ---------- */
+@media (max-width:720px){
+  .topbar{transition:transform .32s cubic-bezier(.32,.72,0,1);will-change:transform}
+  .topbar.is-hidden{transform:translateY(calc(-100% - 12px));pointer-events:none}
+  .topbar .user-chip .chip-roles{transform-origin:right center;transition:transform .26s ease, opacity .2s ease}
+  .topbar.is-hidden .user-chip .chip-roles{transform:translateX(28px) scale(.55);opacity:0}
+  .topbar.is-hidden .user-chip{background:var(--surface)}
+}
 </style>
 </head>
 <body>
@@ -2774,6 +2783,42 @@ function onGlobalKeydown(e) {
   }
 }
 
+// ---------- Мобильная шапка: прячется при листании вниз, возвращается при листании вверх ----------
+function initMobileTopbar() {
+  var header = document.querySelector('.topbar');
+  if (!header) return;
+  var mq = window.matchMedia('(max-width: 720px)');
+  var lastY = window.scrollY || window.pageYOffset || 0;
+  var ticking = false;
+  function update() {
+    ticking = false;
+    var y = window.scrollY || window.pageYOffset || 0;
+    if (!mq.matches) {
+      header.classList.remove('is-hidden');
+      lastY = y;
+      return;
+    }
+    if (y <= 8) {
+      header.classList.remove('is-hidden');
+      lastY = y;
+      return;
+    }
+    var dy = y - lastY;
+    if (Math.abs(dy) < 8) return; // порог, чтобы шапка не дёргалась на мелких движениях
+    if (dy > 0) header.classList.add('is-hidden');
+    else header.classList.remove('is-hidden');
+    lastY = y;
+  }
+  window.addEventListener('scroll', function () {
+    if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
+  }, { passive: true });
+  function onBreakpointChange() {
+    if (!mq.matches) header.classList.remove('is-hidden');
+  }
+  if (mq.addEventListener) mq.addEventListener('change', onBreakpointChange);
+  else if (mq.addListener) mq.addListener(onBreakpointChange);
+}
+
 function init() {
   window.addEventListener('hashchange', render);
   document.addEventListener('keydown', onGlobalKeydown);
@@ -2781,6 +2826,7 @@ function init() {
   document.addEventListener('keydown', onInfoSpoilerKeydown);
   window.addEventListener('dragover', function (e) { if (document.getElementById('dropzone')) e.preventDefault(); });
   window.addEventListener('drop', function (e) { if (document.getElementById('dropzone')) e.preventDefault(); });
+  initMobileTopbar();
   boot();
 }
 init();
