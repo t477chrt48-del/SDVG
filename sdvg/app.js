@@ -616,21 +616,59 @@ function detailHtml(g) {
     infoSectionHtml(g);
 }
 
-// Текст с разметкой: [слово](https://адрес) — ссылка, **текст** — жирный, *текст* — курсив.
-// Сначала экранируем весь HTML, ссылки прячем в плейсхолдеры, потом применяем жирный/курсив.
+// Текст с разметкой: [слово](https://адрес) — ссылка, **текст** — жирный, *текст* — курсив,
+// ||#текст|| — скрытый текст (открывается и закрывается нажатием). Внутри слова-ссылки и скрытого
+// текста разметка тоже работает. Сначала экранируем весь HTML, спец-куски прячем в плейсхолдеры.
+function renderInfoEmphasis(html) {
+  return html
+    .replace(/\*\*([^*\n]+?)\*\*/g, '<strong>$1</strong>') // **жирный**
+    .replace(/\*([^*\n]+?)\*/g, '<em>$1</em>');             // *курсив*
+}
+function renderInfoInline(html) {
+  var tokens = [];
+  function stash(tokenHtml) {
+    tokens.push(tokenHtml);
+    return '\u0000' + (tokens.length - 1) + '\u0000';
+  }
+  // Скрытый текст: ||#секрет|| (а также ||секрет|| и ||#секрет#||). Внутри — обычная разметка.
+  html = html.replace(/\|\|#?([\s\S]+?)#?\|\|/g, function (m, inner) {
+    return stash('<span class="info-spoiler" role="button" tabindex="0" aria-expanded="false" title="Нажмите, чтобы показать">' +
+      '<span class="info-spoiler-body">' + renderInfoInline(inner) + '</span></span>');
+  });
+  // Ссылки: [слово](https://адрес); в слове-ссылке работают **жирный** и *курсив*.
+  html = html.replace(/\[([^\[\]\n]{1,160})\]\(\s*(https?:\/\/[^\s<>]+?)\s*\)/g, function (m, label, url) {
+    return stash('<a class="info-link" href="' + url + '" target="_blank" rel="noopener noreferrer">' + renderInfoEmphasis(label) + '</a>');
+  });
+  html = renderInfoEmphasis(html);
+  return html.replace(/\u0000(\d+)\u0000/g, function (m, i) { return tokens[+i] || ''; });
+}
 function renderInfoHtml(text) {
   var s = String(text || '').replace(/\r\n/g, '\n');
   if (!s.trim()) return '';
-  var html = esc(s);
-  var links = [];
-  html = html.replace(/\[([^\[\]\n]{1,160})\]\(\s*(https?:\/\/[^\s<>]+?)\s*\)/g, function (m, label, url) {
-    links.push('<a class="info-link" href="' + url + '" target="_blank" rel="noopener noreferrer">' + label + '</a>');
-    return '\u0000' + (links.length - 1) + '\u0000';
-  });
-  html = html.replace(/\*\*([^*\n]+?)\*\*/g, '<strong>$1</strong>'); // **жирный**
-  html = html.replace(/\*([^*\n]+?)\*/g, '<em>$1</em>');             // *курсив*
-  html = html.replace(/\u0000(\d+)\u0000/g, function (m, i) { return links[+i] || ''; });
-  return html.replace(/\n/g, '<br>');
+  return renderInfoInline(esc(s)).replace(/\n/g, '<br>');
+}
+function toggleInfoSpoiler(sp) {
+  var open = sp.classList.toggle('is-open');
+  sp.setAttribute('aria-expanded', open ? 'true' : 'false');
+  sp.title = open ? 'Нажмите, чтобы скрыть' : 'Нажмите, чтобы показать';
+}
+function onInfoSpoilerClick(e) {
+  var sp = e.target && e.target.closest ? e.target.closest('.info-spoiler') : null;
+  if (!sp) return;
+  var link = e.target.closest ? e.target.closest('a') : null;
+  if (link && sp.contains(link)) {
+    // Ссылка в открытом скрытом тексте открывается как обычно; в закрытом — сначала открываем.
+    if (!sp.classList.contains('is-open')) { e.preventDefault(); toggleInfoSpoiler(sp); }
+    return;
+  }
+  toggleInfoSpoiler(sp);
+}
+function onInfoSpoilerKeydown(e) {
+  if (e.key !== 'Enter' && e.key !== ' ') return;
+  var t = e.target;
+  if (!t || !t.classList || !t.classList.contains('info-spoiler')) return;
+  e.preventDefault();
+  toggleInfoSpoiler(t);
 }
 
 // Блок «Информация» на странице игры — после скриншотов.
@@ -659,13 +697,13 @@ function infoModalHtml() {
   return '<div class="overlay" data-overlay>' +
     '<div class="dialog dialog-wide" role="dialog" aria-modal="true" aria-labelledby="dlgTitle">' +
       '<h2 id="dlgTitle">Информация к игре' + (g && g.title ? ' «' + esc(g.title) + '»' : '') + '</h2>' +
-      '<p class="dialog-lead">Блок появится на странице игры сразу после скриншотов. Ссылку можно спрятать в слове: напишите <code>[слово](https://адрес)</code> — на сайте слово станет ссылкой. Жирный текст — <code>**текст**</code>, курсив — <code>*текст*</code>. Менять этот блок может только админ.</p>' +
+      '<p class="dialog-lead">Блок появится на странице игры сразу после скриншотов. Ссылку можно спрятать в слове: напишите <code>[слово](https://адрес)</code> — на сайте слово станет ссылкой. Жирный текст — <code>**текст**</code>, курсив — <code>*текст*</code> (работают и внутри слова-ссылки). Скрытый текст — <code>||#секрет||</code>: показывается по нажатию, а повторное нажатие снова его скрывает. Менять этот блок может только админ.</p>' +
       '<form id="infoForm" novalidate>' +
         '<div class="field">' +
           '<label for="infoText">Текстовая информация</label>' +
           '<textarea id="infoText" maxlength="3000" rows="7" placeholder="Например: Сервер вайпается каждую пятницу.&#10;**Важно:** сборка модов и правила — [здесь](https://example.com/mods)." aria-describedby="infoHint infoError">' + esc(text) + '</textarea>' +
         '</div>' +
-        '<p class="dialog-hint" id="infoHint">Разметка: <code>[слово](https://адрес)</code> — ссылка (только http:// и https://, откроется в новой вкладке), <code>**текст**</code> — жирный, <code>*текст*</code> — курсив. Обычный текст выводится как есть, переносы строк сохраняются. Оставьте поле пустым, чтобы убрать блок.</p>' +
+        '<p class="dialog-hint" id="infoHint">Разметка: <code>[слово](https://адрес)</code> — ссылка (только http:// и https://, откроется в новой вкладке; внутри слова-ссылки работают <code>**жирный**</code> и <code>*курсив*</code>), <code>**текст**</code> — жирный, <code>*текст*</code> — курсив, <code>||#текст||</code> — скрытый текст (нажмите, чтобы открыть или снова скрыть). Обычный текст выводится как есть, переносы строк сохраняются. Оставьте поле пустым, чтобы убрать блок.</p>' +
         '<div class="info-preview"><span class="mono-label">Предпросмотр</span><div class="info-text" id="infoPreview"></div></div>' +
         '<p class="form-error" id="infoError" role="alert">' + esc(m.error || '') + '</p>' +
         '<div class="dialog-actions">' +
@@ -1787,6 +1825,8 @@ function onGlobalKeydown(e) {
 function init() {
   window.addEventListener('hashchange', render);
   document.addEventListener('keydown', onGlobalKeydown);
+  document.addEventListener('click', onInfoSpoilerClick);
+  document.addEventListener('keydown', onInfoSpoilerKeydown);
   window.addEventListener('dragover', function (e) { if (document.getElementById('dropzone')) e.preventDefault(); });
   window.addEventListener('drop', function (e) { if (document.getElementById('dropzone')) e.preventDefault(); });
   boot();
