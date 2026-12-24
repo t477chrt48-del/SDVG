@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="СДВГ">
+  <defs>
+    <pattern id="stripes" width="44" height="44" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="44" height="44" fill="#2a2f37"/>
+      <rect x="0" y="0" width="15" height="44" fill="#383e48"/>
+      <rect x="15" y="0" width="9" height="44" fill="#1b1e24"/>
+      <rect x="30" y="0" width="6" height="44" fill="#434a55"/>
+      <rect x="36" y="0" width="8" height="44" fill="#1d2129"/>
+    </pattern>
+    <radialGradient id="redglow" cx="0.08" cy="0.96" r="0.95">
+      <stop offset="0" stop-color="#d8332e" stop-opacity="0.92"/>
+      <stop offset="0.42" stop-color="#a3272b" stop-opacity="0.45"/>
+      <stop offset="0.8" stop-color="#5a1a20" stop-opacity="0.08"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.05" fill="#ffffff" fill-opacity="0.22"/>
+    </pattern>
+    <linearGradient id="dotfade" x1="0" y1="1" x2="0.75" y2="0.25">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.9"/>
+      <stop offset="0.55" stop-color="#ffffff" stop-opacity="0.25"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="dotmask">
+      <rect width="256" height="256" fill="url(#dotfade)"/>
+    </mask>
+  </defs>
+  <rect width="256" height="256" fill="url(#stripes)"/>
+  <rect width="256" height="256" fill="url(#redglow)"/>
+  <rect width="256" height="256" fill="url(#dots)" mask="url(#dotmask)"/>
+  <g fill="none" stroke="#ff3b30" stroke-width="11" stroke-linejoin="miter" stroke-linecap="butt">
+    <polyline points="88,84 128,60 168,84"/>
+    <polyline points="88,104 128,80 168,104"/>
+  </g>
+  <text x="133" y="171" text-anchor="middle" font-family="'Arial Black','Segoe UI Black',Impact,Arial,sans-serif" font-weight="900" font-size="86" textLength="204" lengthAdjust="spacingAndGlyphs" fill="#ff3b30">СДВГ</text>
+  <text x="128" y="166" text-anchor="middle" font-family="'Arial Black','Segoe UI Black',Impact,Arial,sans-serif" font-weight="900" font-size="86" textLength="204" lengthAdjust="spacingAndGlyphs" fill="#f3eee4">СДВГ</text>
+  <g stroke="#f3eee4" stroke-width="3.6">
+    <line x1="86" y1="192" x2="116" y2="192"/>
+    <line x1="140" y1="192" x2="170" y2="192"/>
+  </g>
+  <rect x="121" y="185" width="14" height="14" fill="#ff3b30" transform="rotate(45 128 192)"/>
+</svg>

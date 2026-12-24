@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>СДВГ — игровое комьюнити</title>
+<meta name="description" content="СДВГ — игровое комьюнити: состав сервера, библиотека игр и скриншотов.">
+<meta name="theme-color" content="#0f0d1a">
+<link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+<link rel="apple-touch-icon" href="assets/logo.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#/" aria-label="СДВГ — на главную">
+      <img class="brand-logo" src="assets/logo.svg" alt="" width="40" height="40">
+      <span class="brand-name">СДВГ</span>
+    </a>
+    <nav class="nav" aria-label="Разделы сайта">
+      <a href="#/" data-nav="home">Главная</a>
+      <a href="#/games" data-nav="games">Игры и скриншоты</a>
+    </nav>
+    <div class="admin-slot" id="adminSlot"></div>
+  </div>
+</header>
+
+<div id="banner" class="banner" hidden></div>
+
+<main id="app" aria-live="off"></main>
+
+<footer class="footer">
+  <span>СДВГ · игровое комьюнити</span>
+  <span class="footer-right"><span>Данные хранятся в Google Таблице через Apps Script</span><span id="serverSettingsSlot"></span></span>
+</footer>
+
+<div id="modalRoot"></div>
+<div id="lightboxRoot"></div>
+<div id="toasts" class="toasts" aria-live="polite"></div>
+
+<noscript>
+  <p style="padding:24px;text-align:center">Для работы сайта нужен включённый JavaScript.</p>
+</noscript>
+
+<script src="config.js"></script>
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
