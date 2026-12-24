@@ -12,7 +12,7 @@ function renderAdminSlot() {
     var roleNames = ids.map(function (id) { return roleById(id).name; }).join(', ');
     slot.innerHTML =
       '<button type="button" class="user-chip" id="accountBtn" aria-label="Аккаунт: ' + esc(u.name) + ', роли: ' + esc(roleNames) + '" title="Аккаунт и настройки">' +
-        '<span class="chip-roles">' + roleBadgesHtml(ids) + '</span>' +
+        '<span class="chip-roles"><span class="chip-roles-inner">' + roleBadgesHtml(ids) + '</span></span>' +
         avatarHtml(u, 'avatar-sm') +
         '<span class="user-name">' + esc(u.name) + '</span>' +
       '</button>' +
@@ -1822,7 +1822,7 @@ function onGlobalKeydown(e) {
   }
 }
 
-// ---------- Мобильная шапка: прячется при листании вниз, возвращается при листании вверх ----------
+// ---------- Мобильная шапка: при листании вниз сворачивается до логотипа и аватарки, при листании вверх — разворачивается ----------
 function initMobileTopbar() {
   var header = document.querySelector('.topbar');
   if (!header) return;
@@ -1833,26 +1833,26 @@ function initMobileTopbar() {
     ticking = false;
     var y = window.scrollY || window.pageYOffset || 0;
     if (!mq.matches) {
-      header.classList.remove('is-hidden');
+      header.classList.remove('is-compact');
       lastY = y;
       return;
     }
     if (y <= 8) {
-      header.classList.remove('is-hidden');
+      header.classList.remove('is-compact');
       lastY = y;
       return;
     }
     var dy = y - lastY;
     if (Math.abs(dy) < 16) return; // порог, чтобы шапка не дёргалась на мелких движениях
-    if (dy > 0) header.classList.add('is-hidden');
-    else header.classList.remove('is-hidden');
+    if (dy > 0) header.classList.add('is-compact');
+    else header.classList.remove('is-compact');
     lastY = y;
   }
   window.addEventListener('scroll', function () {
     if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
   }, { passive: true });
   function onBreakpointChange() {
-    if (!mq.matches) header.classList.remove('is-hidden');
+    if (!mq.matches) header.classList.remove('is-compact');
   }
   if (mq.addEventListener) mq.addEventListener('change', onBreakpointChange);
   else if (mq.addListener) mq.addListener(onBreakpointChange);
