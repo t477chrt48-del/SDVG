@@ -454,6 +454,9 @@ main{flex:1;width:100%;max-width:1180px;margin:0 auto;padding:44px 24px 72px}
 
 /* ---------- Мобильная шапка: при листании вниз сворачивается до логотипа и аватарки ---------- */
 @media (max-width:720px){
+  body{padding-top:var(--topbar-h,112px)}
+  .topbar{position:fixed;top:0;left:0;right:0}
+  .topbar.is-measuring,.topbar.is-measuring *{transition:none!important;animation:none!important}
   .topbar-inner{row-gap:10px;
     transition:row-gap .58s cubic-bezier(.22,1,.36,1), padding .58s cubic-bezier(.22,1,.36,1)}
   .nav{max-height:46px;overflow-x:auto;overflow-y:hidden;opacity:1;
