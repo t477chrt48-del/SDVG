@@ -609,14 +609,20 @@ function detailHtml(g) {
     infoSectionHtml(g);
 }
 
-// Текст с «спрятанными» ссылками: запись [слово](https://адрес) превращается в ссылку,
-// всё остальное экранируется (HTML из текста не выполняется).
+// Текст с разметкой: [слово](https://адрес) — ссылка, **текст** — жирный, *текст* — курсив.
+// Сначала экранируем весь HTML, ссылки прячем в плейсхолдеры, потом применяем жирный/курсив.
 function renderInfoHtml(text) {
   var s = String(text || '').replace(/\r\n/g, '\n');
   if (!s.trim()) return '';
-  var html = esc(s).replace(/\[([^\[\]\n]{1,160})\]\(\s*(https?:\/\/[^\s<>]+?)\s*\)/g, function (m, label, url) {
-    return '<a class="info-link" href="' + url + '" target="_blank" rel="noopener noreferrer">' + label + '</a>';
+  var html = esc(s);
+  var links = [];
+  html = html.replace(/\[([^\[\]\n]{1,160})\]\(\s*(https?:\/\/[^\s<>]+?)\s*\)/g, function (m, label, url) {
+    links.push('<a class="info-link" href="' + url + '" target="_blank" rel="noopener noreferrer">' + label + '</a>');
+    return '\u0000' + (links.length - 1) + '\u0000';
   });
+  html = html.replace(/\*\*([^*\n]+?)\*\*/g, '<strong>$1</strong>'); // **жирный**
+  html = html.replace(/\*([^*\n]+?)\*/g, '<em>$1</em>');             // *курсив*
+  html = html.replace(/\u0000(\d+)\u0000/g, function (m, i) { return links[+i] || ''; });
   return html.replace(/\n/g, '<br>');
 }
 
@@ -646,13 +652,13 @@ function infoModalHtml() {
   return '<div class="overlay" data-overlay>' +
     '<div class="dialog dialog-wide" role="dialog" aria-modal="true" aria-labelledby="dlgTitle">' +
       '<h2 id="dlgTitle">Информация к игре' + (g && g.title ? ' «' + esc(g.title) + '»' : '') + '</h2>' +
-      '<p class="dialog-lead">Блок появится на странице игры сразу после скриншотов. Ссылку можно спрятать в слове: напишите <code>[слово](https://адрес)</code> — на сайте слово станет ссылкой. Менять этот блок может только админ.</p>' +
+      '<p class="dialog-lead">Блок появится на странице игры сразу после скриншотов. Ссылку можно спрятать в слове: напишите <code>[слово](https://адрес)</code> — на сайте слово станет ссылкой. Жирный текст — <code>**текст**</code>, курсив — <code>*текст*</code>. Менять этот блок может только админ.</p>' +
       '<form id="infoForm" novalidate>' +
         '<div class="field">' +
           '<label for="infoText">Текстовая информация</label>' +
-          '<textarea id="infoText" maxlength="3000" rows="7" placeholder="Например: Сервер вайпается каждую пятницу.&#10;Сборка модов и правила — [здесь](https://example.com/mods)." aria-describedby="infoHint infoError">' + esc(text) + '</textarea>' +
+          '<textarea id="infoText" maxlength="3000" rows="7" placeholder="Например: Сервер вайпается каждую пятницу.&#10;**Важно:** сборка модов и правила — [здесь](https://example.com/mods)." aria-describedby="infoHint infoError">' + esc(text) + '</textarea>' +
         '</div>' +
-        '<p class="dialog-hint" id="infoHint">Обычный текст выводится как есть, переносы строк сохраняются. Ссылки открываются в новой вкладке (только http:// и https://). Оставьте поле пустым, чтобы убрать блок.</p>' +
+        '<p class="dialog-hint" id="infoHint">Разметка: <code>[слово](https://адрес)</code> — ссылка (только http:// и https://, откроется в новой вкладке), <code>**текст**</code> — жирный, <code>*текст*</code> — курсив. Обычный текст выводится как есть, переносы строк сохраняются. Оставьте поле пустым, чтобы убрать блок.</p>' +
         '<div class="info-preview"><span class="mono-label">Предпросмотр</span><div class="info-text" id="infoPreview"></div></div>' +
         '<p class="form-error" id="infoError" role="alert">' + esc(m.error || '') + '</p>' +
         '<div class="dialog-actions">' +
