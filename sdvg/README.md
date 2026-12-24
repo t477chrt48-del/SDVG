@@ -19,8 +19,12 @@
   адреса сервера и токена входа (`localStorage`: `sdvg-api-url`, `sdvg-token`).
 - Запросы: `POST` с `Content-Type: text/plain;charset=utf-8`, тело — JSON `{ action, ... }`, ответ — JSON `{ ok, ... }`.
   Действия: `ping`, `register`, `login`, `logout`, `me`, `getData`, `addParticipant`, `removeParticipant`,
-  `saveGame`, `deleteGame`, `addScreenshot`, `deleteScreenshot`, `setRole`, `saveRole`, `deleteRole`, `deleteUser`,
+  `saveGame`, `setGameInfo`, `deleteGame`, `addScreenshot`, `deleteScreenshot`, `setRole`, `saveRole`, `deleteRole`, `deleteUser`,
   `changePassword`, `setAvatar`, `deleteAvatar`.
+- Текстовая информация игры: поле `game.info` (до 3000 символов), блок «Информация» на странице игры после скриншотов.
+  Редактирует только админ (`setGameInfo`, кнопка «Добавить информацию»/«Редактировать» видна только ему); все видят текст.
+  Разметка ссылки: `[слово](https://адрес)` → кликабельное слово (функция `renderInfoHtml` в `app.js` экранирует HTML
+  и пропускает только `http://`/`https://`); переносы строк сохраняются.
 - Участники и счётчик: при регистрации сервер сам добавляет человека в список «Участники», а `count` в `data` равен
   длине этого списка (ручного `setCount` нет). Зарегистрированные участники помечаются в списке значком человека и
   удаляются только вместе с аккаунтом; участников без аккаунта админ добавляет/удаляет вручную.

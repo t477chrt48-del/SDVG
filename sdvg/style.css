@@ -426,3 +426,15 @@ main{flex:1;width:100%;max-width:1180px;margin:0 auto;padding:44px 24px 72px}
 .role-select:focus{outline:none;border-color:var(--accent-2);box-shadow:0 0 0 3px rgba(143,123,255,.2)}
 .role-select[disabled]{opacity:.55;cursor:progress}
 .user-row-name .role-badge{margin-left:4px;vertical-align:1px}
+
+/* ---------- Блок «Информация» на странице игры ---------- */
+.info-section{margin-top:40px;padding-top:28px;border-top:1px solid var(--line)}
+.info-section .section-head h2{font-size:1.5rem;font-weight:800;letter-spacing:-.01em}
+.info-text{margin-top:16px;color:#d6d0ec;font-size:1rem;line-height:1.7;overflow-wrap:anywhere;max-width:78ch}
+.info-link{color:#c3b8ff;font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(143,123,255,.6);text-decoration-thickness:1.5px;transition:color .15s, text-decoration-color .15s}
+.info-link:hover{color:#e3ddff;text-decoration-color:var(--accent)}
+.info-empty{margin-top:16px;color:var(--muted);font-size:.94rem;line-height:1.55;border:1px dashed var(--line-strong);border-radius:14px;padding:18px 20px}
+.info-preview{margin-top:14px;padding:12px 14px;border:1px dashed var(--line-strong);border-radius:12px;background:rgba(255,255,255,.02)}
+.info-preview .mono-label{display:block;margin-bottom:2px}
+.info-preview .info-text{margin-top:6px;font-size:.95rem}
+.info-preview-empty{color:var(--muted);font-size:.86rem}

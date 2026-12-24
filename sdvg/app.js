@@ -605,7 +605,102 @@ function detailHtml(g) {
       '</div>' +
       shotsHtml +
       drop +
-    '</section>';
+    '</section>' +
+    infoSectionHtml(g);
+}
+
+// Текст с «спрятанными» ссылками: запись [слово](https://адрес) превращается в ссылку,
+// всё остальное экранируется (HTML из текста не выполняется).
+function renderInfoHtml(text) {
+  var s = String(text || '').replace(/\r\n/g, '\n');
+  if (!s.trim()) return '';
+  var html = esc(s).replace(/\[([^\[\]\n]{1,160})\]\(\s*(https?:\/\/[^\s<>]+?)\s*\)/g, function (m, label, url) {
+    return '<a class="info-link" href="' + url + '" target="_blank" rel="noopener noreferrer">' + label + '</a>';
+  });
+  return html.replace(/\n/g, '<br>');
+}
+
+// Блок «Информация» на странице игры — после скриншотов.
+function infoSectionHtml(g) {
+  var html = renderInfoHtml(g.info);
+  var admin = isAdmin();
+  var body = html
+    ? '<div class="info-text" id="gameInfoText">' + html + '</div>'
+    : '<p class="info-empty">' + (admin ? 'Текст ещё не добавлен. Нажмите «Добавить информацию», чтобы заполнить блок.' : 'Информация пока не добавлена.') + '</p>';
+  return '<section class="info-section" aria-labelledby="infoTitle">' +
+    '<div class="section-head">' +
+      '<h2 id="infoTitle">Информация</h2>' +
+      (admin ? '<button type="button" class="btn btn-soft btn-sm" id="editInfoBtn">' + icon('pencil', 15) + ' ' + (html ? 'Редактировать' : 'Добавить информацию') + '</button>' : '') +
+    '</div>' +
+    body +
+  '</section>';
+}
+
+function openInfoForm(game) {
+  showModal({ type: 'info-form', game: game || null, error: '' });
+}
+function infoModalHtml() {
+  var m = modal;
+  var g = m.game;
+  var text = g ? (g.info || '') : '';
+  return '<div class="overlay" data-overlay>' +
+    '<div class="dialog dialog-wide" role="dialog" aria-modal="true" aria-labelledby="dlgTitle">' +
+      '<h2 id="dlgTitle">Информация к игре' + (g && g.title ? ' «' + esc(g.title) + '»' : '') + '</h2>' +
+      '<p class="dialog-lead">Блок появится на странице игры сразу после скриншотов. Ссылку можно спрятать в слове: напишите <code>[слово](https://адрес)</code> — на сайте слово станет ссылкой. Менять этот блок может только админ.</p>' +
+      '<form id="infoForm" novalidate>' +
+        '<div class="field">' +
+          '<label for="infoText">Текстовая информация</label>' +
+          '<textarea id="infoText" maxlength="3000" rows="7" placeholder="Например: Сервер вайпается каждую пятницу.&#10;Сборка модов и правила — [здесь](https://example.com/mods)." aria-describedby="infoHint infoError">' + esc(text) + '</textarea>' +
+        '</div>' +
+        '<p class="dialog-hint" id="infoHint">Обычный текст выводится как есть, переносы строк сохраняются. Ссылки открываются в новой вкладке (только http:// и https://). Оставьте поле пустым, чтобы убрать блок.</p>' +
+        '<div class="info-preview"><span class="mono-label">Предпросмотр</span><div class="info-text" id="infoPreview"></div></div>' +
+        '<p class="form-error" id="infoError" role="alert">' + esc(m.error || '') + '</p>' +
+        '<div class="dialog-actions">' +
+          '<button type="button" class="btn btn-ghost" data-close>Отмена</button>' +
+          '<button type="submit" class="btn btn-primary">Сохранить</button>' +
+        '</div>' +
+      '</form>' +
+    '</div>' +
+  '</div>';
+}
+function bindInfoModal(dlg) {
+  var form = $('#infoForm', dlg), text = $('#infoText', dlg), err = $('#infoError', dlg), preview = $('#infoPreview', dlg);
+  var btn = form.querySelector('button[type=submit]');
+  function updatePreview() {
+    var html = renderInfoHtml(text.value);
+    preview.innerHTML = html || '<span class="info-preview-empty">Здесь появится, как текст будет выглядеть на странице.</span>';
+  }
+  text.addEventListener('input', function () {
+    if (document.contains(err)) err.textContent = '';
+    updatePreview();
+  });
+  updatePreview();
+  form.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    if (btn.disabled) return;
+    var m = modal;
+    if (!m || m.type !== 'info-form' || !m.game) return;
+    var value = String(text.value || '').replace(/\r\n/g, '\n').trim();
+    if (value.length > 3000) {
+      err.textContent = 'Слишком длинный текст: максимум 3000 символов.';
+      text.focus();
+      return;
+    }
+    btn.disabled = true;
+    btn.textContent = 'Сохраняем…';
+    try {
+      var res = await api('setGameInfo', { id: m.game.id, info: value });
+      applyServerData(res.data);
+      clearModalDom();
+      modalTrigger = null;
+      render();
+      toast(value ? 'Информация сохранена' : 'Информация очищена');
+    } catch (ex) {
+      if (document.contains(err)) err.textContent = (ex && ex.message) || 'Не удалось сохранить информацию.';
+      if (document.contains(btn)) { btn.disabled = false; btn.textContent = 'Сохранить'; }
+      if (ex && ex.code === 'not-found') { clearModalDom(); modalTrigger = null; boot(); }
+    }
+  });
 }
 
 function bindDetail(game) {
@@ -614,6 +709,11 @@ function bindDetail(game) {
   if (editBtn) editBtn.addEventListener('click', function () {
     var g = findGame(gameId);
     if (g) openGameForm(g);
+  });
+  var infoBtn = document.getElementById('editInfoBtn');
+  if (infoBtn) infoBtn.addEventListener('click', function () {
+    var g = findGame(gameId);
+    if (g) openInfoForm(g);
   });
   var delBtn = document.getElementById('deleteGameBtn');
   if (delBtn) delBtn.addEventListener('click', function () {

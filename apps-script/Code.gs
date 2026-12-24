@@ -19,6 +19,7 @@ var MAX_SHOT_BYTES = 4 * 1024 * 1024;
 var MAX_AVATAR_BYTES = 400 * 1024;
 var MAX_PARTICIPANTS = 500;
 var MAX_GAMES = 500;
+var MAX_GAME_INFO = 3000;
 var MAX_SHOTS_PER_GAME = 120;
 var MAX_ROLES = 30;
 var STATUSES = ['Играем', 'В планах', 'Пройдено', 'Заброшено'];
@@ -30,7 +31,7 @@ var SHEETS = {
   sessions: { title: 'Сессии', cols: ['token', 'userId', 'expiresAt', 'createdAt'] },
   settings: { title: 'Настройки', cols: ['key', 'value'] },
   participants: { title: 'Участники', cols: ['id', 'name', 'createdAt', 'userId'] },
-  games: { title: 'Игры', cols: ['id', 'title', 'genre', 'status', 'description', 'createdAt', 'updatedAt'] },
+  games: { title: 'Игры', cols: ['id', 'title', 'genre', 'status', 'description', 'info', 'createdAt', 'updatedAt'] },
   shots: { title: 'Скриншоты', cols: ['id', 'gameId', 'fileId', 'width', 'height', 'createdAt'] }
 };
 
@@ -40,7 +41,7 @@ var _sheets = {};
 // ======================= HTTP-точки входа =======================
 
 function doGet(e) {
-  return json_({ ok: true, service: 'sdvg', version: 6, hint: 'Отправляйте POST с JSON: { "action": "getData" }', time: Date.now() });
+  return json_({ ok: true, service: 'sdvg', version: 7, hint: 'Отправляйте POST с JSON: { "action": "getData" }', time: Date.now() });
 }
 
 function doPost(e) {
@@ -73,7 +74,7 @@ function setup() {
 
 function route_(action, p) {
   switch (action) {
-    case 'ping': return { ok: true, service: 'sdvg', version: 6, time: Date.now() };
+    case 'ping': return { ok: true, service: 'sdvg', version: 7, time: Date.now() };
     case 'register': return actionRegister_(p);
     case 'login': return actionLogin_(p);
     case 'logout': return withLock_(function () { return actionLogout_(p); });
@@ -82,6 +83,7 @@ function route_(action, p) {
     case 'addParticipant': return withLock_(function () { return actionAddParticipant_(p); });
     case 'removeParticipant': return withLock_(function () { return actionRemoveParticipant_(p); });
     case 'saveGame': return withLock_(function () { return actionSaveGame_(p); });
+    case 'setGameInfo': return withLock_(function () { return actionSetGameInfo_(p); });
     case 'deleteGame': return withLock_(function () { return actionDeleteGame_(p); });
     case 'addScreenshot': return withLock_(function () { return actionAddScreenshot_(p); });
     case 'deleteScreenshot': return withLock_(function () { return actionDeleteScreenshot_(p); });
@@ -446,6 +448,22 @@ function actionSaveGame_(p) {
   return { ok: true, data: buildData_(admin), gameId: savedId };
 }
 
+/** Текстовая информация к игре (блок после скриншотов). Менять может только админ. */
+function actionSetGameInfo_(p) {
+  var admin = authUser_(p, true);
+  var id = String(p.id || '');
+  var raw = String(p.info == null ? '' : p.info).replace(/\r\n/g, '\n').trim();
+  if (raw.length > MAX_GAME_INFO) {
+    apiError_('validation', 'Текстовая информация слишком длинная: максимум ' + MAX_GAME_INFO + ' символов.');
+  }
+  var rows = readTable_('games').rows;
+  var row = null;
+  rows.forEach(function (r) { if (String(r.id) === id) row = r; });
+  if (!row) apiError_('not-found', 'Игра не найдена — возможно, её уже удалили.');
+  updateRow_('games', row._row, { info: raw, updatedAt: Date.now() });
+  return { ok: true, data: buildData_(admin) };
+}
+
 function actionDeleteGame_(p) {
   var admin = authUser_(p, true);
   var id = String(p.id || '');
@@ -549,6 +567,7 @@ function buildData_(user) {
       genre: String(r.genre || ''),
       status: status,
       description: String(r.description || ''),
+      info: String(r.info || ''),
       createdAt: Number(r.createdAt) || 0,
       screenshots: []
     };

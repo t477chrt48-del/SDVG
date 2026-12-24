@@ -297,6 +297,7 @@ function applyServerData(data) {
       genre: String(g.genre || ''),
       status: STATUSES.indexOf(g.status) !== -1 ? g.status : STATUSES[0],
       description: String(g.description || ''),
+      info: String(g.info || ''),
       createdAt: +g.createdAt || 0,
       screenshots: shots.filter(function (s) { return s && s.url; }).map(function (s) {
         return { id: String(s.id), url: String(s.url), altUrl: String(s.altUrl || ''), w: +s.w || 0, h: +s.h || 0 };
@@ -415,6 +416,7 @@ function renderModal() {
   if (modal.type === 'login') html = loginModalHtml();
   else if (modal.type === 'register') html = registerModalHtml();
   else if (modal.type === 'game-form') html = gameFormModalHtml();
+  else if (modal.type === 'info-form') html = infoModalHtml();
   else if (modal.type === 'confirm') html = confirmModalHtml();
   else if (modal.type === 'account') html = accountModalHtml();
   else if (modal.type === 'server') html = serverModalHtml();
@@ -430,6 +432,7 @@ function renderModal() {
   if (modal.type === 'login') bindLoginModal(dlg);
   else if (modal.type === 'register') bindRegisterModal(dlg);
   else if (modal.type === 'game-form') bindGameFormModal(dlg);
+  else if (modal.type === 'info-form') bindInfoModal(dlg);
   else if (modal.type === 'confirm') bindConfirmModal(dlg);
   else if (modal.type === 'account') bindAccountModal(dlg);
   else if (modal.type === 'server') bindServerModal(dlg);
