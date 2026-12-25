@@ -45,7 +45,7 @@ function doGet(e) {
   if (params['openid.mode'] || params.action === 'steamCallback') {
     return handleSteamCallback_(params);
   }
-  return json_({ ok: true, service: 'sdvg', version: 12, hint: 'Отправляйте POST с JSON: { "action": "getData" }', time: Date.now() });
+  return json_({ ok: true, service: 'sdvg', version: 13, hint: 'Отправляйте POST с JSON: { "action": "getData" }', time: Date.now() });
 }
 
 function doPost(e) {
@@ -78,7 +78,7 @@ function setup() {
 
 function route_(action, p) {
   switch (action) {
-    case 'ping': return { ok: true, service: 'sdvg', version: 12, time: Date.now() };
+    case 'ping': return { ok: true, service: 'sdvg', version: 13, time: Date.now() };
     case 'register': return actionRegister_(p);
     case 'login': return actionLogin_(p);
     case 'logout': return withLock_(function () { return actionLogout_(p); });
@@ -749,7 +749,8 @@ function actionRefreshSteam_(p) {
   var steamId = String(target.steam || '');
   if (!/^\d{17}$/.test(steamId)) apiError_('steam-not-linked', 'Steam не подключён.');
   refreshSteamCache_(target, steamId);
-  return { ok: true, user: publicUser_(actor), data: buildData_(actor) };
+  var freshActor = freshUser_(actor.id) || actor;
+  return { ok: true, user: publicUser_(freshActor), data: buildData_(freshActor) };
 }
 
 function actionDisconnectSteam_(p) {
