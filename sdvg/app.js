@@ -108,14 +108,14 @@ function render() {
     if (app.screen === 'setup') {
       appEl.innerHTML = setupScreenHtml();
       bindSetupScreen();
-      document.title = 'Подключение сервера — СДВГ';
+      document.title = 'СДВГ';
     } else if (app.screen === 'error') {
       appEl.innerHTML = errorScreenHtml();
       bindErrorScreen();
-      document.title = 'Нет связи — СДВГ';
+      document.title = 'СДВГ';
     } else {
       appEl.innerHTML = loadingScreenHtml();
-      document.title = 'Загрузка — СДВГ';
+      document.title = 'СДВГ';
     }
     lastRouteKey = null;
     return;
@@ -126,24 +126,24 @@ function render() {
   if (route.name === 'home') {
     appEl.innerHTML = homeHtml();
     bindHome();
-    document.title = 'СДВГ — игровое комьюнити';
+    document.title = 'СДВГ';
   } else if (route.name === 'games') {
     appEl.innerHTML = gamesPageHtml();
     bindGamesPage();
-    document.title = 'Игры и скриншоты — СДВГ';
+    document.title = 'СДВГ';
   } else if (route.name === 'game') {
     var game = findGame(route.id);
     if (game) {
       appEl.innerHTML = detailHtml(game);
       bindDetail(game);
-      document.title = game.title + ' — СДВГ';
+      document.title = 'СДВГ';
     } else {
       appEl.innerHTML = missingGameHtml();
-      document.title = 'Игра не найдена — СДВГ';
+      document.title = 'СДВГ';
     }
   } else {
     appEl.innerHTML = notFoundHtml();
-    document.title = 'Страница не найдена — СДВГ';
+    document.title = 'СДВГ';
   }
   if (app.lightbox) renderLightbox();
   else { var lr = document.getElementById('lightboxRoot'); if (lr) lr.innerHTML = ''; }

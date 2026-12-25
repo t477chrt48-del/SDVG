@@ -1,0 +1,15 @@
+{
+  "name": "СДВГ",
+  "short_name": "СДВГ",
+  "description": "СДВГ — игровое комьюнити: состав сервера, библиотека игр и скриншотов.",
+  "lang": "ru",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#145c3c",
+  "theme_color": "#145c3c",
+  "icons": [
+    { "src": "assets/logo.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "assets/logo.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}
