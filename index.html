@@ -563,6 +563,27 @@ body.theme-newyear::before{
 .profile-stat-num.profile-stat-small{font-family:var(--font);font-size:1rem;color:var(--ink);font-weight:700;}
 .profile-stat-label{font-size:.78rem;color:var(--muted);line-height:1.35;}
 .profile-updated{margin-top:12px;font-size:.78rem;color:var(--muted);}
+
+/* ---------- Топ-5 участников по Steam за 2 недели ---------- */
+.top-steam{margin-top:36px;padding:22px 24px;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface);}
+.top-steam .section-head{margin-bottom:12px;}
+.top-steam .section-head h2{font-size:1.35rem;font-weight:800;letter-spacing:-.01em;}
+.top-steam-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;}
+.top-steam-row{margin:0;}
+.top-steam-link{display:grid;grid-template-columns:28px 34px minmax(0,1fr) auto;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;text-decoration:none;color:inherit;transition:background .15s;}
+.top-steam-link:hover{background:rgba(255,255,255,.05);}
+.top-steam-link:focus-visible{outline:2px solid var(--accent-2);outline-offset:2px;}
+.top-steam-rank{font-family:var(--mono);font-weight:800;font-size:.95rem;color:var(--muted);text-align:center;}
+.top-steam-rank.is-top{color:var(--accent);}
+.top-steam-main{display:flex;flex-direction:column;min-width:0;}
+.top-steam-name{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.top-steam-sub{font-size:.8rem;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.top-steam-hours{font-family:var(--mono);font-weight:700;font-size:.9rem;color:var(--ink);white-space:nowrap;}
+@media (max-width:520px){
+  .top-steam{padding:18px 14px;}
+  .top-steam-link{grid-template-columns:24px 30px minmax(0,1fr) auto;gap:8px;padding:7px 6px;}
+  .top-steam-hours{font-size:.78rem;}
+}
 </style>
 </head>
 <body>
@@ -737,6 +758,7 @@ function normalizeSteam(s) {
     inGame: String(s.inGame || ''),
     gamesCount: Number(s.gamesCount) || 0,
     totalHours: Number(s.totalHours) || 0,
+    hours2w: Number(s.hours2w) || 0,
     topGames: games(s.topGames),
     recentGames: games(s.recentGames),
     gamesHidden: !!s.gamesHidden,
@@ -1395,7 +1417,8 @@ function homeHtml() {
         '</div>' +
       '</aside>' +
       nyBlockHtml() +
-    '</section>';
+    '</section>' +
+    topSteamHtml();
 }
 
 function participantsHtml() {
@@ -3373,6 +3396,47 @@ function missingUserHtml() {
     '<h1>Участник не найден</h1>' +
     '<p class="lead">Возможно, его уже удалили из списка участников.</p>' +
     '<div class="dialog-actions left"><a class="btn btn-primary" href="#/">' + icon('arrow-left', 16) + ' К участникам</a></div>' +
+  '</section>';
+}
+
+// ---------- Топ-5 участников по часам в Steam за 2 недели ----------
+function steamHours2w(s) {
+  if (!s) return 0;
+  if (typeof s.hours2w === 'number' && s.hours2w > 0) return s.hours2w;
+  if (Array.isArray(s.recentGames) && s.recentGames.length) {
+    var sum = 0;
+    s.recentGames.forEach(function (g) { sum += Number(g.hours) || 0; });
+    return sum;
+  }
+  return 0;
+}
+function topSteamHtml() {
+  var list = siteData().participants.filter(function (p) { return !!p.steam; })
+    .map(function (p) { return { p: p, hours: steamHours2w(p.steam) }; })
+    .filter(function (x) { return x.hours > 0; })
+    .sort(function (a, b) { return b.hours - a.hours; })
+    .slice(0, 5);
+  var rows = list.map(function (x, i) {
+    var s = x.p.steam;
+    var sub = s.inGame ? 'Сейчас играет: ' + esc(s.inGame) : (s.personaName ? esc(s.personaName) : 'Steam');
+    return '<li class="top-steam-row">' +
+      '<a class="top-steam-link" href="#/user/' + encodeURIComponent(x.p.id) + '">' +
+        '<span class="top-steam-rank' + (i < 3 ? ' is-top' : '') + '">' + (i + 1) + '</span>' +
+        avatarHtml(x.p) +
+        '<span class="top-steam-main"><span class="top-steam-name">' + esc(x.p.name) + '</span>' +
+          '<span class="top-steam-sub">' + sub + '</span></span>' +
+        '<span class="top-steam-hours">' + x.hours + ' ' + plural(x.hours, 'час', 'часа', 'часов') + '</span>' +
+      '</a>' +
+    '</li>';
+  }).join('');
+  return '<section class="top-steam" aria-labelledby="topSteamTitle">' +
+    '<div class="section-head">' +
+      '<h2 id="topSteamTitle">Топ-5 участников месяца в Steam</h2>' +
+      '<span class="pill">за 2 недели</span>' +
+    '</div>' +
+    (rows
+      ? '<ol class="top-steam-list">' + rows + '</ol>'
+      : '<p class="empty-mini">Пока нет данных о времени в Steam за последние 2 недели. Подключите Steam в профиле и нажмите «Обновить данные».</p>') +
   '</section>';
 }
 

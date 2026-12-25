@@ -545,3 +545,24 @@ body.theme-newyear::before{
 .profile-stat-num.profile-stat-small{font-family:var(--font);font-size:1rem;color:var(--ink);font-weight:700;}
 .profile-stat-label{font-size:.78rem;color:var(--muted);line-height:1.35;}
 .profile-updated{margin-top:12px;font-size:.78rem;color:var(--muted);}
+
+/* ---------- Топ-5 участников по Steam за 2 недели ---------- */
+.top-steam{margin-top:36px;padding:22px 24px;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface);}
+.top-steam .section-head{margin-bottom:12px;}
+.top-steam .section-head h2{font-size:1.35rem;font-weight:800;letter-spacing:-.01em;}
+.top-steam-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;}
+.top-steam-row{margin:0;}
+.top-steam-link{display:grid;grid-template-columns:28px 34px minmax(0,1fr) auto;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;text-decoration:none;color:inherit;transition:background .15s;}
+.top-steam-link:hover{background:rgba(255,255,255,.05);}
+.top-steam-link:focus-visible{outline:2px solid var(--accent-2);outline-offset:2px;}
+.top-steam-rank{font-family:var(--mono);font-weight:800;font-size:.95rem;color:var(--muted);text-align:center;}
+.top-steam-rank.is-top{color:var(--accent);}
+.top-steam-main{display:flex;flex-direction:column;min-width:0;}
+.top-steam-name{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.top-steam-sub{font-size:.8rem;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.top-steam-hours{font-family:var(--mono);font-weight:700;font-size:.9rem;color:var(--ink);white-space:nowrap;}
+@media (max-width:520px){
+  .top-steam{padding:18px 14px;}
+  .top-steam-link{grid-template-columns:24px 30px minmax(0,1fr) auto;gap:8px;padding:7px 6px;}
+  .top-steam-hours{font-size:.78rem;}
+}

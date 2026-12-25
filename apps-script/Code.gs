@@ -45,7 +45,7 @@ function doGet(e) {
   if (params['openid.mode'] || params.action === 'steamCallback') {
     return handleSteamCallback_(params);
   }
-  return json_({ ok: true, service: 'sdvg', version: 10, hint: 'Отправляйте POST с JSON: { "action": "getData" }', time: Date.now() });
+  return json_({ ok: true, service: 'sdvg', version: 11, hint: 'Отправляйте POST с JSON: { "action": "getData" }', time: Date.now() });
 }
 
 function doPost(e) {
@@ -78,7 +78,7 @@ function setup() {
 
 function route_(action, p) {
   switch (action) {
-    case 'ping': return { ok: true, service: 'sdvg', version: 10, time: Date.now() };
+    case 'ping': return { ok: true, service: 'sdvg', version: 11, time: Date.now() };
     case 'register': return actionRegister_(p);
     case 'login': return actionLogin_(p);
     case 'logout': return withLock_(function () { return actionLogout_(p); });
@@ -586,7 +586,7 @@ function parseSteamCache_(u) {
   var c = null;
   if (raw) { try { c = JSON.parse(raw); } catch (e) { c = null; } }
   if (!c || typeof c !== 'object') {
-    return { steamId: steamId, personaName: '', avatar: '', profileUrl: '', personaState: 0, inGame: '', gamesCount: 0, totalHours: 0, topGames: [], recentGames: [], gamesHidden: false, updatedAt: 0 };
+    return { steamId: steamId, personaName: '', avatar: '', profileUrl: '', personaState: 0, inGame: '', gamesCount: 0, totalHours: 0, hours2w: 0, topGames: [], recentGames: [], gamesHidden: false, updatedAt: 0 };
   }
   function cleanGames(arr, max) {
     return Array.isArray(arr) ? arr.slice(0, max).map(function (g) {
@@ -602,6 +602,7 @@ function parseSteamCache_(u) {
     inGame: String(c.inGame || ''),
     gamesCount: Number(c.gamesCount) || 0,
     totalHours: Number(c.totalHours) || 0,
+    hours2w: Number(c.hours2w) || 0,
     topGames: cleanGames(c.topGames, 50),
     recentGames: cleanGames(c.recentGames, 5),
     gamesHidden: !!c.gamesHidden,
@@ -636,13 +637,15 @@ function fetchSteamSummary_(steamId) {
     return { name: clean_(g.name || ('App ' + g.appid), 80), hours: Math.round((Number(g.playtime_forever) || 0) / 60) };
   });
   var recent = [];
+  var minutes2w = 0;
   try {
-    var rRes = UrlFetchApp.fetch(base + '/IPlayerService/GetRecentlyPlayedGames/v0001/?key=' + k + '&steamid=' + sid + '&count=5&format=json', { muteHttpExceptions: true });
+    var rRes = UrlFetchApp.fetch(base + '/IPlayerService/GetRecentlyPlayedGames/v0001/?key=' + k + '&steamid=' + sid + '&count=20&format=json', { muteHttpExceptions: true });
     if (rRes.getResponseCode() === 200) {
       var rj = JSON.parse(rRes.getContentText());
       var rg = rj && rj.response && rj.response.games;
       if (Array.isArray(rg)) {
-        recent = rg.map(function (g) {
+        rg.forEach(function (g) { minutes2w += Number(g.playtime_2weeks) || 0; });
+        recent = rg.slice(0, 10).map(function (g) {
           return { name: clean_(g.name || ('App ' + g.appid), 80), hours: Math.round((Number(g.playtime_2weeks) || 0) / 60) };
         });
       }
@@ -657,6 +660,7 @@ function fetchSteamSummary_(steamId) {
     inGame: clean_(player.gameextrainfo || '', 60),
     gamesCount: games.length || (Number(resp.game_count) || 0),
     totalHours: Math.round(totalMin / 60),
+    hours2w: Math.round(minutes2w / 60),
     topGames: topGames,
     recentGames: recent,
     gamesHidden: gamesHidden,

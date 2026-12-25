@@ -311,7 +311,8 @@ function homeHtml() {
         '</div>' +
       '</aside>' +
       nyBlockHtml() +
-    '</section>';
+    '</section>' +
+    topSteamHtml();
 }
 
 function participantsHtml() {
@@ -2289,6 +2290,47 @@ function missingUserHtml() {
     '<h1>Участник не найден</h1>' +
     '<p class="lead">Возможно, его уже удалили из списка участников.</p>' +
     '<div class="dialog-actions left"><a class="btn btn-primary" href="#/">' + icon('arrow-left', 16) + ' К участникам</a></div>' +
+  '</section>';
+}
+
+// ---------- Топ-5 участников по часам в Steam за 2 недели ----------
+function steamHours2w(s) {
+  if (!s) return 0;
+  if (typeof s.hours2w === 'number' && s.hours2w > 0) return s.hours2w;
+  if (Array.isArray(s.recentGames) && s.recentGames.length) {
+    var sum = 0;
+    s.recentGames.forEach(function (g) { sum += Number(g.hours) || 0; });
+    return sum;
+  }
+  return 0;
+}
+function topSteamHtml() {
+  var list = siteData().participants.filter(function (p) { return !!p.steam; })
+    .map(function (p) { return { p: p, hours: steamHours2w(p.steam) }; })
+    .filter(function (x) { return x.hours > 0; })
+    .sort(function (a, b) { return b.hours - a.hours; })
+    .slice(0, 5);
+  var rows = list.map(function (x, i) {
+    var s = x.p.steam;
+    var sub = s.inGame ? 'Сейчас играет: ' + esc(s.inGame) : (s.personaName ? esc(s.personaName) : 'Steam');
+    return '<li class="top-steam-row">' +
+      '<a class="top-steam-link" href="#/user/' + encodeURIComponent(x.p.id) + '">' +
+        '<span class="top-steam-rank' + (i < 3 ? ' is-top' : '') + '">' + (i + 1) + '</span>' +
+        avatarHtml(x.p) +
+        '<span class="top-steam-main"><span class="top-steam-name">' + esc(x.p.name) + '</span>' +
+          '<span class="top-steam-sub">' + sub + '</span></span>' +
+        '<span class="top-steam-hours">' + x.hours + ' ' + plural(x.hours, 'час', 'часа', 'часов') + '</span>' +
+      '</a>' +
+    '</li>';
+  }).join('');
+  return '<section class="top-steam" aria-labelledby="topSteamTitle">' +
+    '<div class="section-head">' +
+      '<h2 id="topSteamTitle">Топ-5 участников месяца в Steam</h2>' +
+      '<span class="pill">за 2 недели</span>' +
+    '</div>' +
+    (rows
+      ? '<ol class="top-steam-list">' + rows + '</ol>'
+      : '<p class="empty-mini">Пока нет данных о времени в Steam за последние 2 недели. Подключите Steam в профиле и нажмите «Обновить данные».</p>') +
   '</section>';
 }
 

@@ -132,6 +132,7 @@ function normalizeSteam(s) {
     inGame: String(s.inGame || ''),
     gamesCount: Number(s.gamesCount) || 0,
     totalHours: Number(s.totalHours) || 0,
+    hours2w: Number(s.hours2w) || 0,
     topGames: games(s.topGames),
     recentGames: games(s.recentGames),
     gamesHidden: !!s.gamesHidden,
