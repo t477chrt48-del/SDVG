@@ -2334,6 +2334,25 @@ function topSteamHtml() {
   '</section>';
 }
 
+// ---------- Тихое автообновление данных открытой страницы раз в 10 минут ----------
+var autoDataBusy = false;
+async function refreshOpenPageData() {
+  if (autoDataBusy || !apiUrl || app.screen !== 'ready') return;
+  if (document.hidden) return;
+  if (modal || app.lightbox) return;
+  var ae = document.activeElement;
+  if (ae && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA' || ae.tagName === 'SELECT' || ae.isContentEditable)) return;
+  autoDataBusy = true;
+  try {
+    var res = await api('getData');
+    if (res && res.data && app.screen === 'ready') {
+      applyServerData(res.data);
+      render();
+    }
+  } catch (e) { /* временные сетевые ошибки игнорируем — следующая попытка через 10 минут */ }
+  autoDataBusy = false;
+}
+
 function init() {
   window.addEventListener('hashchange', render);
   document.addEventListener('keydown', onGlobalKeydown);
@@ -2341,6 +2360,7 @@ function init() {
   document.addEventListener('keydown', onInfoSpoilerKeydown);
   window.addEventListener('dragover', function (e) { if (document.getElementById('dropzone')) e.preventDefault(); });
   window.addEventListener('drop', function (e) { if (document.getElementById('dropzone')) e.preventDefault(); });
+  window.setInterval(refreshOpenPageData, 10 * 60 * 1000);
   boot();
 }
 init();

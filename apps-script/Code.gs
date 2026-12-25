@@ -45,7 +45,7 @@ function doGet(e) {
   if (params['openid.mode'] || params.action === 'steamCallback') {
     return handleSteamCallback_(params);
   }
-  return json_({ ok: true, service: 'sdvg', version: 11, hint: 'Отправляйте POST с JSON: { "action": "getData" }', time: Date.now() });
+  return json_({ ok: true, service: 'sdvg', version: 12, hint: 'Отправляйте POST с JSON: { "action": "getData" }', time: Date.now() });
 }
 
 function doPost(e) {
@@ -78,7 +78,7 @@ function setup() {
 
 function route_(action, p) {
   switch (action) {
-    case 'ping': return { ok: true, service: 'sdvg', version: 11, time: Date.now() };
+    case 'ping': return { ok: true, service: 'sdvg', version: 12, time: Date.now() };
     case 'register': return actionRegister_(p);
     case 'login': return actionLogin_(p);
     case 'logout': return withLock_(function () { return actionLogout_(p); });
@@ -757,6 +757,47 @@ function actionDisconnectSteam_(p) {
   updateRow_('users', user._row, { steam: '', steamCache: '' });
   var fresh = freshUser_(user.id) || user;
   return { ok: true, user: publicUser_(fresh), data: buildData_(fresh) };
+}
+
+/** Автообновление Steam у всех связанных аккаунтов (запускается триггером каждые 10 минут). */
+function refreshAllSteam() {
+  var lock = LockService.getScriptLock();
+  if (!lock.tryLock(1000)) return { ok: false, skipped: 'busy' };
+  var updated = 0, skipped = 0, errors = 0;
+  try {
+    var key = getProp_('STEAM_API_KEY');
+    if (!key) return { ok: false, error: 'no-key' };
+    var rows = readTable_('users').rows;
+    var now = Date.now();
+    rows.forEach(function (u) {
+      var steamId = String(u.steam || '');
+      if (!/^\d{17}$/.test(steamId)) return;
+      var old = null;
+      try { old = JSON.parse(String(u.steamCache || '') || 'null'); } catch (e) { old = null; }
+      if (old && Number(old.updatedAt) && now - Number(old.updatedAt) < 9 * 60 * 1000) { skipped++; return; }
+      try {
+        refreshSteamCache_(u, steamId);
+        updated++;
+      } catch (e) {
+        errors++;
+        try { console.error('Steam refresh failed for ' + steamId + ': ' + (e && e.message ? e.message : e)); } catch (e2) {}
+      }
+      Utilities.sleep(150);
+    });
+    return { ok: true, updated: updated, skipped: skipped, errors: errors };
+  } finally {
+    try { lock.releaseLock(); } catch (e) {}
+  }
+}
+
+/** Запустите один раз в редакторе, чтобы создать триггер автообновления Steam каждые 10 минут. */
+function setupSteamTrigger() {
+  var triggers = ScriptApp.getProjectTriggers();
+  triggers.forEach(function (t) {
+    if (t.getHandlerFunction() === 'refreshAllSteam') ScriptApp.deleteTrigger(t);
+  });
+  ScriptApp.newTrigger('refreshAllSteam').timeBased().everyMinutes(10).create();
+  Logger.log('Триггер refreshAllSteam создан: каждые 10 минут.');
 }
 
 function buildData_(user) {
