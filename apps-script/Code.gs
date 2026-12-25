@@ -27,7 +27,7 @@ var ROLE_COLORS = ['green', 'violet', 'orange', 'pink', 'blue', 'yellow', 'gray'
 var MAX_SCORE = 99999;
 
 var SHEETS = {
-  users: { title: 'Пользователи', cols: ['id', 'login', 'name', 'salt', 'hash', 'role', 'roles', 'createdAt', 'lastLogin', 'avatar'] },
+  users: { title: 'Пользователи', cols: ['id', 'login', 'name', 'salt', 'hash', 'role', 'roles', 'createdAt', 'lastLogin', 'avatar', 'steam', 'steamCache'] },
   sessions: { title: 'Сессии', cols: ['token', 'userId', 'expiresAt', 'createdAt'] },
   settings: { title: 'Настройки', cols: ['key', 'value'] },
   participants: { title: 'Участники', cols: ['id', 'name', 'createdAt', 'userId'] },
@@ -41,7 +41,11 @@ var _sheets = {};
 // ======================= HTTP-точки входа =======================
 
 function doGet(e) {
-  return json_({ ok: true, service: 'sdvg', version: 9, hint: 'Отправляйте POST с JSON: { "action": "getData" }', time: Date.now() });
+  var params = (e && e.parameter) || {};
+  if (params['openid.mode'] || params.action === 'steamCallback') {
+    return handleSteamCallback_(params);
+  }
+  return json_({ ok: true, service: 'sdvg', version: 10, hint: 'Отправляйте POST с JSON: { "action": "getData" }', time: Date.now() });
 }
 
 function doPost(e) {
@@ -74,7 +78,7 @@ function setup() {
 
 function route_(action, p) {
   switch (action) {
-    case 'ping': return { ok: true, service: 'sdvg', version: 9, time: Date.now() };
+    case 'ping': return { ok: true, service: 'sdvg', version: 10, time: Date.now() };
     case 'register': return actionRegister_(p);
     case 'login': return actionLogin_(p);
     case 'logout': return withLock_(function () { return actionLogout_(p); });
@@ -95,6 +99,9 @@ function route_(action, p) {
     case 'setAvatar': return withLock_(function () { return actionSetAvatar_(p); });
     case 'deleteAvatar': return withLock_(function () { return actionDeleteAvatar_(p); });
     case 'setTheme': return withLock_(function () { return actionSetTheme_(p); });
+    case 'steamLoginUrl': return actionSteamLoginUrl_(p);
+    case 'refreshSteam': return withLock_(function () { return actionRefreshSteam_(p); });
+    case 'disconnectSteam': return withLock_(function () { return actionDisconnectSteam_(p); });
     default: apiError_('unknown-action', 'Неизвестное действие: ' + action);
   }
 }
@@ -552,6 +559,193 @@ function actionSetTheme_(p) {
   return { ok: true, data: buildData_(admin) };
 }
 
+// ======================= Steam (OpenID + Web API) =======================
+
+function getSiteUrl_() {
+  var u = String(getProp_('SITE_URL') || 'https://t477chrt48-del.github.io/SDVG/').trim();
+  if (u && u.charAt(u.length - 1) !== '/') u += '/';
+  return u;
+}
+
+function withQuery_(url, q) {
+  return url + (url.indexOf('?') === -1 ? '?' : '&') + q;
+}
+
+function redirectHtml_(url) {
+  var safe = String(url).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+  var html = '<!doctype html><html lang="ru"><head><meta charset="utf-8">' +
+    '<meta http-equiv="refresh" content="0;url=' + safe + '"><title>СДВГ — Steam</title></head>' +
+    '<body><p><a href="' + safe + '">Вернуться на сайт</a></p></body></html>';
+  return HtmlService.createHtmlOutput(html).setTitle('СДВГ — Steam');
+}
+
+function parseSteamCache_(u) {
+  if (!u || !String(u.steam || '')) return null;
+  var steamId = String(u.steam);
+  var raw = String(u.steamCache || '');
+  var c = null;
+  if (raw) { try { c = JSON.parse(raw); } catch (e) { c = null; } }
+  if (!c || typeof c !== 'object') {
+    return { steamId: steamId, personaName: '', avatar: '', profileUrl: '', personaState: 0, inGame: '', gamesCount: 0, totalHours: 0, topGames: [], recentGames: [], gamesHidden: false, updatedAt: 0 };
+  }
+  function cleanGames(arr, max) {
+    return Array.isArray(arr) ? arr.slice(0, max).map(function (g) {
+      return { name: String((g && g.name) || ''), hours: Number(g && g.hours) || 0 };
+    }) : [];
+  }
+  return {
+    steamId: steamId,
+    personaName: String(c.personaName || ''),
+    avatar: String(c.avatar || ''),
+    profileUrl: String(c.profileUrl || ''),
+    personaState: Number(c.personaState) || 0,
+    inGame: String(c.inGame || ''),
+    gamesCount: Number(c.gamesCount) || 0,
+    totalHours: Number(c.totalHours) || 0,
+    topGames: cleanGames(c.topGames, 8),
+    recentGames: cleanGames(c.recentGames, 5),
+    gamesHidden: !!c.gamesHidden,
+    updatedAt: Number(c.updatedAt) || 0
+  };
+}
+
+function fetchSteamSummary_(steamId) {
+  var key = getProp_('STEAM_API_KEY');
+  if (!key) apiError_('steam-key-missing', 'Не указан ключ Steam Web API. Администратору нужно добавить STEAM_API_KEY в свойства скрипта Apps Script.');
+  var base = 'https://api.steampowered.com';
+  var k = encodeURIComponent(key), sid = encodeURIComponent(steamId);
+  var sumRes = UrlFetchApp.fetch(base + '/ISteamUser/GetPlayerSummaries/v0002/?key=' + k + '&steamids=' + sid + '&format=json', { muteHttpExceptions: true });
+  if (sumRes.getResponseCode() !== 200) apiError_('steam-error', 'Steam вернул ошибку ' + sumRes.getResponseCode() + '. Попробуйте позже.');
+  var sj = null;
+  try { sj = JSON.parse(sumRes.getContentText()); } catch (e) { sj = null; }
+  var player = sj && sj.response && sj.response.players && sj.response.players[0];
+  if (!player) apiError_('steam-error', 'Профиль Steam не найден.');
+  var ownedRes = UrlFetchApp.fetch(base + '/IPlayerService/GetOwnedGames/v0001/?key=' + k + '&steamid=' + sid + '&include_appinfo=1&include_played_free_games=1&format=json', { muteHttpExceptions: true });
+  var oj = null;
+  if (ownedRes.getResponseCode() === 200) {
+    try { oj = JSON.parse(ownedRes.getContentText()); } catch (e) { oj = null; }
+  }
+  var resp = (oj && oj.response) || {};
+  var gamesHidden = !Array.isArray(resp.games);
+  var games = Array.isArray(resp.games) ? resp.games : [];
+  var totalMin = 0;
+  games.forEach(function (g) { totalMin += Number(g.playtime_forever) || 0; });
+  var topGames = games.slice().sort(function (a, b) {
+    return (Number(b.playtime_forever) || 0) - (Number(a.playtime_forever) || 0);
+  }).slice(0, 8).map(function (g) {
+    return { name: clean_(g.name || ('App ' + g.appid), 80), hours: Math.round((Number(g.playtime_forever) || 0) / 60) };
+  });
+  var recent = [];
+  try {
+    var rRes = UrlFetchApp.fetch(base + '/IPlayerService/GetRecentlyPlayedGames/v0001/?key=' + k + '&steamid=' + sid + '&count=5&format=json', { muteHttpExceptions: true });
+    if (rRes.getResponseCode() === 200) {
+      var rj = JSON.parse(rRes.getContentText());
+      var rg = rj && rj.response && rj.response.games;
+      if (Array.isArray(rg)) {
+        recent = rg.map(function (g) {
+          return { name: clean_(g.name || ('App ' + g.appid), 80), hours: Math.round((Number(g.playtime_2weeks) || 0) / 60) };
+        });
+      }
+    }
+  } catch (e) { /* необязательные данные */ }
+  return {
+    steamId: String(steamId),
+    personaName: clean_(player.personaname || '', 60),
+    avatar: String(player.avatarfull || player.avatarmedium || ''),
+    profileUrl: String(player.profileurl || ''),
+    personaState: Number(player.personastate) || 0,
+    inGame: clean_(player.gameextrainfo || '', 60),
+    gamesCount: games.length || (Number(resp.game_count) || 0),
+    totalHours: Math.round(totalMin / 60),
+    topGames: topGames,
+    recentGames: recent,
+    gamesHidden: gamesHidden,
+    updatedAt: Date.now()
+  };
+}
+
+function refreshSteamCache_(userRow, steamId) {
+  var summary = fetchSteamSummary_(steamId);
+  updateRow_('users', userRow._row, { steam: steamId, steamCache: JSON.stringify(summary) });
+  return summary;
+}
+
+function actionSteamLoginUrl_(p) {
+  var user = authUser_(p);
+  var webUrl = '';
+  try { webUrl = ScriptApp.getService().getUrl() || ''; } catch (e) { webUrl = ''; }
+  if (!webUrl) webUrl = String(getProp_('WEB_APP_URL') || '');
+  if (!webUrl) apiError_('server', 'Не удалось определить адрес веб-приложения.');
+  var originMatch = webUrl.match(/^https?:\/\/[^\/]+/);
+  var realm = originMatch ? originMatch[0] : 'https://script.google.com';
+  var state = Utilities.getUuid().replace(/-/g, '');
+  PropertiesService.getScriptProperties().setProperty('STEAM_STATE_' + state, JSON.stringify({ userId: String(user.id), createdAt: Date.now() }));
+  var returnTo = withQuery_(webUrl, 'action=steamCallback&state=' + encodeURIComponent(state));
+  var url = 'https://steamcommunity.com/openid/login?' +
+    'openid.ns=' + encodeURIComponent('http://specs.openid.net/auth/2.0') +
+    '&openid.mode=' + encodeURIComponent('checkid_setup') +
+    '&openid.return_to=' + encodeURIComponent(returnTo) +
+    '&openid.realm=' + encodeURIComponent(realm) +
+    '&openid.identity=' + encodeURIComponent('http://specs.openid.net/auth/2.0/identifier_select') +
+    '&openid.claimed_id=' + encodeURIComponent('http://specs.openid.net/auth/2.0/identifier_select');
+  return { ok: true, url: url };
+}
+
+function handleSteamCallback_(params) {
+  var site = getSiteUrl_();
+  try {
+    var mode = String(params['openid.mode'] || '');
+    if (mode !== 'id_res') throw new Error('Вход через Steam отменён.');
+    var state = String(params.state || '');
+    if (!state) throw new Error('Не пришёл параметр state.');
+    var props = PropertiesService.getScriptProperties();
+    var stateKey = 'STEAM_STATE_' + state;
+    var raw = props.getProperty(stateKey) || '';
+    props.deleteProperty(stateKey);
+    if (!raw) throw new Error('Ссылка входа устарела — попробуйте подключить Steam заново.');
+    var rec = null;
+    try { rec = JSON.parse(raw); } catch (e) { rec = null; }
+    if (!rec || Date.now() - (Number(rec.createdAt) || 0) > 10 * 60 * 1000) throw new Error('Ссылка входа устарела — попробуйте ещё раз.');
+    var verify = {};
+    for (var k in params) { if (params.hasOwnProperty(k) && k.indexOf('openid.') === 0) verify[k] = params[k]; }
+    verify['openid.mode'] = 'check_authentication';
+    var vRes = UrlFetchApp.fetch('https://steamcommunity.com/openid/login', { method: 'post', payload: verify, muteHttpExceptions: true });
+    var vText = vRes.getContentText() || '';
+    if (vRes.getResponseCode() !== 200 || !/is_valid\s*:\s*true/i.test(vText)) throw new Error('Steam не подтвердил вход.');
+    var claimed = String(params['openid.claimed_id'] || '');
+    var m = claimed.match(/\/openid\/id\/(\d{17})$/);
+    if (!m) throw new Error('Не удалось получить SteamID.');
+    var steamId = m[1];
+    var users = readTable_('users').rows;
+    var user = null;
+    for (var i = 0; i < users.length; i++) {
+      if (String(users[i].id) === String(rec.userId)) { user = users[i]; break; }
+    }
+    if (!user) throw new Error('Аккаунт сайта не найден.');
+    updateRow_('users', user._row, { steam: steamId });
+    try { refreshSteamCache_(user, steamId); } catch (e2) { /* ключ/приватность — обновится кнопкой */ }
+    return redirectHtml_(withQuery_(site, 'steam=connected'));
+  } catch (err) {
+    return redirectHtml_(withQuery_(site, 'steam=error&msg=' + encodeURIComponent(err && err.message ? err.message : 'Не удалось подключить Steam.')));
+  }
+}
+
+function actionRefreshSteam_(p) {
+  var user = authUser_(p);
+  var steamId = String(user.steam || '');
+  if (!/^\d{17}$/.test(steamId)) apiError_('steam-not-linked', 'Steam не подключён.');
+  refreshSteamCache_(user, steamId);
+  var fresh = freshUser_(user.id) || user;
+  return { ok: true, user: publicUser_(fresh), data: buildData_(fresh) };
+}
+
+function actionDisconnectSteam_(p) {
+  var user = authUser_(p);
+  updateRow_('users', user._row, { steam: '', steamCache: '' });
+  var fresh = freshUser_(user.id) || user;
+  return { ok: true, user: publicUser_(fresh), data: buildData_(fresh) };
+}
+
 function buildData_(user) {
   var roles = getRoles_();
   // Счётчик считается сам: сколько людей в списке «Участники» — столько и на сервере.
@@ -568,9 +762,9 @@ function buildData_(user) {
       if (av) avatar = avatarInfo_(av);
       pRoles = userRoles_(u, roles);
     }
-    return { id: String(r.id), name: String(r.name), userId: userId, createdAt: Number(r.createdAt) || 0, avatar: avatar, roles: pRoles };
+    return { id: String(r.id), name: String(r.name), userId: userId, createdAt: Number(r.createdAt) || 0, avatar: avatar, roles: pRoles, steam: (u ? parseSteamCache_(u) : null) };
   }).sort(function (a, b) { return a.createdAt - b.createdAt; }).map(function (x) {
-    return { id: x.id, name: x.name, userId: x.userId, avatar: x.avatar, roles: x.roles };
+    return { id: x.id, name: x.name, userId: x.userId, avatar: x.avatar, roles: x.roles, steam: x.steam };
   });
   var count = participants.length;
 
@@ -642,7 +836,9 @@ function publicUser_(u, roles) {
     name: String(u.name || u.login),
     roles: ids,
     isAdmin: ids.some(function (id) { return !!roleById_(roles, id).admin; }),
-    avatar: avatarFileId ? avatarInfo_(avatarFileId) : null
+    avatar: avatarFileId ? avatarInfo_(avatarFileId) : null,
+    steamId: String(u.steam || ''),
+    steam: parseSteamCache_(u)
   };
 }
 

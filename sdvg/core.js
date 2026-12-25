@@ -116,6 +116,28 @@ function normalizeAvatar(a) {
   if (!a || typeof a !== 'object' || !a.url) return null;
   return { url: String(a.url), altUrl: String(a.altUrl || '') };
 }
+function normalizeSteam(s) {
+  if (!s || typeof s !== 'object' || !s.steamId) return null;
+  function games(arr) {
+    return Array.isArray(arr) ? arr.map(function (g) {
+      return { name: String((g && g.name) || ''), hours: Number(g && g.hours) || 0 };
+    }) : [];
+  }
+  return {
+    steamId: String(s.steamId),
+    personaName: String(s.personaName || ''),
+    avatar: String(s.avatar || ''),
+    profileUrl: String(s.profileUrl || ''),
+    personaState: Number(s.personaState) || 0,
+    inGame: String(s.inGame || ''),
+    gamesCount: Number(s.gamesCount) || 0,
+    totalHours: Number(s.totalHours) || 0,
+    topGames: games(s.topGames),
+    recentGames: games(s.recentGames),
+    gamesHidden: !!s.gamesHidden,
+    updatedAt: Number(s.updatedAt) || 0
+  };
+}
 function normalizeUser(u) {
   if (!u || typeof u !== 'object') return null;
   // Роли: новый формат — массив roles; старый (одна роль в role) тоже понимаем.
@@ -133,7 +155,9 @@ function normalizeUser(u) {
     name: String(u.name || u.login || ''),
     roles: roles,
     isAdmin: admin,
-    avatar: normalizeAvatar(u.avatar)
+    avatar: normalizeAvatar(u.avatar),
+    steamId: String(u.steamId || ''),
+    steam: normalizeSteam(u.steam)
   };
 }
 function userRoleIds(user) {
@@ -313,7 +337,8 @@ function applyServerData(data) {
         name: String(p.name),
         userId: String(p.userId || ''),
         avatar: normalizeAvatar(p.avatar),
-        roles: Array.isArray(p.roles) ? p.roles.map(String) : []
+        roles: Array.isArray(p.roles) ? p.roles.map(String) : [],
+        steam: normalizeSteam(p.steam)
       };
     }),
     games: games,
@@ -420,6 +445,7 @@ function renderModal() {
   else if (modal.type === 'info-form') html = infoModalHtml();
   else if (modal.type === 'confirm') html = confirmModalHtml();
   else if (modal.type === 'account') html = accountModalHtml();
+  else if (modal.type === 'steam') html = steamModalHtml();
   else if (modal.type === 'server') html = serverModalHtml();
   root.innerHTML = html;
   document.body.classList.add('modal-open');
@@ -436,6 +462,7 @@ function renderModal() {
   else if (modal.type === 'info-form') bindInfoModal(dlg);
   else if (modal.type === 'confirm') bindConfirmModal(dlg);
   else if (modal.type === 'account') bindAccountModal(dlg);
+  else if (modal.type === 'steam') bindSteamModal(dlg);
   else if (modal.type === 'server') bindServerModal(dlg);
   var auto = dlg.querySelector('[data-autofocus]') || dlg.querySelector('.field input:not([type="hidden"]), .field select, .field textarea') || dlg.querySelector('button');
   if (auto && !auto.disabled) {
