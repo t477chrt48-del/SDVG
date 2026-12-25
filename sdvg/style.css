@@ -520,3 +520,28 @@ body.theme-newyear::before{
 .steam-games{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px;max-height:220px;overflow:auto}
 .steam-games li{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:5px 8px;border-radius:8px;background:rgba(255,255,255,.035);font-size:.88rem}
 .steam-hours{font-family:var(--mono);font-size:.78rem;color:var(--muted);white-space:nowrap}
+
+/* ---------- Профиль участника ---------- */
+.person-click{cursor:pointer;}
+.person-click:hover{background:rgba(255,255,255,.06);}
+.person-click:focus-visible{outline:2px solid var(--accent-2);outline-offset:2px;}
+.person-click .person-steam{cursor:inherit;}
+.profile-page{max-width:900px;margin:0 auto;}
+.profile-card{margin-top:18px;padding:22px 24px;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface);}
+.profile-head{display:flex;align-items:center;gap:16px;flex-wrap:wrap;}
+.profile-head-info{min-width:0;}
+.profile-head-info h1{font-size:clamp(1.7rem,4vw,2.6rem);font-weight:900;line-height:1.05;letter-spacing:-.02em;}
+.profile-roles{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px;}
+.profile-meta{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:10px;font-size:.82rem;color:var(--muted);}
+.profile-meta span{overflow-wrap:anywhere;}
+.profile-section{margin-top:22px;padding:22px 24px;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface);}
+.profile-section .section-head{margin-bottom:10px;}
+.profile-section .section-head h2{font-size:1.3rem;font-weight:800;}
+.profile-steam-head{margin-top:4px;}
+.steam-avatar-xl{width:64px;height:64px;border-radius:14px;font-size:1.4rem;}
+.profile-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:16px;}
+.profile-stat{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.03);min-width:0;}
+.profile-stat-num{font-family:var(--mono);font-weight:800;font-size:1.45rem;line-height:1.1;color:var(--accent);overflow-wrap:anywhere;}
+.profile-stat-num.profile-stat-small{font-family:var(--font);font-size:1rem;color:var(--ink);font-weight:700;}
+.profile-stat-label{font-size:.78rem;color:var(--muted);line-height:1.35;}
+.profile-updated{margin-top:12px;font-size:.78rem;color:var(--muted);}

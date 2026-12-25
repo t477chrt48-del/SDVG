@@ -388,6 +388,7 @@ function getRoute() {
     if (parts.length === 1) return { name: 'games' };
     if (parts.length === 2) return { name: 'game', id: decodeURIComponent(parts[1]) };
   }
+  if (parts[0] === 'user' && parts.length === 2) return { name: 'user', id: decodeURIComponent(parts[1]) };
   return { name: 'notfound' };
 }
 function go(hash) {

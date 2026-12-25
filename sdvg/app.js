@@ -142,6 +142,16 @@ function render() {
       appEl.innerHTML = missingGameHtml();
       document.title = 'СДВГ';
     }
+  } else if (route.name === 'user') {
+    var member = findParticipant(route.id);
+    if (member) {
+      appEl.innerHTML = userProfileHtml(member);
+      bindUserProfile(member);
+      document.title = 'СДВГ';
+    } else {
+      appEl.innerHTML = missingUserHtml();
+      document.title = 'СДВГ';
+    }
   } else {
     appEl.innerHTML = notFoundHtml();
     document.title = 'СДВГ';
@@ -309,8 +319,8 @@ function participantsHtml() {
   var rows = list.map(function (p, i) {
     var roleIds = Array.isArray(p.roles) ? p.roles : [];
     var badges = roleIds.length ? '<span class="person-roles">' + roleBadgesHtml(roleIds) + '</span>' : '';
-    var steamLine = p.steam ? '<button type="button" class="person-steam" data-steam-participant="' + esc(p.id) + '" title="Подробнее о Steam">' + steamMiniHtml(p.steam) + '</button>' : '';
-    return '<li class="person">' +
+    var steamLine = p.steam ? '<span class="person-steam">' + steamMiniHtml(p.steam) + '</span>' : '';
+    return '<li class="person person-click" data-open-profile="' + esc(p.id) + '" tabindex="0" role="link" aria-label="Открыть профиль ' + esc(p.name) + '">' +
       '<span class="person-idx" aria-hidden="true">' + String(i + 1).padStart(2, '0') + '</span>' +
       avatarHtml(p) +
       '<span class="person-main">' +
@@ -402,16 +412,20 @@ function bindHome() {
       }
     });
   }
-  var peopleSteam = document.getElementById('peopleList');
-  if (peopleSteam) {
-    peopleSteam.addEventListener('click', function (e) {
+  var peopleProfiles = document.getElementById('peopleList');
+  if (peopleProfiles) {
+    peopleProfiles.addEventListener('click', function (e) {
       if (!e.target.closest) return;
-      var steamBtn = e.target.closest('[data-steam-participant]');
-      if (!steamBtn) return;
-      var pid = steamBtn.getAttribute('data-steam-participant');
-      var found = null;
-      siteData().participants.forEach(function (x) { if (x.id === pid) found = x; });
-      if (found && found.steam) showModal({ type: 'steam', steam: found.steam, name: found.name });
+      if (e.target.closest('[data-remove-person]')) return;
+      var row = e.target.closest('[data-open-profile]');
+      if (!row) return;
+      go('#/user/' + encodeURIComponent(row.getAttribute('data-open-profile')));
+    });
+    peopleProfiles.addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      if (e.target.closest && e.target.closest('[data-remove-person]')) return;
+      var row = e.target.closest ? e.target.closest('[data-open-profile]') : null;
+      if (row && e.target === row) { e.preventDefault(); go('#/user/' + encodeURIComponent(row.getAttribute('data-open-profile'))); }
     });
   }
   bindNyTree();
@@ -2165,6 +2179,117 @@ function handleSteamReturn() {
   try { history.replaceState(null, '', window.location.pathname + window.location.hash); } catch (e) { /* ignore */ }
   if (params.steam === 'connected') toast('Steam подключён');
   else toast(params.msg || 'Не удалось подключить Steam', 'error', 5500);
+}
+
+// ---------- Профиль участника (#/user/<id>) ----------
+function findParticipant(id) {
+  var list = siteData().participants;
+  for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+  return null;
+}
+function findAccountFor(p) {
+  if (!isAdmin() || !p || !p.userId || !app.data || !Array.isArray(app.data.users)) return null;
+  for (var i = 0; i < app.data.users.length; i++) if (app.data.users[i].id === p.userId) return app.data.users[i];
+  return null;
+}
+function formatProfileDate(ms) {
+  if (!ms) return '';
+  try { return new Date(ms).toLocaleString('ru-RU'); } catch (e) { return ''; }
+}
+function steamGamesListHtml(title, arr) {
+  if (!Array.isArray(arr) || !arr.length) return '';
+  return '<h3 class="steam-list-title">' + esc(title) + '</h3><ul class="steam-games">' + arr.map(function (g) {
+    return '<li><span>' + esc(g.name) + '</span><span class="steam-hours">' + (g.hours ? esc(String(g.hours)) + ' ч' : '') + '</span></li>';
+  }).join('') + '</ul>';
+}
+function userProfileHtml(p) {
+  var roleIds = Array.isArray(p.roles) ? p.roles : [];
+  var acc = findAccountFor(p);
+  var s = p.steam;
+  var admin = isAdmin();
+  var own = !!(app.user && p.userId && app.user.id === p.userId);
+  var meta = '';
+  if (acc) {
+    var lines = [];
+    if (acc.login) lines.push('<span><strong>Логин:</strong> @' + esc(acc.login) + '</span>');
+    if (acc.createdAt) lines.push('<span><strong>На сайте с:</strong> ' + esc(formatProfileDate(acc.createdAt)) + '</span>');
+    if (acc.lastLogin) lines.push('<span><strong>Последний вход:</strong> ' + esc(formatProfileDate(acc.lastLogin)) + '</span>');
+    if (lines.length) meta = '<div class="profile-meta">' + lines.join('') + '</div>';
+  }
+  var steamHtml = '';
+  if (!p.userId) {
+    steamHtml = '<p class="admin-text">У этого участника нет аккаунта на сайте, поэтому Steam не подключён.</p>';
+  } else if (!s) {
+    steamHtml = '<p class="admin-text">Steam не подключён.</p>';
+  } else {
+    var head = '<div class="steam-me profile-steam-head">' +
+      (s.avatar ? '<img class="steam-avatar steam-avatar-xl" src="' + esc(s.avatar) + '" alt="" width="64" height="64">' : '<span class="steam-avatar steam-avatar-xl placeholder">' + icon('gamepad', 28) + '</span>') +
+      '<div class="steam-me-info"><strong>' + esc(s.personaName || 'Steam-профиль') + '</strong>' +
+        '<span class="steam-updated">' + (s.inGame ? 'Сейчас играет: ' + esc(s.inGame) : (s.personaState === 1 ? 'В сети' : 'Не в сети')) + '</span>' +
+        '<span class="steam-id">SteamID: ' + esc(s.steamId || '') + '</span>' +
+        (/^https?:\/\//i.test(s.profileUrl || '') ? '<a class="info-link" href="' + esc(s.profileUrl) + '" target="_blank" rel="noopener noreferrer">Открыть профиль Steam</a>' : '') +
+      '</div></div>';
+    var stats = '<div class="profile-stats">' +
+      '<div class="profile-stat"><span class="profile-stat-num">' + (s.gamesCount || 0) + '</span><span class="profile-stat-label">' + plural(s.gamesCount || 0, 'игра', 'игры', 'игр') + '</span></div>' +
+      '<div class="profile-stat"><span class="profile-stat-num">' + (s.totalHours || 0) + '</span><span class="profile-stat-label">' + plural(s.totalHours || 0, 'час', 'часа', 'часов') + ' в Steam</span></div>' +
+      (s.topGames && s.topGames.length ? '<div class="profile-stat"><span class="profile-stat-num profile-stat-small">' + esc(s.topGames[0].name) + '</span><span class="profile-stat-label">любимая игра' + (s.topGames[0].hours ? ' · ' + s.topGames[0].hours + ' ч' : '') + '</span></div>' : '') +
+    '</div>';
+    var updated = s.updatedAt ? '<p class="profile-updated">Данные Steam обновлены: ' + esc(formatProfileDate(s.updatedAt)) + '</p>' : '<p class="profile-updated">Данные Steam ещё не загружались.</p>';
+    var games = '';
+    if (s.gamesHidden) {
+      games = '<p class="admin-text">Игры скрыты настройками приватности Steam («Детали игр» недоступны).</p>';
+    } else {
+      games += steamGamesListHtml('Недавние игры за 2 недели', s.recentGames);
+      games += steamGamesListHtml('Любимые игры по часам', s.topGames);
+      if (!(s.recentGames && s.recentGames.length) && !(s.topGames && s.topGames.length)) games += '<p class="admin-text">Игр пока нет или данные не загружены.</p>';
+    }
+    steamHtml = head + stats + updated + games;
+  }
+  var canRefresh = !!(p.userId && s && (admin || own));
+  return '<section class="profile-page">' +
+    '<a class="back" href="#/">' + icon('arrow-left', 16) + ' Назад к участникам</a>' +
+    '<div class="profile-card">' +
+      '<div class="profile-head">' + avatarHtml(p, 'avatar-lg') +
+        '<div class="profile-head-info"><h1>' + esc(p.name) + '</h1>' +
+          '<div class="profile-roles">' + (roleIds.length ? roleBadgesHtml(roleIds) : '') + '</div>' +
+          meta +
+        '</div>' +
+      '</div>' +
+    '</div>' +
+    '<div class="profile-section">' +
+      '<div class="section-head"><h2>Steam</h2>' +
+        (canRefresh ? '<button type="button" class="btn btn-soft btn-sm" id="profileSteamRefresh">Обновить данные</button>' : '') +
+      '</div>' + steamHtml +
+    '</div>' +
+  '</section>';
+}
+function bindUserProfile(p) {
+  var btn = document.getElementById('profileSteamRefresh');
+  if (!btn) return;
+  btn.addEventListener('click', async function () {
+    if (btn.disabled) return;
+    var old = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = 'Обновляем…';
+    try {
+      var res = await api('refreshSteam', p.userId ? { userId: p.userId } : {});
+      if (res.user) app.user = normalizeUser(res.user);
+      if (res.data) applyServerData(res.data);
+      render();
+      toast('Данные Steam обновлены');
+    } catch (ex) {
+      toast((ex && ex.message) || 'Не удалось обновить данные Steam.', 'error', 5500);
+      if (document.contains(btn)) { btn.disabled = false; btn.textContent = old; }
+    }
+  });
+}
+function missingUserHtml() {
+  return '<section class="setup">' +
+    '<p class="eyebrow">// участник</p>' +
+    '<h1>Участник не найден</h1>' +
+    '<p class="lead">Возможно, его уже удалили из списка участников.</p>' +
+    '<div class="dialog-actions left"><a class="btn btn-primary" href="#/">' + icon('arrow-left', 16) + ' К участникам</a></div>' +
+  '</section>';
 }
 
 function init() {

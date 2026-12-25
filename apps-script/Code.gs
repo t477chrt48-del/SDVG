@@ -602,7 +602,7 @@ function parseSteamCache_(u) {
     inGame: String(c.inGame || ''),
     gamesCount: Number(c.gamesCount) || 0,
     totalHours: Number(c.totalHours) || 0,
-    topGames: cleanGames(c.topGames, 8),
+    topGames: cleanGames(c.topGames, 50),
     recentGames: cleanGames(c.recentGames, 5),
     gamesHidden: !!c.gamesHidden,
     updatedAt: Number(c.updatedAt) || 0
@@ -632,7 +632,7 @@ function fetchSteamSummary_(steamId) {
   games.forEach(function (g) { totalMin += Number(g.playtime_forever) || 0; });
   var topGames = games.slice().sort(function (a, b) {
     return (Number(b.playtime_forever) || 0) - (Number(a.playtime_forever) || 0);
-  }).slice(0, 8).map(function (g) {
+  }).slice(0, 50).map(function (g) {
     return { name: clean_(g.name || ('App ' + g.appid), 80), hours: Math.round((Number(g.playtime_forever) || 0) / 60) };
   });
   var recent = [];
@@ -731,12 +731,21 @@ function handleSteamCallback_(params) {
 }
 
 function actionRefreshSteam_(p) {
-  var user = authUser_(p);
-  var steamId = String(user.steam || '');
+  var actor = authUser_(p);
+  var target = actor;
+  var reqId = String(p.userId || '');
+  if (reqId && reqId !== String(actor.id)) {
+    if (!isAdminUser_(actor, getRoles_())) apiError_('forbidden', 'Обновлять Steam других участников может только администратор.');
+    var rows = readTable_('users').rows;
+    var found = null;
+    rows.forEach(function (r) { if (String(r.id) === reqId) found = r; });
+    if (!found) apiError_('not-found', 'Аккаунт участника не найден.');
+    target = found;
+  }
+  var steamId = String(target.steam || '');
   if (!/^\d{17}$/.test(steamId)) apiError_('steam-not-linked', 'Steam не подключён.');
-  refreshSteamCache_(user, steamId);
-  var fresh = freshUser_(user.id) || user;
-  return { ok: true, user: publicUser_(fresh), data: buildData_(fresh) };
+  refreshSteamCache_(target, steamId);
+  return { ok: true, user: publicUser_(actor), data: buildData_(actor) };
 }
 
 function actionDisconnectSteam_(p) {
