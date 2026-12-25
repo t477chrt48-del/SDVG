@@ -1383,6 +1383,7 @@ function steamSectionHtml(u) {
       '<strong>' + esc((s && s.personaName) || ('SteamID ' + u.steamId)) + '</strong>' +
       '<span class="steam-id">SteamID: ' + esc(u.steamId) + '</span>' +
       '<span class="steam-updated">' + (s && s.updatedAt ? 'Данные обновлены: ' + esc(new Date(s.updatedAt).toLocaleString('ru-RU')) : 'Данные ещё не загружены') + '</span>' +
+      steamCountdownHtml(s) +
     '</div>' +
   '</div>';
   if (s && s.inGame) html += '<p class="admin-text">Сейчас играет: <strong>' + esc(s.inGame) + '</strong></p>';
@@ -2235,7 +2236,7 @@ function userProfileHtml(p) {
       '<div class="profile-stat"><span class="profile-stat-num">' + (s.totalHours || 0) + '</span><span class="profile-stat-label">' + plural(s.totalHours || 0, 'час', 'часа', 'часов') + ' в Steam</span></div>' +
       (s.topGames && s.topGames.length ? '<div class="profile-stat"><span class="profile-stat-num profile-stat-small">' + esc(s.topGames[0].name) + '</span><span class="profile-stat-label">любимая игра' + (s.topGames[0].hours ? ' · ' + s.topGames[0].hours + ' ч' : '') + '</span></div>' : '') +
     '</div>';
-    var updated = s.updatedAt ? '<p class="profile-updated">Данные Steam обновлены: ' + esc(formatProfileDate(s.updatedAt)) + '</p>' : '<p class="profile-updated">Данные Steam ещё не загружались.</p>';
+    var updated = '<p class="profile-updated">' + (s.updatedAt ? 'Данные Steam обновлены: ' + esc(formatProfileDate(s.updatedAt)) : 'Данные Steam ещё не загружались.') + ' · ' + steamCountdownHtml(s) + '</p>';
     var games = '';
     if (s.gamesHidden) {
       games = '<p class="admin-text">Игры скрыты настройками приватности Steam («Детали игр» недоступны).</p>';
@@ -2344,13 +2345,58 @@ async function refreshOpenPageData() {
   if (ae && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA' || ae.tagName === 'SELECT' || ae.isContentEditable)) return;
   autoDataBusy = true;
   try {
-    var res = await api('getData');
+    var res = await api(app.user ? 'me' : 'getData');
+    if (res && res.user) app.user = normalizeUser(res.user);
     if (res && res.data && app.screen === 'ready') {
       applyServerData(res.data);
       render();
     }
   } catch (e) { /* временные сетевые ошибки игнорируем — следующая попытка через 10 минут */ }
   autoDataBusy = false;
+}
+
+// ---------- Обратный отсчёт до автообновления Steam ----------
+var steamCountdownTimer = null;
+var steamAutoTryAt = 0;
+function steamNextUpdate(s) {
+  var base = (s && s.updatedAt) ? Number(s.updatedAt) : Date.now();
+  return base + 10 * 60 * 1000;
+}
+function steamCountdownText(until) {
+  var left = until - Date.now();
+  if (left <= 0) return 'Автообновление: вот-вот';
+  var total = Math.ceil(left / 1000);
+  var m = Math.floor(total / 60);
+  var sec = total % 60;
+  return 'Автообновление через ' + (m < 10 ? '0' : '') + m + ':' + (sec < 10 ? '0' : '') + sec;
+}
+function steamCountdownHtml(s) {
+  var until = steamNextUpdate(s);
+  return '<span class="steam-countdown" data-steam-until="' + until + '">' + esc(steamCountdownText(until)) + '</span>';
+}
+function tickSteamCountdown() {
+  var now = Date.now();
+  var els = $$('[data-steam-until]');
+  if (!els.length) return;
+  var due = false;
+  els.forEach(function (el) {
+    var until = Number(el.getAttribute('data-steam-until')) || 0;
+    if (until - now <= 0) due = true;
+    if (until - now <= 0) el.textContent = 'Автообновление: вот-вот';
+    else el.textContent = steamCountdownText(until);
+  });
+  if (due && now >= steamAutoTryAt) {
+    var btn = document.getElementById('steamRefreshBtn') || document.getElementById('profileSteamRefresh');
+    if (btn && !btn.disabled) {
+      steamAutoTryAt = now + 10 * 60 * 1000;
+      btn.click();
+    }
+  }
+}
+function startSteamCountdown() {
+  if (steamCountdownTimer) return;
+  tickSteamCountdown();
+  steamCountdownTimer = window.setInterval(tickSteamCountdown, 1000);
 }
 
 function init() {
@@ -2361,6 +2407,7 @@ function init() {
   window.addEventListener('dragover', function (e) { if (document.getElementById('dropzone')) e.preventDefault(); });
   window.addEventListener('drop', function (e) { if (document.getElementById('dropzone')) e.preventDefault(); });
   window.setInterval(refreshOpenPageData, 10 * 60 * 1000);
+  startSteamCountdown();
   boot();
 }
 init();

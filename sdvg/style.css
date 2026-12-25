@@ -566,3 +566,6 @@ body.theme-newyear::before{
   .top-steam-link{grid-template-columns:24px 30px minmax(0,1fr) auto;gap:8px;padding:7px 6px;}
   .top-steam-hours{font-size:.78rem;}
 }
+
+.steam-countdown{font-family:var(--mono);font-size:.78rem;color:var(--accent-2);line-height:1.35;white-space:nowrap}
+.profile-updated .steam-countdown{margin-left:4px}
