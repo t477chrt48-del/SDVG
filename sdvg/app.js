@@ -1900,7 +1900,7 @@ function nyBlockHtml() {
     '<div class="ny-copy">' +
       '<p class="eyebrow">// с наступающим новым годом</p>' +
       '<h2 id="nyTitle">С Новым годом!</h2>' +
-      '<p class="ny-lead">Снег идёт, ёлка наряжена. Проведите мышкой по шарам — они отзовутся.</p>' +
+      '<p class="ny-lead"><span class="ny-lead-pc">Снег идёт, ёлка наряжена. Проведите мышкой по шарам — они отзовутся.</span><span class="ny-lead-mobile">Снег идёт — с Новым годом!</span></p>' +
       '<p class="ny-hint">Наведите курсор на шарик — он отзовётся</p>' +
     '</div>' +
     '<div class="ny-tree-wrap">' + tree + '</div>' +

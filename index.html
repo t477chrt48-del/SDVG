@@ -476,6 +476,7 @@ body.theme-newyear::before{
 .ny-panel{margin-top:34px;display:grid;grid-template-columns:minmax(0,1fr) minmax(210px,290px);gap:24px;align-items:center;padding:24px 28px;border-radius:var(--radius);border:1px solid rgba(255,255,255,.14);background:linear-gradient(140deg,rgba(31,138,91,.30),rgba(26,22,48,.92) 52%,rgba(255,184,77,.16));box-shadow:0 24px 60px -34px rgba(0,0,0,.9)}
 .ny-copy h2{font-size:clamp(1.6rem,3.6vw,2.4rem);font-weight:900;letter-spacing:-.02em;line-height:1.05;margin-bottom:10px}
 .ny-lead{color:var(--muted);font-size:1rem;line-height:1.55;max-width:46ch}
+.ny-lead-mobile{display:none}
 .ny-tree-wrap{display:flex;justify-content:center}
 .ny-tree{width:100%;max-width:250px;height:auto;display:block;overflow:visible;user-select:none;-webkit-user-select:none;touch-action:pan-y}
 .ny-tree-sway{animation:nySway 7s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
@@ -491,11 +492,13 @@ body.theme-newyear::before{
 @keyframes nySway{from{transform:rotate(-1.1deg)}to{transform:rotate(1.1deg)}}
 @keyframes nyStar{0%,100%{opacity:.85;filter:drop-shadow(0 0 3px rgba(255,225,130,.7))}50%{opacity:1;filter:drop-shadow(0 0 9px rgba(255,225,130,.95))}}
 @keyframes nyTwinkle{0%,100%{opacity:.35}50%{opacity:1}}
-@media (max-width:720px){
+@media (max-width:720px), (hover:none) and (pointer:coarse){
   .ny-panel{grid-template-columns:1fr;padding:20px 18px;text-align:center}
   .ny-lead{margin:0 auto}
-  .ny-tree{max-width:210px}
-  .ny-hint{justify-content:center}
+  /* Ёлка с шарами — только для ПК (мышь/трекпад); на телефонах и сенсорных устройствах её нет. */
+  .ny-tree-wrap,.ny-hint{display:none}
+  .ny-lead-pc{display:none}
+  .ny-lead-mobile{display:inline}
 }
 @media (prefers-reduced-motion:reduce){
   .ny-tree-sway,.ny-star,.ny-light{animation:none!important}
@@ -2893,7 +2896,7 @@ function nyBlockHtml() {
     '<div class="ny-copy">' +
       '<p class="eyebrow">// с наступающим новым годом</p>' +
       '<h2 id="nyTitle">С Новым годом!</h2>' +
-      '<p class="ny-lead">Снег идёт, ёлка наряжена. Проведите мышкой по шарам — они отзовутся.</p>' +
+      '<p class="ny-lead"><span class="ny-lead-pc">Снег идёт, ёлка наряжена. Проведите мышкой по шарам — они отзовутся.</span><span class="ny-lead-mobile">Снег идёт — с Новым годом!</span></p>' +
       '<p class="ny-hint">Наведите курсор на шарик — он отзовётся</p>' +
     '</div>' +
     '<div class="ny-tree-wrap">' + tree + '</div>' +
