@@ -41,7 +41,7 @@ var _sheets = {};
 // ======================= HTTP-точки входа =======================
 
 function doGet(e) {
-  return json_({ ok: true, service: 'sdvg', version: 8, hint: 'Отправляйте POST с JSON: { "action": "getData" }', time: Date.now() });
+  return json_({ ok: true, service: 'sdvg', version: 9, hint: 'Отправляйте POST с JSON: { "action": "getData" }', time: Date.now() });
 }
 
 function doPost(e) {
@@ -74,7 +74,7 @@ function setup() {
 
 function route_(action, p) {
   switch (action) {
-    case 'ping': return { ok: true, service: 'sdvg', version: 8, time: Date.now() };
+    case 'ping': return { ok: true, service: 'sdvg', version: 9, time: Date.now() };
     case 'register': return actionRegister_(p);
     case 'login': return actionLogin_(p);
     case 'logout': return withLock_(function () { return actionLogout_(p); });
@@ -94,6 +94,7 @@ function route_(action, p) {
     case 'changePassword': return withLock_(function () { return actionChangePassword_(p); });
     case 'setAvatar': return withLock_(function () { return actionSetAvatar_(p); });
     case 'deleteAvatar': return withLock_(function () { return actionDeleteAvatar_(p); });
+    case 'setTheme': return withLock_(function () { return actionSetTheme_(p); });
     default: apiError_('unknown-action', 'Неизвестное действие: ' + action);
   }
 }
@@ -538,6 +539,19 @@ function actionDeleteScreenshot_(p) {
 
 // ======================= Сборка данных для клиента =======================
 
+/** Тема оформления сайта: 'normal' или 'newyear' (хранится в свойствах скрипта, общая для всех). */
+function getTheme_() {
+  return getProp_('THEME') === 'newyear' ? 'newyear' : 'normal';
+}
+
+function actionSetTheme_(p) {
+  var admin = authUser_(p, true);
+  var theme = String(p.theme || '');
+  if (theme !== 'normal' && theme !== 'newyear') apiError_('validation', 'Неизвестная тема оформления.');
+  PropertiesService.getScriptProperties().setProperty('THEME', theme);
+  return { ok: true, data: buildData_(admin) };
+}
+
 function buildData_(user) {
   var roles = getRoles_();
   // Счётчик считается сам: сколько людей в списке «Участники» — столько и на сервере.
@@ -595,7 +609,7 @@ function buildData_(user) {
   });
   games.sort(function (a, b) { return b.createdAt - a.createdAt; });
 
-  var data = { count: count, participants: participants, games: games, roles: roles };
+  var data = { count: count, participants: participants, games: games, roles: roles, theme: getTheme_() };
   if (user && isAdminUser_(user, roles)) data.users = listUsers_(roles);
   return data;
 }

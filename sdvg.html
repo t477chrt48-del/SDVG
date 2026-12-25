@@ -462,6 +462,44 @@ main{flex:1;width:100%;max-width:1180px;margin:0 auto;padding:44px 24px 72px}
 .info-preview .mono-label{display:block;margin-bottom:2px}
 .info-preview .info-text{margin-top:6px;font-size:.95rem}
 .info-preview-empty{color:var(--muted);font-size:.86rem}
+
+/* ---------- Новогодняя тема ---------- */
+body.theme-newyear{--accent:#ffb84d;--accent-2:#63d9a6;--accent-hover:#ffc76e}
+body.theme-newyear::before{
+  background:
+    radial-gradient(900px 620px at 8% -8%, rgba(99,217,166,.20), transparent 62%),
+    radial-gradient(820px 620px at 100% 105%, rgba(255,184,77,.16), transparent 60%),
+    radial-gradient(rgba(255,255,255,.055) 1px, transparent 1.3px);
+  background-size:auto, auto, 26px 26px;
+}
+#nySnow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
+.ny-panel{margin-top:34px;display:grid;grid-template-columns:minmax(0,1fr) minmax(210px,290px);gap:24px;align-items:center;padding:24px 28px;border-radius:var(--radius);border:1px solid rgba(255,255,255,.14);background:linear-gradient(140deg,rgba(31,138,91,.30),rgba(26,22,48,.92) 52%,rgba(255,184,77,.16));box-shadow:0 24px 60px -34px rgba(0,0,0,.9)}
+.ny-copy h2{font-size:clamp(1.6rem,3.6vw,2.4rem);font-weight:900;letter-spacing:-.02em;line-height:1.05;margin-bottom:10px}
+.ny-lead{color:var(--muted);font-size:1rem;line-height:1.55;max-width:46ch}
+.ny-tree-wrap{display:flex;justify-content:center}
+.ny-tree{width:100%;max-width:250px;height:auto;display:block;overflow:visible;user-select:none;-webkit-user-select:none;touch-action:pan-y}
+.ny-tree-sway{animation:nySway 7s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+.ny-star{animation:nyStar 2.4s ease-in-out infinite}
+.ny-tinsel{opacity:.85}
+.ny-light{animation:nyTwinkle 1.8s ease-in-out infinite}
+.ny-light:nth-child(2n){animation-delay:.6s}
+.ny-light:nth-child(3n){animation-delay:1.1s}
+.ny-ball{transform-box:fill-box;transform-origin:center;cursor:grab;transition:transform .28s cubic-bezier(.22,1,.36,1),filter .25s ease}
+.ny-ball.is-hot{filter:drop-shadow(0 0 5px rgba(255,232,150,.95)) drop-shadow(0 0 10px rgba(255,170,80,.65))}
+.ny-hint{display:flex;align-items:center;gap:6px;margin-top:10px;font-size:.82rem;color:var(--muted)}
+.theme-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+@keyframes nySway{from{transform:rotate(-1.1deg)}to{transform:rotate(1.1deg)}}
+@keyframes nyStar{0%,100%{opacity:.85;filter:drop-shadow(0 0 3px rgba(255,225,130,.7))}50%{opacity:1;filter:drop-shadow(0 0 9px rgba(255,225,130,.95))}}
+@keyframes nyTwinkle{0%,100%{opacity:.35}50%{opacity:1}}
+@media (max-width:720px){
+  .ny-panel{grid-template-columns:1fr;padding:20px 18px;text-align:center}
+  .ny-lead{margin:0 auto}
+  .ny-tree{max-width:210px}
+  .ny-hint{justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){
+  .ny-tree-sway,.ny-star,.ny-light{animation:none!important}
+}
 </style>
 </head>
 <body>
@@ -687,7 +725,7 @@ function isAdmin() {
   return !!(app.user && app.user.isAdmin);
 }
 function siteData() {
-  return app.data || { count: 0, participants: [], games: [], roles: DEFAULT_ROLES, users: null };
+  return app.data || { count: 0, participants: [], games: [], roles: DEFAULT_ROLES, users: null, theme: 'normal' };
 }
 function findGame(id) {
   var games = siteData().games;
@@ -809,6 +847,7 @@ function applyServerData(data) {
     };
   }) : [];
   app.data = {
+    theme: data.theme === 'newyear' ? 'newyear' : 'normal',
     count: Math.max(0, Math.floor(+data.count || 0)),
     participants: (Array.isArray(data.participants) ? data.participants : []).map(function (p) {
       return {
@@ -1056,6 +1095,7 @@ function render() {
   });
   renderAdminSlot();
   renderFooterSlot();
+  applyTheme();
 
   if (app.screen !== 'ready') {
     if (app.screen === 'setup') {
@@ -1248,7 +1288,8 @@ function homeHtml() {
         '</div>' +
         participantsHtml() +
       '</aside>' +
-    '</section>';
+    '</section>' +
+    nyBlockHtml();
 }
 
 function participantsHtml() {
@@ -1347,6 +1388,7 @@ function bindHome() {
       }
     });
   }
+  bindNyTree();
 }
 
 // ---------- Страница «Игры и скриншоты» ----------
@@ -2273,6 +2315,18 @@ function openAccountModal() {
   if (!app.user) { openLogin(); return; }
   showModal({ type: 'account', passError: '', roleError: '', roleEdit: null });
 }
+function themeSectionHtml() {
+  var ny = (siteData().theme || 'normal') === 'newyear';
+  return '<section class="admin-section" id="themeSection">' +
+    '<h3>Оформление сайта <span class="pill">' + (ny ? 'Новый год' : 'обычная') + '</span></h3>' +
+    '<p class="admin-text">Новогодняя тема добавляет снег, ёлку с шарами на главной и праздничное оформление. Она общая для всех посетителей; переключать может только администратор.</p>' +
+    '<div class="theme-actions">' +
+      '<button type="button" class="btn ' + (ny ? 'btn-soft' : 'btn-primary') + ' btn-sm" id="themeToggleBtn" aria-pressed="' + (ny ? 'true' : 'false') + '">' +
+        (ny ? 'Включить обычную тему' : 'Включить новогоднюю тему') +
+      '</button>' +
+    '</div>' +
+  '</section>';
+}
 function avatarSectionHtml(u) {
   return '<section class="admin-section">' +
     '<h3>Аватар</h3>' +
@@ -2376,6 +2430,7 @@ function accountModalHtml() {
         avatarHtml(u) +
         '<span><strong>' + esc(u.name) + '</strong> <span class="me-login">@' + esc(u.login) + '</span></span>' +
       '</div>' +
+      (admin ? themeSectionHtml() : '') +
       avatarSection +
       '<form id="passForm" class="admin-section" novalidate>' +
         '<h3>Сменить пароль</h3>' +
@@ -2435,6 +2490,27 @@ function bindAccountModal(dlg) {
       if (ex.code === 'bad-credentials') { cur.setAttribute('aria-invalid', 'true'); cur.focus(); }
     }
     if (document.contains(btn)) { btn.disabled = false; btn.textContent = 'Сменить пароль'; }
+  });
+
+  // ----- Новогодняя тема (только админ) -----
+  var themeBtn = $('#themeToggleBtn', dlg);
+  if (themeBtn) themeBtn.addEventListener('click', async function () {
+    if (themeBtn.disabled) return;
+    var next = (siteData().theme === 'newyear') ? 'normal' : 'newyear';
+    var oldText = themeBtn.textContent;
+    themeBtn.disabled = true;
+    themeBtn.textContent = 'Сохраняем…';
+    try {
+      var res = await api('setTheme', { theme: next });
+      applyServerData(res.data);
+      applyTheme();
+      render();
+      if (modal && modal.type === 'account') renderModal();
+      toast(next === 'newyear' ? 'Новогодняя тема включена' : 'Обычная тема включена');
+    } catch (ex) {
+      toast((ex && ex.message) || 'Не удалось переключить тему.', 'error', 4500);
+      if (document.contains(themeBtn)) { themeBtn.disabled = false; themeBtn.textContent = oldText; }
+    }
   });
 
   // ----- Аватар -----
@@ -2774,6 +2850,153 @@ function onGlobalKeydown(e) {
     else if (e.key === 'Tab') trapFocus(e);
     return;
   }
+}
+
+// ---------- Новогодняя тема: ёлка на главной и снег ----------
+function nyBlockHtml() {
+  if ((siteData().theme || 'normal') !== 'newyear') return '';
+  var spots = [
+    { x: 124, y: 74, r: 9, c: '#ff5a5a' }, { x: 143, y: 98, r: 8, c: '#ffd166' },
+    { x: 112, y: 112, r: 9, c: '#6fb7ff' }, { x: 150, y: 120, r: 8, c: '#ff8fc0' },
+    { x: 92, y: 152, r: 10, c: '#ffd166' }, { x: 130, y: 158, r: 9, c: '#ff5a5a' },
+    { x: 168, y: 150, r: 10, c: '#b79cff' }, { x: 106, y: 180, r: 8, c: '#ff8fc0' },
+    { x: 156, y: 177, r: 9, c: '#6fb7ff' }, { x: 74, y: 206, r: 10, c: '#ff5a5a' },
+    { x: 108, y: 214, r: 9, c: '#ffd166' }, { x: 148, y: 216, r: 10, c: '#b79cff' },
+    { x: 186, y: 205, r: 10, c: '#6fe0a8' }, { x: 130, y: 192, r: 8, c: '#ff8fc0' },
+    { x: 88, y: 228, r: 8, c: '#6fb7ff' }, { x: 172, y: 228, r: 8, c: '#ffd166' }
+  ];
+  var balls = spots.map(function (b) {
+    return '<g class="ny-ball" data-cx="' + b.x + '" data-cy="' + b.y + '">' +
+      '<circle cx="' + b.x + '" cy="' + b.y + '" r="' + b.r + '" fill="' + b.c + '"/>' +
+      '<circle cx="' + (b.x - b.r * 0.32).toFixed(1) + '" cy="' + (b.y - b.r * 0.34).toFixed(1) + '" r="' + (b.r * 0.28).toFixed(1) + '" fill="rgba(255,255,255,.7)"/>' +
+      '<rect x="' + (b.x - 2.5).toFixed(1) + '" y="' + (b.y - b.r - 4).toFixed(1) + '" width="5" height="4" rx="1.5" fill="#ffd166"/>' +
+    '</g>';
+  }).join('');
+  var lights = [[104, 132], [130, 142], [158, 134], [84, 178], [114, 170], [146, 172], [178, 180], [62, 226], [96, 236], [130, 224], [164, 236], [198, 224]].map(function (p) {
+    return '<circle class="ny-light" cx="' + p[0] + '" cy="' + p[1] + '" r="2.2" fill="#fff2b0"/>';
+  }).join('');
+  var tree = '<svg class="ny-tree" id="nyTree" viewBox="0 0 260 330" role="img" aria-label="Новогодняя ёлка с шарами — проведите по ним мышкой">' +
+    '<defs><linearGradient id="nyTreeGrad" x1="0" y1="0" x2="0" y2="1">' +
+      '<stop offset="0" stop-color="#49d696"/><stop offset="1" stop-color="#157a4d"/>' +
+    '</linearGradient></defs>' +
+    '<g class="ny-tree-sway">' +
+      '<rect x="119" y="268" width="22" height="42" rx="4" fill="#7a4a2b"/>' +
+      '<polygon points="130,100 40,238 220,238" fill="url(#nyTreeGrad)"/>' +
+      '<polygon points="130,60 56,184 204,184" fill="url(#nyTreeGrad)"/>' +
+      '<polygon points="130,22 74,132 186,132" fill="url(#nyTreeGrad)"/>' +
+      '<path class="ny-tinsel" d="M72 142 Q130 164 188 142 M52 194 Q130 222 208 194 M34 246 Q130 278 226 246" fill="none" stroke="#ffd166" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="1 10"/>' +
+      lights + balls +
+      '<polygon class="ny-star" points="130,2 136,16 152,17 140,27 144,44 130,35 116,44 120,27 108,17 124,16" fill="#ffd166"/>' +
+    '</g>' +
+  '</svg>';
+  return '<section class="ny-panel" aria-labelledby="nyTitle">' +
+    '<div class="ny-copy">' +
+      '<p class="eyebrow">// с наступающим новым годом</p>' +
+      '<h2 id="nyTitle">С Новым годом!</h2>' +
+      '<p class="ny-lead">Снег идёт, ёлка наряжена. Проведите мышкой по шарам — они отзовутся.</p>' +
+      '<p class="ny-hint">Наведите курсор на шарик — он отзовётся</p>' +
+    '</div>' +
+    '<div class="ny-tree-wrap">' + tree + '</div>' +
+  '</section>';
+}
+function bindNyTree() {
+  var svg = document.getElementById('nyTree');
+  if (!svg) return;
+  var balls = $$('.ny-ball', svg);
+  function reset() {
+    balls.forEach(function (b) { b.style.transform = ''; b.classList.remove('is-hot'); });
+  }
+  function react(e) {
+    var r = svg.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    var vx = (e.clientX - r.left) / r.width * 260;
+    var vy = (e.clientY - r.top) / r.height * 330;
+    balls.forEach(function (b) {
+      var cx = +b.getAttribute('data-cx'), cy = +b.getAttribute('data-cy');
+      var dx = cx - vx, dy = cy - vy;
+      var dist = Math.sqrt(dx * dx + dy * dy) || 1;
+      var reach = 58;
+      if (dist < reach) {
+        var force = 1 - dist / reach;
+        var push = 4 + force * 14;
+        var tx = (dx / dist) * push;
+        var ty = (dy / dist) * push;
+        var rot = (dx / dist) * force * 32;
+        b.style.transform = 'translate(' + tx.toFixed(1) + 'px,' + ty.toFixed(1) + 'px) rotate(' + rot.toFixed(1) + 'deg)';
+        b.classList.add('is-hot');
+      } else {
+        b.style.transform = '';
+        b.classList.remove('is-hot');
+      }
+    });
+  }
+  svg.addEventListener('pointermove', react);
+  svg.addEventListener('pointerdown', react);
+  svg.addEventListener('pointerleave', reset);
+  svg.addEventListener('pointercancel', reset);
+}
+var snowCanvas = null, snowRaf = 0, snowResize = null;
+function stopSnow() {
+  if (snowRaf) { try { cancelAnimationFrame(snowRaf); } catch (e) {} snowRaf = 0; }
+  if (snowResize) { window.removeEventListener('resize', snowResize); snowResize = null; }
+  if (snowCanvas && snowCanvas.parentNode) snowCanvas.parentNode.removeChild(snowCanvas);
+  snowCanvas = null;
+}
+function startSnow() {
+  if (snowCanvas) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var c = document.createElement('canvas');
+  c.id = 'nySnow'; c.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(c);
+  var ctx = c.getContext && c.getContext('2d');
+  if (!ctx) { stopSnow(); return; }
+  snowCanvas = c;
+  var dpr = Math.min(window.devicePixelRatio || 1, 2), W = 0, H = 0, flakes = [];
+  function resize() {
+    W = window.innerWidth || 360; H = window.innerHeight || 640;
+    c.width = Math.round(W * dpr); c.height = Math.round(H * dpr);
+    c.style.width = W + 'px'; c.style.height = H + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var count = W < 600 ? 42 : 78, next = [];
+    for (var i = 0; i < count; i++) {
+      next.push(flakes[i] || {
+        x: Math.random() * W, y: Math.random() * H,
+        r: 0.8 + Math.random() * 2.6, s: 0.35 + Math.random() * 1.1,
+        drift: (Math.random() - 0.5) * 0.35, phase: Math.random() * Math.PI * 2,
+        op: 0.3 + Math.random() * 0.5
+      });
+    }
+    flakes = next;
+  }
+  resize();
+  snowResize = resize;
+  window.addEventListener('resize', resize, { passive: true });
+  var last = 0;
+  function frame(t) {
+    if (!snowCanvas) return;
+    if (!last) last = t;
+    var dt = Math.min(40, t - last) / 16.67;
+    last = t;
+    ctx.clearRect(0, 0, W, H);
+    for (var i = 0; i < flakes.length; i++) {
+      var f = flakes[i];
+      f.y += f.s * dt;
+      f.x += (f.drift + Math.sin(t * 0.0012 + f.phase) * 0.35) * dt;
+      if (f.y > H + 8) { f.y = -8; f.x = Math.random() * W; }
+      if (f.x < -10) f.x = W + 10; else if (f.x > W + 10) f.x = -10;
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(255,255,255,' + f.op.toFixed(2) + ')';
+      ctx.fill();
+    }
+    snowRaf = window.requestAnimationFrame(frame);
+  }
+  snowRaf = window.requestAnimationFrame(frame);
+}
+function applyTheme() {
+  var on = (siteData().theme || 'normal') === 'newyear';
+  document.body.classList.toggle('theme-newyear', on);
+  if (on) startSnow(); else stopSnow();
 }
 
 function init() {

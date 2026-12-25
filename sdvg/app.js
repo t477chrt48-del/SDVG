@@ -102,6 +102,7 @@ function render() {
   });
   renderAdminSlot();
   renderFooterSlot();
+  applyTheme();
 
   if (app.screen !== 'ready') {
     if (app.screen === 'setup') {
@@ -294,7 +295,8 @@ function homeHtml() {
         '</div>' +
         participantsHtml() +
       '</aside>' +
-    '</section>';
+    '</section>' +
+    nyBlockHtml();
 }
 
 function participantsHtml() {
@@ -393,6 +395,7 @@ function bindHome() {
       }
     });
   }
+  bindNyTree();
 }
 
 // ---------- Страница «Игры и скриншоты» ----------
@@ -1319,6 +1322,18 @@ function openAccountModal() {
   if (!app.user) { openLogin(); return; }
   showModal({ type: 'account', passError: '', roleError: '', roleEdit: null });
 }
+function themeSectionHtml() {
+  var ny = (siteData().theme || 'normal') === 'newyear';
+  return '<section class="admin-section" id="themeSection">' +
+    '<h3>Оформление сайта <span class="pill">' + (ny ? 'Новый год' : 'обычная') + '</span></h3>' +
+    '<p class="admin-text">Новогодняя тема добавляет снег, ёлку с шарами на главной и праздничное оформление. Она общая для всех посетителей; переключать может только администратор.</p>' +
+    '<div class="theme-actions">' +
+      '<button type="button" class="btn ' + (ny ? 'btn-soft' : 'btn-primary') + ' btn-sm" id="themeToggleBtn" aria-pressed="' + (ny ? 'true' : 'false') + '">' +
+        (ny ? 'Включить обычную тему' : 'Включить новогоднюю тему') +
+      '</button>' +
+    '</div>' +
+  '</section>';
+}
 function avatarSectionHtml(u) {
   return '<section class="admin-section">' +
     '<h3>Аватар</h3>' +
@@ -1422,6 +1437,7 @@ function accountModalHtml() {
         avatarHtml(u) +
         '<span><strong>' + esc(u.name) + '</strong> <span class="me-login">@' + esc(u.login) + '</span></span>' +
       '</div>' +
+      (admin ? themeSectionHtml() : '') +
       avatarSection +
       '<form id="passForm" class="admin-section" novalidate>' +
         '<h3>Сменить пароль</h3>' +
@@ -1481,6 +1497,27 @@ function bindAccountModal(dlg) {
       if (ex.code === 'bad-credentials') { cur.setAttribute('aria-invalid', 'true'); cur.focus(); }
     }
     if (document.contains(btn)) { btn.disabled = false; btn.textContent = 'Сменить пароль'; }
+  });
+
+  // ----- Новогодняя тема (только админ) -----
+  var themeBtn = $('#themeToggleBtn', dlg);
+  if (themeBtn) themeBtn.addEventListener('click', async function () {
+    if (themeBtn.disabled) return;
+    var next = (siteData().theme === 'newyear') ? 'normal' : 'newyear';
+    var oldText = themeBtn.textContent;
+    themeBtn.disabled = true;
+    themeBtn.textContent = 'Сохраняем…';
+    try {
+      var res = await api('setTheme', { theme: next });
+      applyServerData(res.data);
+      applyTheme();
+      render();
+      if (modal && modal.type === 'account') renderModal();
+      toast(next === 'newyear' ? 'Новогодняя тема включена' : 'Обычная тема включена');
+    } catch (ex) {
+      toast((ex && ex.message) || 'Не удалось переключить тему.', 'error', 4500);
+      if (document.contains(themeBtn)) { themeBtn.disabled = false; themeBtn.textContent = oldText; }
+    }
   });
 
   // ----- Аватар -----
@@ -1820,6 +1857,153 @@ function onGlobalKeydown(e) {
     else if (e.key === 'Tab') trapFocus(e);
     return;
   }
+}
+
+// ---------- Новогодняя тема: ёлка на главной и снег ----------
+function nyBlockHtml() {
+  if ((siteData().theme || 'normal') !== 'newyear') return '';
+  var spots = [
+    { x: 124, y: 74, r: 9, c: '#ff5a5a' }, { x: 143, y: 98, r: 8, c: '#ffd166' },
+    { x: 112, y: 112, r: 9, c: '#6fb7ff' }, { x: 150, y: 120, r: 8, c: '#ff8fc0' },
+    { x: 92, y: 152, r: 10, c: '#ffd166' }, { x: 130, y: 158, r: 9, c: '#ff5a5a' },
+    { x: 168, y: 150, r: 10, c: '#b79cff' }, { x: 106, y: 180, r: 8, c: '#ff8fc0' },
+    { x: 156, y: 177, r: 9, c: '#6fb7ff' }, { x: 74, y: 206, r: 10, c: '#ff5a5a' },
+    { x: 108, y: 214, r: 9, c: '#ffd166' }, { x: 148, y: 216, r: 10, c: '#b79cff' },
+    { x: 186, y: 205, r: 10, c: '#6fe0a8' }, { x: 130, y: 192, r: 8, c: '#ff8fc0' },
+    { x: 88, y: 228, r: 8, c: '#6fb7ff' }, { x: 172, y: 228, r: 8, c: '#ffd166' }
+  ];
+  var balls = spots.map(function (b) {
+    return '<g class="ny-ball" data-cx="' + b.x + '" data-cy="' + b.y + '">' +
+      '<circle cx="' + b.x + '" cy="' + b.y + '" r="' + b.r + '" fill="' + b.c + '"/>' +
+      '<circle cx="' + (b.x - b.r * 0.32).toFixed(1) + '" cy="' + (b.y - b.r * 0.34).toFixed(1) + '" r="' + (b.r * 0.28).toFixed(1) + '" fill="rgba(255,255,255,.7)"/>' +
+      '<rect x="' + (b.x - 2.5).toFixed(1) + '" y="' + (b.y - b.r - 4).toFixed(1) + '" width="5" height="4" rx="1.5" fill="#ffd166"/>' +
+    '</g>';
+  }).join('');
+  var lights = [[104, 132], [130, 142], [158, 134], [84, 178], [114, 170], [146, 172], [178, 180], [62, 226], [96, 236], [130, 224], [164, 236], [198, 224]].map(function (p) {
+    return '<circle class="ny-light" cx="' + p[0] + '" cy="' + p[1] + '" r="2.2" fill="#fff2b0"/>';
+  }).join('');
+  var tree = '<svg class="ny-tree" id="nyTree" viewBox="0 0 260 330" role="img" aria-label="Новогодняя ёлка с шарами — проведите по ним мышкой">' +
+    '<defs><linearGradient id="nyTreeGrad" x1="0" y1="0" x2="0" y2="1">' +
+      '<stop offset="0" stop-color="#49d696"/><stop offset="1" stop-color="#157a4d"/>' +
+    '</linearGradient></defs>' +
+    '<g class="ny-tree-sway">' +
+      '<rect x="119" y="268" width="22" height="42" rx="4" fill="#7a4a2b"/>' +
+      '<polygon points="130,100 40,238 220,238" fill="url(#nyTreeGrad)"/>' +
+      '<polygon points="130,60 56,184 204,184" fill="url(#nyTreeGrad)"/>' +
+      '<polygon points="130,22 74,132 186,132" fill="url(#nyTreeGrad)"/>' +
+      '<path class="ny-tinsel" d="M72 142 Q130 164 188 142 M52 194 Q130 222 208 194 M34 246 Q130 278 226 246" fill="none" stroke="#ffd166" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="1 10"/>' +
+      lights + balls +
+      '<polygon class="ny-star" points="130,2 136,16 152,17 140,27 144,44 130,35 116,44 120,27 108,17 124,16" fill="#ffd166"/>' +
+    '</g>' +
+  '</svg>';
+  return '<section class="ny-panel" aria-labelledby="nyTitle">' +
+    '<div class="ny-copy">' +
+      '<p class="eyebrow">// с наступающим новым годом</p>' +
+      '<h2 id="nyTitle">С Новым годом!</h2>' +
+      '<p class="ny-lead">Снег идёт, ёлка наряжена. Проведите мышкой по шарам — они отзовутся.</p>' +
+      '<p class="ny-hint">Наведите курсор на шарик — он отзовётся</p>' +
+    '</div>' +
+    '<div class="ny-tree-wrap">' + tree + '</div>' +
+  '</section>';
+}
+function bindNyTree() {
+  var svg = document.getElementById('nyTree');
+  if (!svg) return;
+  var balls = $$('.ny-ball', svg);
+  function reset() {
+    balls.forEach(function (b) { b.style.transform = ''; b.classList.remove('is-hot'); });
+  }
+  function react(e) {
+    var r = svg.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    var vx = (e.clientX - r.left) / r.width * 260;
+    var vy = (e.clientY - r.top) / r.height * 330;
+    balls.forEach(function (b) {
+      var cx = +b.getAttribute('data-cx'), cy = +b.getAttribute('data-cy');
+      var dx = cx - vx, dy = cy - vy;
+      var dist = Math.sqrt(dx * dx + dy * dy) || 1;
+      var reach = 58;
+      if (dist < reach) {
+        var force = 1 - dist / reach;
+        var push = 4 + force * 14;
+        var tx = (dx / dist) * push;
+        var ty = (dy / dist) * push;
+        var rot = (dx / dist) * force * 32;
+        b.style.transform = 'translate(' + tx.toFixed(1) + 'px,' + ty.toFixed(1) + 'px) rotate(' + rot.toFixed(1) + 'deg)';
+        b.classList.add('is-hot');
+      } else {
+        b.style.transform = '';
+        b.classList.remove('is-hot');
+      }
+    });
+  }
+  svg.addEventListener('pointermove', react);
+  svg.addEventListener('pointerdown', react);
+  svg.addEventListener('pointerleave', reset);
+  svg.addEventListener('pointercancel', reset);
+}
+var snowCanvas = null, snowRaf = 0, snowResize = null;
+function stopSnow() {
+  if (snowRaf) { try { cancelAnimationFrame(snowRaf); } catch (e) {} snowRaf = 0; }
+  if (snowResize) { window.removeEventListener('resize', snowResize); snowResize = null; }
+  if (snowCanvas && snowCanvas.parentNode) snowCanvas.parentNode.removeChild(snowCanvas);
+  snowCanvas = null;
+}
+function startSnow() {
+  if (snowCanvas) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var c = document.createElement('canvas');
+  c.id = 'nySnow'; c.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(c);
+  var ctx = c.getContext && c.getContext('2d');
+  if (!ctx) { stopSnow(); return; }
+  snowCanvas = c;
+  var dpr = Math.min(window.devicePixelRatio || 1, 2), W = 0, H = 0, flakes = [];
+  function resize() {
+    W = window.innerWidth || 360; H = window.innerHeight || 640;
+    c.width = Math.round(W * dpr); c.height = Math.round(H * dpr);
+    c.style.width = W + 'px'; c.style.height = H + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var count = W < 600 ? 42 : 78, next = [];
+    for (var i = 0; i < count; i++) {
+      next.push(flakes[i] || {
+        x: Math.random() * W, y: Math.random() * H,
+        r: 0.8 + Math.random() * 2.6, s: 0.35 + Math.random() * 1.1,
+        drift: (Math.random() - 0.5) * 0.35, phase: Math.random() * Math.PI * 2,
+        op: 0.3 + Math.random() * 0.5
+      });
+    }
+    flakes = next;
+  }
+  resize();
+  snowResize = resize;
+  window.addEventListener('resize', resize, { passive: true });
+  var last = 0;
+  function frame(t) {
+    if (!snowCanvas) return;
+    if (!last) last = t;
+    var dt = Math.min(40, t - last) / 16.67;
+    last = t;
+    ctx.clearRect(0, 0, W, H);
+    for (var i = 0; i < flakes.length; i++) {
+      var f = flakes[i];
+      f.y += f.s * dt;
+      f.x += (f.drift + Math.sin(t * 0.0012 + f.phase) * 0.35) * dt;
+      if (f.y > H + 8) { f.y = -8; f.x = Math.random() * W; }
+      if (f.x < -10) f.x = W + 10; else if (f.x > W + 10) f.x = -10;
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(255,255,255,' + f.op.toFixed(2) + ')';
+      ctx.fill();
+    }
+    snowRaf = window.requestAnimationFrame(frame);
+  }
+  snowRaf = window.requestAnimationFrame(frame);
+}
+function applyTheme() {
+  var on = (siteData().theme || 'normal') === 'newyear';
+  document.body.classList.toggle('theme-newyear', on);
+  if (on) startSnow(); else stopSnow();
 }
 
 function init() {

@@ -183,7 +183,7 @@ function isAdmin() {
   return !!(app.user && app.user.isAdmin);
 }
 function siteData() {
-  return app.data || { count: 0, participants: [], games: [], roles: DEFAULT_ROLES, users: null };
+  return app.data || { count: 0, participants: [], games: [], roles: DEFAULT_ROLES, users: null, theme: 'normal' };
 }
 function findGame(id) {
   var games = siteData().games;
@@ -305,6 +305,7 @@ function applyServerData(data) {
     };
   }) : [];
   app.data = {
+    theme: data.theme === 'newyear' ? 'newyear' : 'normal',
     count: Math.max(0, Math.floor(+data.count || 0)),
     participants: (Array.isArray(data.participants) ? data.participants : []).map(function (p) {
       return {
