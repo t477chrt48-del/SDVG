@@ -1,0 +1,9 @@
+{
+  "version": "1.2",
+  "api_version": 3,
+  "layout": {
+    "logo": "assets/logo.svg",
+    "color": "#145c3c",
+    "show_title": "all"
+  }
+}
