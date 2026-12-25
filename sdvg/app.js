@@ -271,8 +271,9 @@ function homeHtml() {
       '<span class="score-word" id="serverCountWord">' + plural(n, 'участник', 'участника', 'участников') + '</span>' +
     '</div>' +
     '<p class="score-note">' + icon('user', 13) + ' Считается автоматически по списку участников</p>';
+  var ny = (st.theme || 'normal') === 'newyear';
   return '' +
-    '<section class="hero">' +
+    '<section class="hero' + (ny ? ' hero-ny' : '') + '">' +
       '<div class="hero-main">' +
         '<p class="eyebrow">// игровое комьюнити</p>' +
         '<h1 class="hero-title">СДВГ</h1>' +
@@ -289,14 +290,17 @@ function homeHtml() {
         '</div>' +
       '</div>' +
       '<aside class="participants" aria-labelledby="participantsTitle">' +
-        '<div class="panel-head">' +
-          '<h2 id="participantsTitle">Участники</h2>' +
-          '<span class="pill" aria-label="Человек в списке: ' + st.participants.length + '">' + st.participants.length + '</span>' +
+        '<span class="p-tab" aria-hidden="true">Участники · ' + st.participants.length + '</span>' +
+        '<div class="p-body">' +
+          '<div class="panel-head">' +
+            '<h2 id="participantsTitle">Участники</h2>' +
+            '<span class="pill" aria-label="Человек в списке: ' + st.participants.length + '">' + st.participants.length + '</span>' +
+          '</div>' +
+          participantsHtml() +
         '</div>' +
-        participantsHtml() +
       '</aside>' +
-    '</section>' +
-    nyBlockHtml();
+      nyBlockHtml() +
+    '</section>';
 }
 
 function participantsHtml() {
@@ -1897,13 +1901,11 @@ function nyBlockHtml() {
     '</g>' +
   '</svg>';
   return '<section class="ny-panel" aria-labelledby="nyTitle">' +
-    '<div class="ny-copy">' +
-      '<p class="eyebrow">// с наступающим новым годом</p>' +
-      '<h2 id="nyTitle">С Новым годом!</h2>' +
-      '<p class="ny-lead"><span class="ny-lead-pc">Снег идёт, ёлка наряжена. Проведите мышкой по шарам — они отзовутся.</span><span class="ny-lead-mobile">Снег идёт — с Новым годом!</span></p>' +
-      '<p class="ny-hint">Наведите курсор на шарик — он отзовётся</p>' +
-    '</div>' +
+    '<p class="eyebrow">// с наступающим новым годом</p>' +
+    '<h2 id="nyTitle">С Новым годом!</h2>' +
     '<div class="ny-tree-wrap">' + tree + '</div>' +
+    '<p class="ny-lead">Снег идёт, ёлка наряжена. Проведите мышкой по шарам — они отзовутся.</p>' +
+    '<p class="ny-hint">Наведите курсор на шарик — он отзовётся</p>' +
   '</section>';
 }
 function bindNyTree() {
